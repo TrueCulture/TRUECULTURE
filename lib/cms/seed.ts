@@ -54,7 +54,7 @@ const closing = (id: string) =>
   section(id, "closingCta", {
     title: "Zin om te",
     highlight: "beginnen?",
-    text: "Solliciteer in 2 minuten. Geen cv, geen sollicitatiebrief: binnen 24 uur bellen we je.",
+    text: "Laat je nummer achter en we bellen je binnen 24 uur. Of bel of app ons direct op 06 42787443. Een cv is niet nodig.",
     cta: applyFast,
     showWatermark: true,
   });
@@ -69,12 +69,12 @@ const faqItems = [
   {
     question: "Hoeveel kan ik verdienen?",
     answer:
-      "Je verdient per resultaat. Hoe meer mensen je enthousiast maakt, hoe meer je verdient, en er zit geen plafond op: €300+ per dag is mogelijk. In het eerste gesprek rekenen we samen uit wat realistisch is voor jou.",
+      "Je bent in loondienst en krijgt een vast uurloon, met daarbovenop provisie. Wat je verdient, hangt af van je resultaat: bij 4 nieuwe klanten op een dag is dat €320. De hoogte van je uurloon hangt af van je leeftijd. Bel of app ons, dan vertellen we wat het voor jou is.",
   },
   {
     question: "Wat voor werk is het precies?",
     answer:
-      "Je voert gesprekken met mensen: aan de deur, op straat, in winkelcentra of op events. Je vertelt over een product, dienst of organisatie van een van onze opdrachtgevers en helpt mensen om klant te worden.",
+      "Je bent promotor op locatie, dus geen online marketing. Je gaat met je team op pad, voert gesprekken met mensen, vertelt over een product of dienst van een van onze opdrachtgevers en helpt ze om klant te worden. Soms bel je bij mensen thuis aan, soms sta je op straat of op een event.",
   },
   {
     question: "Voor welke opdrachtgevers werk ik?",
@@ -83,7 +83,7 @@ const faqItems = [
   {
     question: "Waar ga ik werken?",
     answer:
-      "In Groningen, Friesland en Drenthe. Je werkt met je team op wisselende locaties: in woonwijken, in winkelstraten en op evenementen.",
+      "Op verschillende locaties in Groningen, Friesland en Drenthe, altijd samen met je team. We zijn gevestigd in Groningen.",
   },
   {
     question: "Kan ik dit als bijbaan doen?",
@@ -122,16 +122,16 @@ export function seedPages(): SeedPage[] {
     slug: "",
     seo: seo(
       "Bijbaan of fulltime als promotor in Noord-Nederland | True Culture",
-      "Bijbaan of fulltime als field marketeer en promotor in Groningen, Friesland of Drenthe. Verdien €300+ per dag, zonder ervaring of cv. Solliciteer in 2 minuten.",
+      "Bijbaan of fulltime als promotor in Groningen, Friesland of Drenthe. €300+ per dag met vast uurloon en provisie, afhankelijk van je resultaat. Geen cv nodig.",
     ),
     sections: [
       section("home-hero", "hero", {
         eyebrow: "Vacatures in Groningen, Friesland en Drenthe",
-        title: "Verdien €300+",
+        title: "€300+",
         highlight: "per dag",
         highlightNewLine: true,
         intro:
-          "Ontdek de mogelijkheden als field marketeer in Noord-Nederland. Je gaat met je team op pad, voert gesprekken aan de deur, op straat en op events, en verdient per resultaat. Geen ervaring nodig: wij leren je de rest.",
+          "Je krijgt een vast uurloon met daarbovenop provisie. Wat je verdient, hangt af van je resultaat. Je werkt met je team op verschillende locaties in Noord-Nederland, voert gesprekken en helpt mensen om klant te worden. Geen ervaring nodig: wij leren je de rest.",
         primaryCta: applyFast,
         secondaryCta: cta("Bekijk de vacatures", pageLink(P.vacatures)),
         trustPoints: ["Geen cv nodig", "Geen ervaring nodig", "Binnen 24 uur een belletje"],
@@ -141,30 +141,30 @@ export function seedPages(): SeedPage[] {
         showWatermark: true,
       }),
       section("home-marquee", "marquee", {
-        items: ["Bijbaan of fulltime", "Deur-aan-deur", "Straatwerving", "Events", "In-store", "Groningen", "Friesland", "Drenthe", "Teamspirit", "Doorgroeien"],
+        items: ["Bijbaan of fulltime", "Vast uurloon plus provisie", "Bonussen", "Gratis trainingen", "Op locatie", "Groningen", "Friesland", "Drenthe", "Teamspirit", "Doorgroeien"],
       }),
       section("home-intro", "introSplit", {
         eyebrow: "Het werk",
         title: "Wat doe je als field marketeer?",
         body:
-          "<p>Als field marketeer ga je in gesprek met mensen: bij hen aan de deur, op straat of op een event. Je vertelt over een product, dienst of organisatie van een van onze opdrachtgevers en je helpt mensen om klant te worden.</p>" +
-          "<p>Je werkt nooit alleen. Je gaat met je team op pad, je krijgt coaching en samen vieren jullie de successen. Wat je verdient, bepaal je met je eigen inzet.</p>",
+          "<p>Als field marketeer ga je op verschillende locaties in gesprek met mensen. Je vertelt over een product, dienst of organisatie van een van onze opdrachtgevers en je helpt mensen om klant te worden.</p>" +
+          "<p>Je werkt nooit alleen. Je gaat met je team op pad, je krijgt coaching en samen vieren jullie de successen. Je bent in loondienst, met een vast uurloon en daarbovenop provisie.</p>",
         cta: applyNow,
         cardTitle: "Wat je bij ons krijgt",
         cardItems: [
-          "Verdienen per resultaat, zonder plafond",
-          "Een training vanaf je eerste dag",
-          "Een hecht team om je heen",
-          "Kans om door te groeien naar teamleider",
+          "Vast uurloon met daarbovenop provisie",
+          "Veel gratis trainingen, vanaf je eerste dag",
+          "Een gezellig team, met borrels en bedrijfsuitjes",
+          "Bonussen bij behaalde targets en kans om door te groeien",
         ],
       }),
       section("home-photos", "photoStrip", {
         eyebrow: "Het werk in beeld",
         title: "Zo ziet het werk eruit",
-        intro: "Aan de deur, op straat en op events: overal ben je samen met je team op pad.",
+        intro: "Op verschillende locaties in Noord-Nederland, altijd samen met je team.",
         photos: [
-          { image: null, caption: "Aan de deur in een woonwijk" },
-          { image: null, caption: "Op straat in de binnenstad" },
+          { image: null, caption: "Op pad met je team" },
+          { image: null, caption: "In gesprek op locatie" },
           { image: null, caption: "Met een stand op een event" },
           { image: null, caption: "Samen met het team na een werkdag" },
         ],
@@ -175,7 +175,7 @@ export function seedPages(): SeedPage[] {
         eyebrow: "Vacatures",
         title: "Kies het werk dat bij je past",
         intro:
-          "Aan de deur, op straat of op een event: overal werk je in een team en verdien je per resultaat. Heb je een voorkeur? Vertel het ons in je sollicitatie.",
+          "Overal werk je in een team, met een vast uurloon en daarbovenop provisie. Heb je een voorkeur? Vertel het ons in je sollicitatie.",
         linkLabel: "Solliciteer direct",
         detailLabel: "Bekijk vacature",
         mobileCarousel: true,
@@ -184,17 +184,17 @@ export function seedPages(): SeedPage[] {
         eyebrow: "Waarom True Culture",
         title: "Meer dan een gewone bijbaan",
         intro:
-          "Bij een gewone bijbaan krijg je een vast uurloon. Bij True Culture bepaal je zelf wat je verdient, leer je skills waar je je hele leven iets aan hebt en werk je met een team dat je beter maakt.",
+          "Bij True Culture krijg je een vast uurloon én provisie, veel gratis trainingen en een gezellig team waarmee je ook buiten het werk op pad gaat.",
         layout: "split",
         background: "light",
         selfLabel: "Gewone bijbaan",
         usAccent: "True",
         usLabel: "Culture",
         rows: [
-          { label: "Verdiensten", self: "Vast uurloon, hoe hard je ook werkt", us: "Verdienen per resultaat: €300+ per dag is mogelijk" },
-          { label: "Ervaring", self: "Vaak ervaring of een diploma nodig", us: "Geen ervaring nodig, je krijgt een training" },
+          { label: "Verdiensten", self: "Alleen een vast uurloon", us: "Vast uurloon plus provisie, en bonussen als je targets haalt" },
+          { label: "Ervaring", self: "Vaak ervaring of een diploma nodig", us: "Geen ervaring nodig, je krijgt veel gratis trainingen" },
           { label: "Werkdag", self: "Elke dag dezelfde plek en hetzelfde werk", us: "Steeds andere locaties, gesprekken en mensen" },
-          { label: "Sfeer", self: "Je collega's zie je alleen in de pauze", us: "Elke dag samen met je team op pad" },
+          { label: "Sfeer", self: "Je collega's zie je alleen in de pauze", us: "Een gezellig team, met borrels en bedrijfsuitjes" },
           { label: "Groei", self: "Weinig kans om door te groeien", us: "Doorgroeien naar teamleider is mogelijk" },
         ],
         mobileCarousel: true,
@@ -216,7 +216,7 @@ export function seedPages(): SeedPage[] {
         title: "Hoor het van je collega's",
         intro: "Collega's vertellen in een minuut hoe het werk echt is: wat ze doen, wat het oplevert en hoe het team is.",
         items: [
-          { video: null, poster: null, name: "", role: "Deur-aan-deur", quote: "", transcript: "" },
+          { video: null, poster: null, name: "", role: "Promotor op locatie", quote: "", transcript: "" },
           { video: null, poster: null, name: "", role: "Straatwerving", quote: "", transcript: "" },
           { video: null, poster: null, name: "", role: "Teamleider", quote: "", transcript: "" },
         ],
@@ -240,7 +240,7 @@ export function seedPages(): SeedPage[] {
     slug: "vacatures",
     seo: seo(
       "Vacatures promotor en field marketeer in Noord-Nederland",
-      "Bijbaan of fulltime: deur-aan-deur, straatwerving of events in Groningen, Friesland en Drenthe. Verdien per resultaat, geen ervaring nodig.",
+      "Bijbaan of fulltime als promotor op verschillende locaties in Groningen, Friesland en Drenthe. Vast uurloon plus provisie, geen ervaring nodig.",
     ),
     sections: [
       section("vacatures-hero", "pageHero", {
@@ -248,7 +248,7 @@ export function seedPages(): SeedPage[] {
         title: "Kies jouw plek",
         highlight: "in het veld",
         intro:
-          "Aan de deur, op straat of op events in Groningen, Friesland en Drenthe. Overal werk je in een team, leer je mensen enthousiast maken en verdien je per resultaat.",
+          "Op verschillende locaties in Groningen, Friesland en Drenthe. Overal werk je in een team, leer je mensen enthousiast maken en krijg je een vast uurloon met provisie.",
         showWatermark: true,
       }),
       section("vacatures-list", "servicesDetailed", { pointsTitle: "Wat je doet", detailLabel: "Bekijk vacature", mobileCarousel: true }),
@@ -256,10 +256,10 @@ export function seedPages(): SeedPage[] {
         eyebrow: "Wat je krijgt",
         title: "Waarom bij ons werken?",
         items: [
-          { title: "Verdienen zonder plafond", text: "Je verdient per resultaat, dus jouw inzet bepaalt wat je verdient. €300+ per dag is mogelijk." },
-          { title: "Training en coaching", text: "Je begint met een training en krijgt onderweg tips van ervaren collega's. Zo word je elke week beter in gesprekken voeren." },
-          { title: "Een team dat je beter maakt", text: "Je gaat samen op pad, helpt elkaar en viert samen de successen." },
-          { title: "Skills voor later", text: "Overtuigen, presenteren en tegen een stootje kunnen: daar heb je je hele carrière plezier van." },
+          { title: "Vast uurloon plus provisie", text: "Je bent in loondienst. Boven op je uurloon krijg je provisie, en bonussen als je targets haalt. Wat je verdient, hangt af van je resultaat." },
+          { title: "Veel gratis trainingen", text: "Je leert alles over verkoop en gesprekken voeren, en krijgt onderweg tips van ervaren collega's." },
+          { title: "Een gezellig team", text: "Je gaat samen op pad, helpt elkaar en viert samen de successen, ook tijdens borrels en bedrijfsuitjes." },
+          { title: "Doorgroeien", text: "Haal je goede resultaten en help je graag anderen? Dan kun je doorgroeien naar teamleider." },
         ],
         secondaryCta: cta("Zo werkt het", pageLink(P.zoWerktHet)),
         primaryCta: applyNow,
@@ -320,7 +320,7 @@ export function seedPages(): SeedPage[] {
         background: "white",
         items: [
           { title: "Samen van start", text: "Je begint de dag met je team. Je hoort waar jullie naartoe gaan en wat het plan voor vandaag is." },
-          { title: "In gesprek", text: "Je voert gesprekken aan de deur, op straat of op een event. Niet iedereen zegt ja, en dat is normaal." },
+          { title: "In gesprek", text: "Je voert gesprekken op locatie. Niet iedereen zegt ja, en dat is normaal." },
           { title: "Samen afsluiten", text: "Aan het eind van de dag kijk je met je team terug: wat ging goed, wat kan beter en wat heb je verdiend?" },
         ],
         mobileCarousel: true,
@@ -479,22 +479,22 @@ type Role = Pick<
 >;
 
 const fieldOffer = [
-  "Verdienen per resultaat, zonder plafond",
-  "Een training vanaf je eerste dag",
-  "Een hecht team om je heen",
-  "Kans om door te groeien naar teamleider",
+  "Vast uurloon met daarbovenop provisie",
+  "Veel gratis trainingen, vanaf je eerste dag",
+  "Een gezellig team, met borrels en bedrijfsuitjes",
+  "Bonussen bij behaalde targets en kans om door te groeien",
 ];
 
 const roles: Role[] = [
   {
-    title: "Deur-aan-deur",
+    title: "Promotor op locatie",
     anchor: "deur-aan-deur",
-    jobTitle: "Promotor deur-aan-deur",
-    tag: "In woonwijken",
-    short: "Je belt aan bij mensen thuis en vertelt over het aanbod van onze opdrachtgever. Persoonlijk en één op één.",
+    jobTitle: "Promotor op locatie",
+    tag: "Op locatie",
+    short: "Je gaat met je team langs bij mensen thuis en vertelt over het aanbod van onze opdrachtgever.",
     description:
-      "Als field marketeer deur-aan-deur ga je met je team naar een woonwijk. Je belt aan, maakt een praatje en vertelt over een product, dienst of organisatie van een van onze opdrachtgevers. Je leert snel contact maken en mensen eerlijk informeren, zodat ze zelf een goede keuze maken.",
-    points: ["Gesprekken voeren bij mensen thuis", "Met je team op pad in Noord-Nederland", "Verdienen per resultaat, zonder plafond"],
+      "Als promotor op locatie ga je met je team op pad, elke dag op een andere plek in Noord-Nederland. Je belt bij mensen thuis aan, maakt een praatje en vertelt over een product, dienst of organisatie van een van onze opdrachtgevers. Je leert snel contact maken en mensen eerlijk informeren, zodat ze zelf een goede keuze maken.",
+    points: ["Gesprekken voeren bij mensen thuis", "Met je team op pad in Noord-Nederland", "Vast uurloon met daarbovenop provisie"],
     requirements: [
       "Energie, een open houding en zin om te leren",
       "Je vindt het leuk om met mensen in gesprek te gaan",
@@ -502,8 +502,8 @@ const roles: Role[] = [
       "Geen ervaring of cv nodig",
     ],
     offer: fieldOffer,
-    payText: "Per resultaat, zonder plafond",
-    videoCaption: "Een collega over deur-aan-deur",
+    payText: "Vast uurloon plus provisie",
+    videoCaption: "Een collega over het werk op locatie",
   },
   {
     title: "Straatwerving",
@@ -513,7 +513,7 @@ const roles: Role[] = [
     short: "In winkelstraten, winkelcentra en op stations spreek je voorbijgangers aan. Elke dag een andere plek.",
     description:
       "Bij straatwerving sta je op drukke plekken: in winkelstraten, in winkelcentra of op stations. Je spreekt voorbijgangers aan, maakt ze nieuwsgierig en vertelt over het aanbod van onze opdrachtgever. Je werkt met een team om je heen en elke dag ziet er weer anders uit.",
-    points: ["Voorbijgangers aanspreken en enthousiast maken", "Steeds wisselende locaties", "Verdienen per resultaat, zonder plafond"],
+    points: ["Voorbijgangers aanspreken en enthousiast maken", "Steeds wisselende locaties", "Vast uurloon met daarbovenop provisie"],
     requirements: [
       "Je durft voorbijgangers aan te spreken",
       "Een nee neem je niet persoonlijk",
@@ -521,18 +521,18 @@ const roles: Role[] = [
       "Geen ervaring of cv nodig",
     ],
     offer: fieldOffer,
-    payText: "Per resultaat, zonder plafond",
+    payText: "Vast uurloon plus provisie",
     videoCaption: "Een collega over straatwerving",
   },
   {
-    title: "Events en in-store",
+    title: "Events",
     anchor: "events-en-in-store",
-    jobTitle: "Promotor events en in-store",
+    jobTitle: "Promotor events",
     tag: "Op events",
     short: "Op evenementen, beurzen en in winkels sta je met een stand en vertel je bezoekers over het aanbod.",
     description:
       "Op evenementen, beurzen en in winkels sta je met een stand van een van onze opdrachtgevers. Bezoekers komen naar je toe of jij stapt op ze af. Je geeft uitleg, beantwoordt vragen en helpt mensen om klant te worden. Ideaal als je houdt van drukte en afwisseling.",
-    points: ["Bezoekers ontvangen bij een stand", "Werken op evenementen en in winkels", "Verdienen per resultaat, zonder plafond"],
+    points: ["Bezoekers ontvangen bij een stand", "Werken op evenementen en in winkels", "Vast uurloon met daarbovenop provisie"],
     requirements: [
       "Je houdt van drukte en afwisseling",
       "Je geeft graag uitleg en beantwoordt vragen",
@@ -540,8 +540,8 @@ const roles: Role[] = [
       "Geen ervaring of cv nodig",
     ],
     offer: fieldOffer,
-    payText: "Per resultaat, zonder plafond",
-    videoCaption: "Een collega over events en in-store",
+    payText: "Vast uurloon plus provisie",
+    videoCaption: "Een collega over events",
   },
   {
     title: "Teamleider",
@@ -560,7 +560,7 @@ const roles: Role[] = [
     offer: [
       "Je eigen team en meer verantwoordelijkheid",
       "Ervaring in leidinggeven die je de rest van je carrière meeneemt",
-      "Een hecht team om je heen",
+      "Een gezellig team, met borrels en bedrijfsuitjes",
     ],
     payText: "Bespreken we in het eerste gesprek",
     videoCaption: "Een teamleider over het werk",
@@ -608,7 +608,7 @@ export function seedSettings(): Settings {
     siteUrl: "",
     titleSuffix: "| True Culture Marketing",
     defaultDescription:
-      "Verdien €300+ per dag als field marketeer in Groningen, Friesland of Drenthe. Geen ervaring of cv nodig: solliciteer in 2 minuten en we bellen je binnen 24 uur.",
+      "€300+ per dag als promotor in Noord-Nederland: vast uurloon plus provisie, afhankelijk van je resultaat. Geen cv nodig, binnen 24 uur een belletje.",
     ogImage: null,
     allowIndexing: true,
     showMediaPlaceholders: true,

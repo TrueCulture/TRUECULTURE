@@ -73,6 +73,13 @@ async function applyContentMigration(tx, migration) {
   for (const [key, change] of Object.entries(migration.singletons ?? {})) {
     await patchSingleton(tx, key, change, note, now);
   }
+  // New wording for the built-in texts: only a text that is still exactly the old one changes.
+  if (migration.textReplacements || migration.listReplacements) {
+    const texts = new Map((migration.textReplacements ?? []).map((r) => [r.from, r.to]));
+    const lists = new Map((migration.listReplacements ?? []).map((r) => [JSON.stringify(r.from), r.to]));
+    const rows = await tx`select id from documents where type in ('page', 'service', 'settings') and deleted_at is null`;
+    for (const { id } of rows) await updateDocument(tx, id, (doc) => replaceTexts(doc, texts, lists), note, now);
+  }
   // Additions that leave everything the editor changed alone: new fields on an item, new sections on a page.
   for (const patch of migration.documentPatches ?? []) {
     await updateDocument(tx, patch.id, (doc) => (matches(doc, patch.onlyIf) ? fillMissing(doc, patch.setIfMissing) : doc), note, now);
@@ -122,6 +129,14 @@ function fillMissing(doc, values) {
     if (current === undefined || current === null || current === "") setPath(next, k, v);
   }
   return next;
+}
+
+/** Replaces whole texts and whole lists anywhere in an item, leaving everything else as it is. */
+function replaceTexts(value, texts, lists) {
+  if (typeof value === "string") return texts.get(value) ?? value;
+  if (Array.isArray(value)) return lists.get(JSON.stringify(value)) ?? value.map((v) => replaceTexts(v, texts, lists));
+  if (value && typeof value === "object") return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, replaceTexts(v, texts, lists)]));
+  return value;
 }
 
 /** Adds a section after another one, unless it is already there or the editor removed the section it follows. */

@@ -50,7 +50,7 @@ test.afterAll(async () => {
 test("public site works before the CMS is set up (built-in content)", async () => {
   const { visitor, response, close } = await publicPage(page, "/");
   expect(response?.status()).toBe(200);
-  await expect(visitor.locator("h1")).toContainText("Verdien €300+");
+  await expect(visitor.locator("h1")).toContainText("€300+");
   await close();
 });
 
@@ -244,14 +244,14 @@ test("navigation items and vacancies are editable", async () => {
   await expectToast(page, /Gepubliceerd/);
 
   await page.goto("/admin/vacatures");
-  await page.getByRole("link", { name: /Deur-aan-deur/ }).click();
-  await page.getByLabel("Functienaam").fill("Deur-aan-deur plus");
+  await page.getByRole("link", { name: /Promotor op locatie/ }).click();
+  await page.getByLabel("Functienaam").fill("Promotor op locatie plus");
   await page.getByRole("button", { name: "Publiceren", exact: true }).click();
   await expectToast(page, /Gepubliceerd/);
 
   const pub = await publicPage(page, "/");
   await expect(pub.visitor.getByRole("navigation", { name: "Hoofdmenu" }).getByRole("link", { name: "Onze aanpak" })).toBeVisible();
-  await expect(pub.visitor.getByText("Deur-aan-deur plus").first()).toBeVisible();
+  await expect(pub.visitor.getByText("Promotor op locatie plus").first()).toBeVisible();
   await pub.close();
 });
 
@@ -373,7 +373,7 @@ test("videos can be uploaded and played; empty photo and video spots show placeh
 
   await page.goto(`/admin/paginas/${HOME_ID}`);
   await page.getByRole("button", { name: /Video's van collega's/ }).click();
-  await page.getByRole("button", { name: "Deur-aan-deur", exact: true }).click();
+  await page.getByRole("button", { name: "Promotor op locatie", exact: true }).click();
   await page.getByLabel("Naam", { exact: true }).fill("Sanne");
   await page.getByRole("button", { name: "Video: video kiezen" }).click();
   // The picker only offers videos for a video field.
@@ -385,7 +385,7 @@ test("videos can be uploaded and played; empty photo and video spots show placeh
 
   pub = await publicPage(page, "/");
   await expect(pub.visitor.getByText("Video volgt")).toHaveCount(2);
-  const play = pub.visitor.getByRole("button", { name: "Speel de video af: Sanne, Deur-aan-deur" });
+  const play = pub.visitor.getByRole("button", { name: "Speel de video af: Sanne, Promotor op locatie" });
   await play.scrollIntoViewIfNeeded();
   await expect.poll(() => play.locator("img").evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
   const video = pub.visitor.locator("figure", { has: pub.visitor.getByText("Sanne", { exact: true }) }).locator("video");

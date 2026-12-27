@@ -52,11 +52,13 @@ Bezoekers laten **solliciteren, appen of bellen**. De site moet eruitzien als he
 
 **Af (branch `claude/wonderful-gates-c8kp5t`, nog niet op `main`)**
 - De homepage in de nieuwe stijl: kop met rekenvoorbeeld, "Wat doe je", vacatures als lijst, vergelijking, stappen als tijdlijn, veelgestelde vragen, afsluitende band met het WhatsApp-bericht.
-- Voor alle pagina's: het menu, de balk onderaan op telefoons, de voettekst, het lettertype en de knoppen.
+- Voor alle pagina's: het menu (op tablets en computers met WhatsApp en het telefoonnummer erin), de balk onderaan op telefoons, de voettekst, het lettertype en de knoppen.
 - De vier functies staan nog maar één keer op de homepage; de lopende tekstband, de zwevende menubalk en de zwevende WhatsApp-knop zijn weg.
+- De tekstwijzigingen die tot en met 27 december op `main` stonden, zitten in deze branch. Gecontroleerd met `ponytail-review`; de bevindingen zijn verwerkt.
 
 **Wacht op de eigenaar**
 - Akkoord op de homepage (screenshots van telefoon en computer zijn gedeeld). Pas daarna de andere pagina's.
+- Er is een tweede branch met een ander ontwerp voor de homepage uit een andere sessie (`claude/sharp-cori-aijadp`). De eigenaar kiest; de twee branches hebben elk een eigen `CLAUDE.md`.
 - Mag het rekenvoorbeeld "4 klanten op een dag = €320" in de kop blijven? Het bedrag komt uit het bestaande antwoord bij "Hoeveel kan ik verdienen?".
 - Echte foto's: het team op locatie in gesprek, een teamfoto, een training of teamuitje, en eventueel een portret per functie. Zonder database moeten ze in de repository komen te staan; hoe de teksten in `lib/cms/seed.ts` naar zo'n bestand verwijzen, moet dan nog worden gemaakt.
 
@@ -64,6 +66,7 @@ Bezoekers laten **solliciteren, appen of bellen**. De site moet eruitzien als he
 - De andere pagina's in dezelfde stijl: `/vacatures`, `/vacatures/…`, `/zo-werkt-het`, `/over-ons`, `/solliciteren`, `/privacy` en de 404-pagina. Dat zijn deze blokken: `pageHero`, `contactHero`, `servicesDetailed`, `stepsDetailed`, `numberedCards`, `valuesGrid`, `storySplit`, `textCards`, `imageText`, `photoStrip`, `videoStories` en `components/site/VacancyView.tsx`.
 - Daarna opruimen: de tijdelijke verkleining van oude koppen (`legacyFit` in `lib/cms/theme-css.ts`, `--tc-heading-scale` in `app/globals.css`), en wat dan nergens meer wordt gebruikt (lopende band, `.grain`, `FadeIn`, de swipe-carrousel).
 - Op `/solliciteren` staat het telefoonnummer nog als "+31 6 …"; elders als "06 …" (`displayPhone` in `lib/whatsapp.ts`).
+- Op een echte iPhone nakijken (Safari): het open menu, de balk onderaan en het toetsenbord bij het formulier. Dat is alleen in Chromium getest.
 - Als er ooit een database wordt gekoppeld: één contentmigratie in `drizzle/content/` voor het hele nieuwe ontwerp (nieuwe velden van de kop en de afsluitende oproep, nieuwe standaardwaarden van de huisstijl). Zonder database toont de site de teksten uit `lib/cms/seed.ts` en is dat niet nodig.
 
 ## Hoe de site in elkaar zit
@@ -92,4 +95,5 @@ npx playwright test --trace off
 
 - De tests (`tests/e2e/cms.spec.ts`) hebben een lokale Postgres nodig op `127.0.0.1:5432` met een database `tcm_test`, en een verse `npx next build`. Staat Chromium op een andere plek, geef dat pad dan mee met `PW_CHROMIUM=…`.
 - Toont `next dev` oude teksten of ontbreekt er een nieuwe stijl? Stop de server, verwijder `.next/dev/cache` en start opnieuw.
+- Toont `next start` op je eigen computer oude teksten na een wijziging in `lib/cms/seed.ts`, of teksten uit de testdatabase? Verwijder `.next/cache/fetch-cache` en bouw opnieuw. Live speelt dit niet: daar krijgt elke versie een eigen opslag.
 - Blokken komen bij het scrollen in beeld (`.fade-in`). Maak een screenshot van een hele pagina daarom met minder beweging aan (`reducedMotion: "reduce"`).

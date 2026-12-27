@@ -36,19 +36,16 @@ export function RichText({ html, className = "" }: { html: string; className?: s
   return <div className={`rich ${className}`} dangerouslySetInnerHTML={{ __html: clean }} />;
 }
 
-export function Title({ title, highlight, newLine = false }: { title: string; highlight: string; newLine?: boolean }) {
+export function Title({ title, highlight }: { title: string; highlight: string }) {
   return (
     <>
       {title}
-      {highlight &&
-        (newLine ? (
-          <span className="block text-accent">{highlight}</span>
-        ) : (
-          <>
-            {title ? " " : ""}
-            <span className="text-accent">{highlight}</span>
-          </>
-        ))}
+      {highlight && (
+        <>
+          {title ? " " : ""}
+          <span className="text-accent">{highlight}</span>
+        </>
+      )}
     </>
   );
 }

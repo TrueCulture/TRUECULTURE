@@ -23,3 +23,8 @@ export function whatsappChat(contact: Settings["contact"], vacancyTitle?: string
   const message = vacancyTitle && vacancyMessage ? vacancyMessage.replaceAll("{vacature}", vacancyTitle) : contact.whatsappMessage;
   return whatsappHref(contact.whatsapp, message.trim());
 }
+
+/** The number the way people here write it: "+31 6 12345678" becomes "06 12345678". */
+export function localPhone(number: string | null | undefined) {
+  return (number ?? "").trim().replace(/^(?:\+|00)31\s*(?:\(0\)\s*)?/, "0");
+}

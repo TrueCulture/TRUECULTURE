@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "../components/poster/poster.css";
 
 /* Design tokens. These defaults are the original True Culture look; the CMS theme
    overrides them per site with a generated :root block (see lib/cms/theme-css.ts). */

@@ -129,37 +129,27 @@ export function seedPages(): SeedPage[] {
         eyebrow: "Vacatures in Groningen, Friesland en Drenthe",
         title: "€300+",
         highlight: "per dag",
-        highlightNewLine: true,
-        intro:
-          "Je krijgt een vast uurloon met daarbovenop provisie. Wat je verdient, hangt af van je resultaat. Je werkt met je team op verschillende locaties in Noord-Nederland, voert gesprekken en helpt mensen om klant te worden. Geen ervaring nodig: wij leren je de rest.",
+        intro: "Bijbaan of fulltime als promotor. Je krijgt een vast uurloon met daarbovenop provisie. Wat je verdient, hangt af van je resultaat.",
         primaryCta: applyFast,
-        secondaryCta: cta("Bekijk de vacatures", pageLink(P.vacatures)),
-        trustPoints: ["Geen cv nodig", "Geen ervaring nodig", "Binnen 24 uur een belletje"],
-        showServiceTiles: true,
-        tileLinkLabel: "Bekijk vacature",
-        mobileCarousel: true,
-        showWatermark: true,
+        trustPoints: ["Geen cv of ervaring nodig", "We bellen binnen 24 uur"],
       }),
-      section("home-marquee", "marquee", {
-        items: ["Bijbaan of fulltime", "Vast uurloon plus provisie", "Bonussen", "Gratis trainingen", "Op locatie", "Groningen", "Friesland", "Drenthe", "Teamspirit", "Doorgroeien"],
+      section("home-earnings", "earnings", {
+        title: "Zo kom je aan €300+ per dag",
+        intro: "Je bent in loondienst. Je krijgt een vast uurloon en daarbovenop provisie. Haal je je targets, dan komen er bonussen bij.",
+        baseLabel: "Vast uurloon",
+        extraLabel: "provisie",
+        customers: 4,
+        total: "€320",
+        note: "Dit is een voorbeeld. Wat je verdient, hangt af van je resultaat, en je uurloon hangt af van je leeftijd.",
+        chatLabel: "App je leeftijd, dan hoor je jouw uurloon",
+        chatMessage: "Hoi! Ik ben … jaar. Wat wordt mijn uurloon?",
       }),
-      section("home-intro", "introSplit", {
-        eyebrow: "Het werk",
-        title: "Wat doe je als field marketeer?",
-        body:
-          "<p>Als field marketeer ga je op verschillende locaties in gesprek met mensen. Je vertelt over een product, dienst of organisatie van een van onze opdrachtgevers en je helpt mensen om klant te worden.</p>" +
-          "<p>Je werkt nooit alleen. Je gaat met je team op pad, je krijgt coaching en samen vieren jullie de successen. Je bent in loondienst, met een vast uurloon en daarbovenop provisie.</p>",
-        cta: applyNow,
-        cardTitle: "Wat je bij ons krijgt",
-        cardItems: [
-          "Vast uurloon met daarbovenop provisie",
-          "Veel gratis trainingen, vanaf je eerste dag",
-          "Een gezellig team, met borrels en bedrijfsuitjes",
-          "Bonussen bij behaalde targets en kans om door te groeien",
-        ],
+      section("home-services", "servicesOverview", {
+        title: "Met je team op pad",
+        intro:
+          "Als promotor ga je in gesprek met mensen. Je vertelt over een product, dienst of organisatie van een van onze opdrachtgevers en helpt ze om klant te worden. Je werkt nooit alleen.",
       }),
       section("home-photos", "photoStrip", {
-        eyebrow: "Het werk in beeld",
         title: "Zo ziet het werk eruit",
         intro: "Op verschillende locaties in Noord-Nederland, altijd samen met je team.",
         photos: [
@@ -168,36 +158,9 @@ export function seedPages(): SeedPage[] {
           { image: null, caption: "Met een stand op een event" },
           { image: null, caption: "Samen met het team na een werkdag" },
         ],
-        background: "light",
-        mobileCarousel: true,
       }),
-      section("home-services", "servicesOverview", {
-        eyebrow: "Vacatures",
-        title: "Kies het werk dat bij je past",
-        intro:
-          "Overal werk je in een team, met een vast uurloon en daarbovenop provisie. Heb je een voorkeur? Vertel het ons in je sollicitatie.",
-        linkLabel: "Solliciteer direct",
-        detailLabel: "Bekijk vacature",
-        mobileCarousel: true,
-      }),
-      section("home-comparison", "comparison", {
-        eyebrow: "Waarom True Culture",
-        title: "Meer dan een gewone bijbaan",
-        intro:
-          "Bij True Culture krijg je een vast uurloon én provisie, veel gratis trainingen en een gezellig team waarmee je ook buiten het werk op pad gaat.",
-        layout: "split",
-        background: "light",
-        selfLabel: "Gewone bijbaan",
-        usAccent: "True",
-        usLabel: "Culture",
-        rows: [
-          { label: "Verdiensten", self: "Alleen een vast uurloon", us: "Vast uurloon plus provisie, en bonussen als je targets haalt" },
-          { label: "Ervaring", self: "Vaak ervaring of een diploma nodig", us: "Geen ervaring nodig, je krijgt veel gratis trainingen" },
-          { label: "Werkdag", self: "Elke dag dezelfde plek en hetzelfde werk", us: "Steeds andere locaties, gesprekken en mensen" },
-          { label: "Sfeer", self: "Je collega's zie je alleen in de pauze", us: "Een gezellig team, met borrels en bedrijfsuitjes" },
-          { label: "Groei", self: "Weinig kans om door te groeien", us: "Doorgroeien naar teamleider is mogelijk" },
-        ],
-        mobileCarousel: true,
+      section("home-statement", "statement", {
+        text: "<p>Ervaring heb je niet nodig. Je krijgt <strong>veel gratis trainingen</strong>, vanaf je eerste dag. Je werkt in <strong>een gezellig team</strong>, met borrels en bedrijfsuitjes.</p>",
       }),
       section("home-steps", "steps", {
         eyebrow: "Solliciteren",

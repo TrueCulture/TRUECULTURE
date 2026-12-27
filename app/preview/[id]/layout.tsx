@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import PosterChrome from "@/components/poster/PosterChrome";
 import SiteChrome from "@/components/site/SiteChrome";
 import { requireAdmin } from "@/lib/auth/session";
 import { getPreviewBundle } from "@/lib/cms/repo";
@@ -19,14 +20,17 @@ function PreviewBanner() {
   );
 }
 
-export default async function PreviewLayout({ children }: { children: React.ReactNode }) {
+export default async function PreviewLayout({ children, params }: { children: React.ReactNode; params: Promise<{ id: string }> }) {
   await requireAdmin();
+  const { id } = await params;
   const bundle = await getPreviewBundle();
+  const isHome = bundle.pages.some((p) => p.id === id && p.systemKey === "home");
+  const Chrome = isHome ? PosterChrome : SiteChrome;
   return (
     <div className="pt-10">
-      <SiteChrome ctx={createRenderCtx(bundle)} banner={<PreviewBanner />}>
+      <Chrome ctx={createRenderCtx(bundle)} banner={<PreviewBanner />}>
         {children}
-      </SiteChrome>
+      </Chrome>
     </div>
   );
 }

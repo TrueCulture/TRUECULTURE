@@ -1,0 +1,235 @@
+/* The new look: a street poster in black, yellow and white, set in one family (Archivo) that runs from wide
+   and heavy to normal. The homepage has it, the other pages follow. Once they do, the old tokens and
+   utilities in globals.css can go. */
+
+.poster {
+  --ring: var(--tc-ink);
+  font-family: var(--font-archivo), sans-serif;
+
+  & :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 3px;
+  }
+
+  & p {
+    text-wrap: pretty;
+  }
+}
+
+/* The page stays put while the menu is open. Not on wide screens: a tablet that is turned has no menu left to close. */
+@media (width < 64rem) {
+  :root:has(#mobiel-menu) {
+    overflow: hidden;
+  }
+}
+
+/* On black the focus ring is yellow. */
+@utility on-ink {
+  --ring: var(--tc-accent);
+  background-color: var(--tc-ink);
+  color: var(--tc-paper);
+}
+
+@utility head-2 {
+  font-size: calc(2rem * var(--tc-heading-scale));
+  font-weight: 800;
+  font-stretch: 125%;
+  line-height: 1.125;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+  @media (width >= 64rem) {
+    font-size: calc(3.5rem * var(--tc-heading-scale));
+    line-height: 1.04;
+  }
+}
+
+@utility head-3 {
+  font-size: 1.375rem;
+  font-weight: 750;
+  font-stretch: 112%;
+  line-height: 1.75rem;
+  letter-spacing: -0.01em;
+  @media (width >= 64rem) {
+    font-size: 1.625rem;
+    line-height: 2rem;
+  }
+}
+
+@utility lead {
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+  @media (width >= 80rem) {
+    font-size: 1.25rem;
+    line-height: 2rem;
+  }
+}
+
+/* A line that is exactly as wide as its column: --w is its width in ems (lineWidth in ui.tsx). */
+@utility fit-line {
+  display: block;
+  font-size: calc(100cqi / var(--w));
+  font-weight: 900;
+  font-stretch: 125%;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* The gorilla behind the roofs of Groningen. Everything is measured in --u, so the scene scales as one picture. */
+.scene {
+  --u: min(100vw / 390, 1.4px);
+  position: relative;
+  height: calc(300 * var(--u));
+
+  & > * {
+    position: absolute;
+    max-width: none;
+    height: auto;
+  }
+}
+
+.scene-gorilla {
+  bottom: calc(24 * var(--u));
+  left: calc(50% - 161 * var(--u));
+  width: calc(346 * var(--u));
+}
+
+.scene > .scene-ground {
+  inset: auto 0 0;
+  height: calc(36 * var(--u));
+  background: var(--tc-ink);
+}
+
+.scene-skyline {
+  bottom: calc(3 * var(--u));
+  left: calc(50% - 715 * var(--u));
+  width: calc(1178 * var(--u));
+}
+
+@media (width >= 48rem) {
+  .scene {
+    --u: min(100vw / 1440, 1px);
+    position: absolute;
+    inset: 0;
+    height: auto;
+  }
+
+  .scene-gorilla {
+    bottom: calc(40 * var(--u));
+    left: calc(50% - 104 * var(--u));
+    width: calc(812 * var(--u));
+  }
+
+  .scene > .scene-ground {
+    height: calc(56 * var(--u));
+  }
+
+  .scene-skyline {
+    bottom: 0;
+    left: calc(50% - 896 * var(--u));
+    width: calc(2048 * var(--u));
+  }
+}
+
+/* Bold words in the statement get a stroke of marker. */
+.statement strong {
+  padding: 0 0.18em 0.04em;
+  background: var(--tc-accent);
+  color: var(--tc-on-accent);
+  font-weight: inherit;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* The steps as stops along a route. The first stop, applying, is where it starts. */
+.route li {
+  position: relative;
+  padding: 0 0 2rem 2.75rem;
+
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    top: 2px;
+    left: 0;
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 5px solid var(--tc-ink);
+    border-radius: 50%;
+    background: var(--tc-paper);
+  }
+
+  &:first-child::before {
+    background: var(--tc-accent);
+  }
+
+  &:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 1rem;
+    bottom: -0.5rem;
+    left: 10px;
+    width: 4px;
+    background: var(--tc-ink);
+  }
+
+  &:last-child {
+    padding-bottom: 0;
+  }
+}
+
+@media (width >= 64rem) {
+  .route li,
+  .route li:last-child {
+    padding: 3.25rem 2rem 0 0;
+  }
+
+  .route li::before {
+    top: 0;
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+
+  .route li:not(:last-child)::after {
+    top: 12px;
+    right: -0.5rem;
+    bottom: auto;
+    left: 1rem;
+    width: auto;
+    height: 4px;
+  }
+}
+
+/* Two moments of motion: the gorilla comes up behind the roofs, and the tally is chalked up as it scrolls into view. */
+@keyframes gorilla-rise {
+  from {
+    transform: translateY(16%);
+  }
+}
+
+@keyframes tally-stroke {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scene-gorilla {
+    animation: gorilla-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @supports (animation-timeline: view()) {
+    .tally {
+      view-timeline: --tally;
+    }
+
+    .tally path {
+      --start: calc(12% + var(--i) * 6%);
+      transform-box: fill-box;
+      transform-origin: top;
+      animation: tally-stroke linear both;
+      animation-timeline: --tally;
+      animation-range: cover var(--start) cover calc(var(--start) + 6%);
+    }
+  }
+}

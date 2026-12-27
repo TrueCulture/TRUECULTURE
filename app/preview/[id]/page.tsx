@@ -26,5 +26,5 @@ export default async function PreviewPage({ params }: { params: Promise<{ id: st
   }
   const page = bundle.pages.find((p) => p.id === id);
   if (!page) notFound();
-  return <Sections sections={page.sections} ctx={createRenderCtx(bundle)} />;
+  return <Sections poster={page.systemKey === "home"} sections={page.sections} ctx={createRenderCtx(bundle)} />;
 }

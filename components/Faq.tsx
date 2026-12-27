@@ -1,18 +1,26 @@
+import JsonLd from "@/components/site/JsonLd";
 import { PlusIcon } from "@/lib/icons";
 
 export type FaqItem = { question: string; answer: string };
 
-export default function Faq({ items }: { items: FaqItem[] }) {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: items.map((f) => ({
-      "@type": "Question",
-      name: f.question,
-      acceptedAnswer: { "@type": "Answer", text: f.answer },
-    })),
-  };
+/** The questions and answers for Google. */
+export function FaqJsonLd({ items }: { items: FaqItem[] }) {
+  return (
+    <JsonLd
+      data={{
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: items.map((f) => ({
+          "@type": "Question",
+          name: f.question,
+          acceptedAnswer: { "@type": "Answer", text: f.answer },
+        })),
+      }}
+    />
+  );
+}
 
+export default function Faq({ items }: { items: FaqItem[] }) {
   return (
     <div className="divide-y divide-ink/10 border-y border-ink/10">
       {items.map((f, i) => (
@@ -26,11 +34,7 @@ export default function Faq({ items }: { items: FaqItem[] }) {
           <p className="-mt-2 max-w-3xl whitespace-pre-line pb-6 leading-relaxed text-ink/65">{f.answer}</p>
         </details>
       ))}
-      <script
-        type="application/ld+json"
-        // JSON.stringify output with "<" escaped cannot break out of the script element.
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
-      />
+      <FaqJsonLd items={items} />
     </div>
   );
 }

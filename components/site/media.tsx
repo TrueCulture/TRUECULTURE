@@ -122,51 +122,6 @@ function SectionHeader({ data, dark }: { data: BlockProps["data"]; dark: boolean
   );
 }
 
-const photoCols = (n: number) =>
-  n === 1 ? "max-w-sm" : n === 2 ? "max-w-3xl sm:grid-cols-2" : n === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2 lg:grid-cols-4";
-
-export function PhotoStripBlock({ data, ctx, layout }: BlockProps) {
-  const bg = asBg(data.background, "light");
-  const dark = bg === "dark";
-  const carousel = data.mobileCarousel !== false;
-  const photos = list<{ image?: unknown; caption?: unknown }>(data.photos)
-    .map((p) => ({ image: p.image, caption: str(p.caption), real: hasMedia(ctx, p.image, "image") }))
-    .filter((p) => p.real || ctx.showPlaceholders);
-  if (!photos.length) return null;
-
-  return (
-    <section className={`${bgClass[bg]} ${dark ? "grain clip" : ""} ${pad(layout.spaceTop)}`}>
-      <div className="mx-auto max-w-site px-6">
-        <SectionHeader data={data} dark={dark} />
-        <MobileCarousel
-          enabled={carousel}
-          tone={dark ? "dark" : "light"}
-          label={str(data.title) || "Foto's"}
-          itemWidth="max-md:*:w-[min(72%,17rem)]"
-          className={`mx-auto mt-12 grid gap-4 md:mt-16 ${photoCols(photos.length)}`}
-        >
-          {photos.map((p, i) => (
-            <FadeIn key={i} className={i % 2 === 1 && photos.length > 2 ? "lg:mt-12" : ""}>
-              <figure>
-                <MediaSlot
-                  ctx={ctx}
-                  kind="photo"
-                  image={p.image}
-                  text={p.caption}
-                  aspect="4/5"
-                  sizes="(min-width: 1024px) 288px, (min-width: 640px) 50vw, 72vw"
-                  className="rounded-tile"
-                />
-                {p.real && p.caption && <figcaption className={`mt-3 text-sm ${dark ? "text-paper/60" : "text-ink/60"}`}>{p.caption}</figcaption>}
-              </figure>
-            </FadeIn>
-          ))}
-        </MobileCarousel>
-      </div>
-    </section>
-  );
-}
-
 type Story = { video?: unknown; poster?: unknown; name?: unknown; role?: unknown; quote?: unknown; transcript?: unknown };
 
 export function VideoStoriesBlock({ data, ctx, layout }: BlockProps) {

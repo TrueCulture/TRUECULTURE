@@ -8,6 +8,7 @@ test.describe.configure({ mode: "serial" });
 const TOKEN = process.env.E2E_SETUP_TOKEN ?? "e2e-setup-token-for-local-tests-only-0123456789";
 const ADMIN = { name: "Test Beheerder", email: "beheer@trueculture.test", password: "een-sterk-wachtwoord-voor-tests" };
 const HOME_ID = "6a1b7c00-0000-4000-8000-000000000001";
+const VACANCIES_ID = "6a1b7c00-0000-4000-8000-000000000002";
 const FIXTURE = path.join(__dirname, "..", "fixtures", "test-image.jpg");
 const VIDEO_FIXTURE = path.join(__dirname, "..", "fixtures", "test-video.webm");
 
@@ -223,7 +224,7 @@ test("theme colours apply site-wide after publishing and can be reset to the ori
   await page.getByRole("button", { name: "Publiceren", exact: true }).click();
   await expectToast(page, /Gepubliceerd/);
   let pub = await publicPage(page, "/");
-  const cta = () => pub.visitor.locator("main").getByRole("link", { name: /Solliciteer in 2 minuten/ }).first();
+  const cta = () => pub.visitor.getByRole("navigation", { name: "Hoofdmenu" }).getByRole("link", { name: "Solliciteer direct" });
   await expect(cta()).toHaveCSS("background-color", "rgb(255, 85, 0)");
   await pub.close();
 
@@ -333,7 +334,7 @@ test("every vacancy has its own page with Google job data and a share image, and
 
 test("a vacancy's address can change, the old address forwards, and two vacancies cannot share one", async ({ request }) => {
   await page.goto("/admin/vacatures");
-  await page.getByRole("link", { name: /Events en in-store/ }).click();
+  await page.getByRole("link", { name: /Events/ }).click();
   await page.getByLabel("URL-naam").fill("events");
   await page.getByRole("button", { name: "Publiceren", exact: true }).click();
   await expectToast(page, /Gepubliceerd/);
@@ -352,8 +353,20 @@ test("a vacancy's address can change, the old address forwards, and two vacancie
   await expectToast(page, /Gepubliceerd/);
 });
 
-test("videos can be uploaded and played; empty photo and video spots show placeholders that can be switched off", async () => {
+test("videos can be uploaded and played; empty photo and video spots stay hidden until their placeholders are switched on", async () => {
+  const togglePlaceholders = async () => {
+    await page.goto("/admin/instellingen");
+    await page.getByRole("switch", { name: "Lege foto- en videoplekken tonen" }).click();
+    await page.getByRole("button", { name: "Publiceren", exact: true }).click();
+    await expectToast(page, /Gepubliceerd/);
+  };
   let pub = await publicPage(page, "/");
+  await expect(pub.visitor.locator("h1")).toBeVisible();
+  await expect(pub.visitor.getByText(/Foto volgt|Video volgt/)).toHaveCount(0);
+  await pub.close();
+
+  await togglePlaceholders();
+  pub = await publicPage(page, "/");
   await expect(pub.visitor.getByText("Foto volgt")).toHaveCount(4);
   await expect(pub.visitor.getByText("Video volgt")).toHaveCount(3);
   await pub.close();
@@ -400,10 +413,7 @@ test("videos can be uploaded and played; empty photo and video spots show placeh
   await page.locator("main ul button").first().click();
   await expect(page.getByRole("link", { name: "Home" })).toBeVisible();
 
-  await page.goto("/admin/instellingen");
-  await page.getByRole("switch", { name: "Lege foto- en videoplekken tonen" }).click();
-  await page.getByRole("button", { name: "Publiceren", exact: true }).click();
-  await expectToast(page, /Gepubliceerd/);
+  await togglePlaceholders();
   pub = await publicPage(page, "/");
   await expect(pub.visitor.getByText("Foto volgt")).toHaveCount(0);
   await expect(pub.visitor.getByText("Video volgt")).toHaveCount(0);
@@ -414,10 +424,6 @@ test("videos can be uploaded and played; empty photo and video spots show placeh
   await expect(pub.visitor.locator("h1")).toBeVisible();
   await expect(pub.visitor.getByText(/Foto volgt|Video volgt/)).toHaveCount(0);
   await pub.close();
-
-  await page.getByRole("switch", { name: "Lege foto- en videoplekken tonen" }).click();
-  await page.getByRole("button", { name: "Publiceren", exact: true }).click();
-  await expectToast(page, /Gepubliceerd/);
 });
 
 test("visitors can start a WhatsApp chat with a ready-made message from every page, and find the contact details", async ({ browser }) => {
@@ -429,13 +435,18 @@ test("visitors can start a WhatsApp chat with a ready-made message from every pa
   };
 
   const desktop = await publicPage(page, "/");
-  const corner = desktop.visitor.getByRole("link", { name: chatName });
-  await expect(corner).toBeVisible();
-  await expect(corner).toHaveAttribute("target", "_blank");
-  expect(await messageOf(corner)).toBe("Hoi! Ik zou graag wat meer willen weten over jullie bedrijf.");
+  const header = desktop.visitor.getByRole("navigation", { name: "Hoofdmenu" });
+  const chat = header.getByRole("link", { name: "App ons" });
+  await expect(chat).toBeVisible();
+  await expect(chat).toHaveAttribute("target", "_blank");
+  expect(await messageOf(chat)).toBe("Hoi! Ik zou graag wat meer willen weten over jullie bedrijf.");
+  await expect(header.getByRole("link", { name: "06 42787443" })).toHaveAttribute("href", "tel:+31642787443");
+  expect(await messageOf(desktop.visitor.getByRole("link", { name: "App je leeftijd, dan hoor je jouw uurloon" }))).toBe(
+    "Hoi! Ik ben … jaar. Wat wordt mijn uurloon?",
+  );
   const footer = desktop.visitor.locator("footer");
   await expect(footer.getByRole("link", { name: "info@trueculture.nl" })).toHaveAttribute("href", "mailto:info@trueculture.nl");
-  await expect(footer.getByRole("link", { name: "+31 6 42787443" })).toHaveAttribute("href", "tel:+31642787443");
+  await expect(footer.getByRole("link", { name: "06 42787443" })).toHaveAttribute("href", "tel:+31642787443");
   await expect(footer.getByRole("link", { name: "Chat direct met ons" })).toHaveAttribute("href", /^https:\/\/wa\.me\/31642787443\?text=/);
   // Search engines learn the contact details from the homepage.
   const organization = (await desktop.visitor.locator('script[type="application/ld+json"]').allTextContents())
@@ -443,6 +454,12 @@ test("visitors can start a WhatsApp chat with a ready-made message from every pa
     .find((d) => d["@type"] === "Organization");
   expect(organization).toMatchObject({ email: "info@trueculture.nl", telephone: "+31642787443" });
 
+  // The other pages have a button in the corner.
+  await desktop.visitor.goto("/vacatures");
+  const corner = desktop.visitor.getByRole("link", { name: chatName });
+  await expect(corner).toBeVisible();
+  await expect(corner).toHaveAttribute("target", "_blank");
+  expect(await messageOf(corner)).toBe("Hoi! Ik zou graag wat meer willen weten over jullie bedrijf.");
   // On a vacancy page the message names the vacancy.
   await desktop.visitor.goto("/vacatures/straatwerving");
   expect(await messageOf(desktop.visitor.getByRole("link", { name: chatName }))).toBe(
@@ -459,12 +476,12 @@ test("visitors can start a WhatsApp chat with a ready-made message from every pa
   // Phones: a round button that makes way for the apply bar, which has the same button next to "Solliciteer".
   const phone = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   const visitor = await phone.newPage();
-  await visitor.goto("/");
+  await visitor.goto("/vacatures");
   const bubble = visitor.locator("a.fixed");
   await expect(bubble).toBeInViewport();
   await expect(bubble).not.toHaveAttribute("inert", "");
   await visitor.evaluate(() => window.scrollTo(0, 1600));
-  const bar = visitor.locator("div.fixed").filter({ has: visitor.getByRole("link", { name: "Solliciteer in 2 minuten" }) });
+  const bar = visitor.locator("div.fixed").filter({ has: visitor.getByRole("link", { name: "Solliciteer nu" }) });
   await expect(bar.getByRole("link", { name: chatName })).toBeInViewport();
   await expect(bubble).toHaveAttribute("inert", "");
   await visitor.evaluate(() => window.scrollTo(0, 0));
@@ -477,8 +494,7 @@ test("visitors can start a WhatsApp chat with a ready-made message from every pa
 });
 
 test("SEO metadata, sitemap and robots.txt come from the CMS", async ({ request }) => {
-  const vacaturesId = "6a1b7c00-0000-4000-8000-000000000002";
-  await page.goto(`/admin/paginas/${vacaturesId}`);
+  await page.goto(`/admin/paginas/${VACANCIES_ID}`);
   await page.getByRole("tab", { name: "SEO en delen" }).click();
   await page.getByLabel("SEO-titel").fill("Vacatures e2e");
   await page.getByLabel("Meta description").fill("Beschrijving uit de e2e-test.");
@@ -538,53 +554,111 @@ test("public pages have no broken images, broken links, console errors or horizo
 test("card lists are swipeable carousels on phones, unchanged on desktop, and can be switched off per section", async ({ browser }) => {
   const phone = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
   const visitor = await phone.newPage();
-  await visitor.goto("/");
-  const steps = visitor.getByRole("group", { name: "Stappen: kies een kaart" });
-  await steps.scrollIntoViewIfNeeded();
-  const dots = steps.getByRole("button");
+  await visitor.goto("/vacatures");
+  const vacancies = visitor.getByRole("group", { name: "Vacatures: kies een kaart" });
+  await vacancies.scrollIntoViewIfNeeded();
+  const dots = vacancies.getByRole("button");
   await expect(dots).toHaveCount(4);
   await expect(dots.first()).toHaveAttribute("aria-current", "true");
   await dots.last().click();
   await expect(dots.last()).toHaveAttribute("aria-current", "true");
   await phone.close();
 
-  const desktop = await publicPage(page, "/");
-  await expect(desktop.visitor.getByRole("group", { name: "Stappen: kies een kaart" })).toBeHidden();
+  const desktop = await publicPage(page, "/vacatures");
+  await expect(desktop.visitor.getByRole("group", { name: "Vacatures: kies een kaart" })).toBeHidden();
   await desktop.close();
 
-  await page.goto(`/admin/paginas/${HOME_ID}`);
-  await page.getByRole("button", { name: /Stappen \(overzicht\)/ }).click();
+  await page.goto(`/admin/paginas/${VACANCIES_ID}`);
+  await page.getByRole("button", { name: /Vacatures \(uitgebreid\)/ }).click();
   await page.getByRole("switch", { name: "Op mobiel naast elkaar tonen (swipen)" }).click();
   await page.getByRole("button", { name: "Publiceren", exact: true }).click();
   await expectToast(page, /Gepubliceerd/);
 
   const phoneAfter = await browser.newContext({ viewport: { width: 390, height: 844 } });
   const after = await phoneAfter.newPage();
-  await after.goto("/");
-  await expect(after.getByRole("group", { name: "Vacatures: kies een kaart" }).first()).toBeAttached();
-  await expect(after.getByRole("group", { name: "Stappen: kies een kaart" })).toHaveCount(0);
+  await after.goto("/vacatures");
+  await expect(after.getByRole("group", { name: "Principes: kies een kaart" })).toBeAttached();
+  await expect(after.getByRole("group", { name: "Vacatures: kies een kaart" })).toHaveCount(0);
   await phoneAfter.close();
 });
 
 test("phones get a fixed apply button after scrolling, except on the application page", async ({ browser }) => {
   const phone = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   const visitor = await phone.newPage();
-  await visitor.goto("/");
-  const sticky = visitor.locator("div.fixed").getByRole("link", { name: "Solliciteer in 2 minuten" });
+  await visitor.goto("/vacatures");
+  const sticky = visitor.locator("div.fixed").getByRole("link", { name: "Solliciteer nu" });
   await expect(sticky).not.toBeInViewport();
   await visitor.evaluate(() => window.scrollTo(0, 1600));
   await expect(sticky).toBeInViewport();
   await sticky.click();
   await expect(visitor).toHaveURL(/\/solliciteren$/);
   await visitor.evaluate(() => window.scrollTo(0, 1600));
-  await expect(visitor.locator("div.fixed").getByRole("link", { name: "Solliciteer in 2 minuten" })).toHaveCount(0);
+  await expect(visitor.locator("div.fixed").getByRole("link", { name: "Solliciteer nu" })).toHaveCount(0);
+  await phone.close();
+});
+
+test("on the homepage, phones always have a way to apply, chat or call on screen", async ({ browser }) => {
+  const phone = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  const visitor = await phone.newPage();
+  await visitor.goto("/");
+  // The buttons at the top and the bottom of the page do the job while they are in view; in between there is a bar.
+  const [opening, closing] = [visitor.locator("[data-actions]").first(), visitor.locator("[data-actions]").last()];
+  const bar = visitor.locator("aside");
+  await expect(opening.getByRole("link", { name: "Solliciteer in 2 minuten" })).toBeInViewport({ ratio: 1 });
+  await expect(opening.getByRole("link", { name: "App ons" })).toBeInViewport({ ratio: 1 });
+  await expect(opening.getByRole("link", { name: "Bel ons" })).toBeInViewport({ ratio: 1 });
+  await expect(bar).toHaveAttribute("inert", "");
+  await expect(bar).not.toBeInViewport();
+
+  await visitor.evaluate(() => window.scrollTo(0, 1600));
+  await expect(bar).not.toHaveAttribute("inert", "");
+  await expect(bar.getByRole("link", { name: "App ons" })).toHaveAttribute("href", /^https:\/\/wa\.me\/31642787443\?text=/);
+  await expect(bar.getByRole("link", { name: "Bel ons" })).toHaveAttribute("href", "tel:+31642787443");
+
+  await closing.scrollIntoViewIfNeeded();
+  await expect(bar).not.toBeInViewport();
+  await visitor.evaluate(() => window.scrollTo(0, 1600));
+  await bar.getByRole("link", { name: "Solliciteer nu" }).click();
+  await expect(visitor).toHaveURL(/\/solliciteren$/);
+  await phone.close();
+});
+
+test("the homepage menu on phones closes with Escape, a tap next to it or a choice", async ({ browser }) => {
+  const phone = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  const visitor = await phone.newPage();
+  await visitor.goto("/");
+  const menu = visitor.getByRole("navigation", { name: "Hoofdmenu" });
+  const link = menu.getByRole("link", { name: "Vacatures" });
+  const open = menu.getByRole("button", { name: "Menu openen" });
+  await open.tap();
+  await expect(link).toBeVisible();
+  await visitor.keyboard.press("Escape");
+  await expect(link).toBeHidden();
+  await expect(open).toBeFocused();
+
+  // The tap lands on one of the opening's buttons, which must not react to it.
+  await open.tap();
+  const button = (await visitor.locator("main").getByRole("link", { name: "Bel ons" }).first().boundingBox())!;
+  await visitor.touchscreen.tap(button.x + button.width / 2, button.y + button.height - 4);
+  await expect(link).toBeHidden();
+  expect(new URL(visitor.url()).pathname).toBe("/");
+
+  // A tablet turned to landscape has room for the full menu; the page behind the open one scrolls again.
+  await open.tap();
+  await visitor.setViewportSize({ width: 1180, height: 820 });
+  await visitor.mouse.wheel(0, 600);
+  await expect.poll(() => visitor.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+  await visitor.setViewportSize({ width: 390, height: 844 });
+
+  await link.tap();
+  await expect(visitor).toHaveURL(/\/vacatures$/);
   await phone.close();
 });
 
 test("on phones the menu slides away while scrolling down and returns when scrolling up", async ({ browser }) => {
   const phone = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   const visitor = await phone.newPage();
-  await visitor.goto("/");
+  await visitor.goto("/vacatures");
   const menu = visitor.getByRole("navigation", { name: "Hoofdmenu" });
   await expect(menu).toBeInViewport();
   await visitor.mouse.wheel(0, 900);

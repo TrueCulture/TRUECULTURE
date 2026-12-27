@@ -109,7 +109,7 @@ const faq = (id: string, background: "white" | "light") =>
   section(id, "faq", {
     eyebrow: "Veelgestelde vragen",
     title: "Goed om te weten",
-    text: `<p>Staat je vraag er niet tussen? Stel hem gerust in het eerste belletje. <a href="/solliciteren">Solliciteer direct</a>, je zit nergens aan vast.</p>`,
+    text: `<p>Staat je vraag er niet tussen? Stel hem gerust in het eerste belletje. <a href="/solliciteren">Solliciteer direct</a>.</p>`,
     background,
     items: faqItems,
   });
@@ -169,7 +169,7 @@ export function seedPages(): SeedPage[] {
         items: [
           { title: "Solliciteer in 2 minuten", description: "Laat je naam, telefoonnummer en woonplaats achter. Een cv of motivatiebrief is niet nodig." },
           { title: "We bellen je binnen 24 uur", description: "We vertellen hoe het werk eruitziet en wat je kunt verdienen, en beantwoorden al je vragen." },
-          { title: "Kennismaken", description: "We spreken af en kijken samen of het werk bij je past. Eerlijk en zonder verplichtingen." },
+          { title: "Kennismaken", description: "We spreken af en kijken samen of het werk bij je past." },
           { title: "Training en je eerste dag", description: "Je krijgt een training en gaat daarna samen met je team het veld in." },
         ],
         mobileCarousel: true,
@@ -366,7 +366,7 @@ export function seedPages(): SeedPage[] {
         bullets: ["Geen cv of motivatiebrief nodig", "Geen ervaring nodig", "Binnen 24 uur een belletje"],
         whatsappLabel: "Eerst een vraag? App ons",
         formTitle: "Jouw gegevens",
-        formIntro: "Het duurt maar 2 minuten en je zit nergens aan vast.",
+        formIntro: "Het duurt maar 2 minuten.",
       }),
       section("solliciteren-next", "numberedCards", {
         eyebrow: "Na je sollicitatie",

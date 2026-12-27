@@ -42,14 +42,18 @@ export function themeToCss(theme: Theme): string {
   const s = theme.shape ?? d.shape;
   const l = theme.layout ?? d.layout;
 
-  const display = pick(displayFonts, t.displayFont, "archivo-condensed" as DisplayFontKey);
-  const body = pick(bodyFonts, t.bodyFont, "inter" as BodyFontKey);
+  const display = pick(displayFonts, t.displayFont, "archivo-wide" as DisplayFontKey);
+  const body = pick(bodyFonts, t.bodyFont, "archivo" as BodyFontKey);
   const allowedWeights = display.weights as readonly number[];
   const wantedWeight = Number(t.displayWeight);
   const weight = allowedWeights.includes(wantedWeight)
     ? wantedWeight
     : allowedWeights[allowedWeights.length - 1];
-  const spacing = pick(sectionSpacings, l.spacing, "normal");
+  const spacing = pick(sectionSpacings, l.spacing, "compact");
+  const titleScale = clamp(t.headingScale, 80, 115, 100) / 100;
+  // Blocks that still carry heading sizes chosen for a condensed typeface (--tc-heading-scale) get
+  // smaller headings with a wide one, so their lines hold about as many words as before.
+  const legacyFit = display.width > 100 ? 0.62 : 1;
 
   const vars: Record<string, string> = {
     "--tc-ink": color("ink"),
@@ -65,13 +69,14 @@ export function themeToCss(theme: Theme): string {
     "--tc-display-width": String(display.width),
     "--tc-display-weight": String(weight),
     "--tc-display-transform": t.displayUppercase === false ? "none" : "uppercase",
-    "--tc-heading-scale": String(clamp(t.headingScale, 80, 115, 100) / 100),
-    "--tc-heading-lh": String(clamp(t.headingLineHeight, 85, 120, 92) / 100),
+    "--tc-title-scale": String(titleScale),
+    "--tc-heading-scale": String(Math.round(titleScale * legacyFit * 1000) / 1000),
+    "--tc-heading-lh": String(clamp(t.headingLineHeight, 85, 120, 105) / 100),
     "--tc-font-body": `var(${body.cssVar})`,
     "--tc-body-scale": String(clamp(t.bodySize, 14, 19, 16) / 16),
     "--tc-lh-scale": String(clamp(t.bodyLineHeight, 130, 190, 150) / 150),
-    "--tc-radius-btn": pick(buttonShapes, s.buttonShape, "pill").radius,
-    "--tc-radius-scale": String(pick(cornerStyles, s.corners, "large").scale),
+    "--tc-radius-btn": pick(buttonShapes, s.buttonShape, "square").radius,
+    "--tc-radius-scale": String(pick(cornerStyles, s.corners, "small").scale),
     "--tc-btn-transform": s.buttonUppercase ? "uppercase" : "none",
     "--tc-container": pick(containerWidths, l.container, "normal").value,
     "--tc-section-y": spacing.mobile,
@@ -81,10 +86,7 @@ export function themeToCss(theme: Theme): string {
     "--tc-watermark": theme.brand?.showGorilla === false ? "0" : "1",
   };
 
-  if (s.shadows === "none") {
-    vars["--tc-shadow-nav"] = "none";
-    vars["--tc-shadow-card"] = "none";
-  }
+  if (s.shadows === "none") vars["--tc-shadow-card"] = "none";
 
   return `:root{${Object.entries(vars)
     .map(([k, v]) => `${k}:${v}`)

@@ -4,8 +4,8 @@ import Nav, { type NavLink } from "@/components/Nav";
 import type { RenderCtx } from "@/lib/cms/render";
 import { themeToCss } from "@/lib/cms/theme-css";
 import { serviceSlug } from "@/lib/cms/render";
-import { telHref, whatsappChat } from "@/lib/whatsapp";
-import FloatingActions, { type ChatLinks } from "./FloatingActions";
+import { displayPhone, telHref, whatsappChat } from "@/lib/whatsapp";
+import ApplyBar, { type ChatLinks } from "./ApplyBar";
 import VisitSourceTracker from "./VisitSourceTracker";
 
 export function ThemeStyle({ ctx }: { ctx: RenderCtx }) {
@@ -65,8 +65,10 @@ export default function SiteChrome({ ctx, children, banner }: { ctx: RenderCtx; 
   const ctaHref = cta.visible ? ctx.href(cta.link) : null;
   const sticky = Boolean(ctaHref && cta.mobileSticky && (cta.mobileLabel || cta.label));
   const chat = chatLinks(ctx);
-  const floatingChat = Boolean(chat && ctx.bundle.settings.contact.whatsappButton);
-  // Pages with the application form, where nothing needs to float over the form.
+  // The WhatsApp button in the menu (computer) and in the apply bar (phones) can be switched off in the settings.
+  const chatButton = Boolean(chat && ctx.bundle.settings.contact.whatsappButton);
+  const phone = telHref(ctx.bundle.settings.contact.phone);
+  // Pages with the application form, where the form itself is the call to action.
   const formPaths = ctx.bundle.pages
     .filter((p) => p.sections.some((s) => s.type === "contactHero" && !s.hidden))
     .map((p) => ctx.pagePath(p.id))
@@ -80,7 +82,7 @@ export default function SiteChrome({ ctx, children, banner }: { ctx: RenderCtx; 
       {banner}
       <a
         href="#inhoud"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-24 focus:z-[60] focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-on-accent"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-20 focus:z-[60] focus:rounded-btn focus:bg-accent focus:px-4 focus:py-2 focus:font-semibold focus:text-on-accent"
       >
         Naar inhoud
       </a>
@@ -92,28 +94,22 @@ export default function SiteChrome({ ctx, children, banner }: { ctx: RenderCtx; 
             ? { label: cta.label, mobileLabel: cta.mobileLabel, href: ctaHref, external: ctx.isExternal(cta.link), form: ctx.isFormLink(cta.link) }
             : null
         }
-        variant={ctx.bundle.theme.layout.navStyle === "bar" ? "bar" : "floating"}
         homeHref={homeHref}
         offsetTop={Boolean(banner)}
         chat={chat}
+        chatButton={chatButton}
+        phone={phone ? { href: phone, label: displayPhone(ctx.bundle.settings.contact.phone) } : null}
       />
       <main id="inhoud">{children}</main>
       <Footer data={footerData(ctx, footerLogo, homeHref, chat)} />
-      {(sticky || floatingChat) && (
-        // Keeps the end of the footer reachable above the fixed buttons.
-        <div className={`h-24 bg-ink ${floatingChat ? "md:h-20" : "md:hidden"}`} aria-hidden="true" />
+      {sticky && ctaHref && (
+        <ApplyBar
+          apply={{ label: cta.mobileLabel || cta.label, href: ctaHref, external: ctx.isExternal(cta.link), form: ctx.isFormLink(cta.link) }}
+          chat={chatButton ? chat : null}
+          phone={phone}
+          formPaths={formPaths}
+        />
       )}
-      <FloatingActions
-        apply={
-          sticky && ctaHref
-            ? { label: cta.mobileLabel || cta.label, href: ctaHref, external: ctx.isExternal(cta.link), form: ctx.isFormLink(cta.link) }
-            : null
-        }
-        chat={chat}
-        phone={telHref(ctx.bundle.settings.contact.phone)}
-        floatingChat={floatingChat}
-        formPaths={formPaths}
-      />
       <VisitSourceTracker />
     </>
   );

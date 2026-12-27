@@ -1,6 +1,8 @@
 // The built-in website content in the CMS format: a recruitment funnel for new field marketers.
 // Used to fill an empty database and as a fallback while no database is configured. Databases filled
 // with an older version are brought up to date by a content migration (see drizzle/content).
+// The redesign of the homepage has no such migration yet: the site runs without a database. Before a
+// database with older content is connected, add one for the new hero and closing fields and the theme.
 import { cta, pageLink } from "./fields";
 import type { Section } from "./blocks";
 import type {
@@ -54,9 +56,11 @@ const closing = (id: string) =>
   section(id, "closingCta", {
     title: "Zin om te",
     highlight: "beginnen?",
-    text: "Laat je nummer achter en we bellen je binnen 24 uur. Of bel of app ons direct op 06 42787443. Een cv is niet nodig.",
+    text: "Laat je nummer achter en we bellen je binnen 24 uur. Een cv is niet nodig.",
     cta: applyFast,
-    showWatermark: true,
+    chatTitle: "Liever eerst appen?",
+    chatNote: "Dit bericht staat al voor je klaar. Je kunt het nog aanpassen.",
+    chatButton: "Open WhatsApp",
   });
 
 // The questions candidates ask before they dare to apply, answered honestly.
@@ -131,20 +135,17 @@ export function seedPages(): SeedPage[] {
         highlight: "per dag",
         highlightNewLine: true,
         intro:
-          "Je krijgt een vast uurloon met daarbovenop provisie. Wat je verdient, hangt af van je resultaat. Je werkt met je team op verschillende locaties in Noord-Nederland, voert gesprekken en helpt mensen om klant te worden. Geen ervaring nodig: wij leren je de rest.",
+          "Je krijgt een vast uurloon met daarbovenop provisie. Wat je verdient, hangt af van je resultaat. Je werkt met je team op verschillende locaties in Noord-Nederland.",
         primaryCta: applyFast,
-        secondaryCta: cta("Bekijk de vacatures", pageLink(P.vacatures)),
+        chatLabel: "App ons",
+        callLabel: "Bel ons",
         trustPoints: ["Geen cv nodig", "Geen ervaring nodig", "Binnen 24 uur een belletje"],
-        showServiceTiles: true,
-        tileLinkLabel: "Bekijk vacature",
-        mobileCarousel: true,
-        showWatermark: true,
-      }),
-      section("home-marquee", "marquee", {
-        items: ["Bijbaan of fulltime", "Vast uurloon plus provisie", "Bonussen", "Gratis trainingen", "Op locatie", "Groningen", "Friesland", "Drenthe", "Teamspirit", "Doorgroeien"],
+        exampleLabel: "Rekenvoorbeeld",
+        exampleText: "4 klanten op een dag",
+        exampleResult: "€320",
+        exampleNote: "Vast uurloon plus provisie",
       }),
       section("home-intro", "introSplit", {
-        eyebrow: "Het werk",
         title: "Wat doe je als field marketeer?",
         body:
           "<p>Als field marketeer ga je op verschillende locaties in gesprek met mensen. Je vertelt over een product, dienst of organisatie van een van onze opdrachtgevers en je helpt mensen om klant te worden.</p>" +
@@ -176,17 +177,13 @@ export function seedPages(): SeedPage[] {
         title: "Kies het werk dat bij je past",
         intro:
           "Overal werk je in een team, met een vast uurloon en daarbovenop provisie. Heb je een voorkeur? Vertel het ons in je sollicitatie.",
-        linkLabel: "Solliciteer direct",
         detailLabel: "Bekijk vacature",
-        mobileCarousel: true,
       }),
       section("home-comparison", "comparison", {
-        eyebrow: "Waarom True Culture",
         title: "Meer dan een gewone bijbaan",
         intro:
           "Bij True Culture krijg je een vast uurloon én provisie, veel gratis trainingen en een gezellig team waarmee je ook buiten het werk op pad gaat.",
         layout: "split",
-        background: "light",
         selfLabel: "Gewone bijbaan",
         usAccent: "True",
         usLabel: "Culture",
@@ -197,10 +194,8 @@ export function seedPages(): SeedPage[] {
           { label: "Sfeer", self: "Je collega's zie je alleen in de pauze", us: "Een gezellig team, met borrels en bedrijfsuitjes" },
           { label: "Groei", self: "Weinig kans om door te groeien", us: "Doorgroeien naar teamleider is mogelijk" },
         ],
-        mobileCarousel: true,
       }),
       section("home-steps", "steps", {
-        eyebrow: "Solliciteren",
         title: "Zo ga je aan de slag",
         cta: cta("Zo werkt het", pageLink(P.zoWerktHet)),
         items: [
@@ -209,7 +204,6 @@ export function seedPages(): SeedPage[] {
           { title: "Kennismaken", description: "We spreken af en kijken samen of het werk bij je past. Eerlijk en zonder verplichtingen." },
           { title: "Training en je eerste dag", description: "Je krijgt een training en gaat daarna samen met je team het veld in." },
         ],
-        mobileCarousel: true,
       }),
       section("home-videos", "videoStories", {
         eyebrow: "In hun eigen woorden",
@@ -708,24 +702,25 @@ export function seedTheme(): Theme {
       accentHover: "#ffda3d",
       onAccent: "#050505",
       ink: "#050505",
-      ink2: "#0e0e0e",
-      ink3: "#161616",
-      line: "#232323",
+      ink2: "#111110",
+      ink3: "#1b1a18",
+      line: "#2b2a27",
       paper: "#ffffff",
-      mist: "#f3f3f1",
+      mist: "#f3f1ea",
     },
+    // Wide and heavy like the logo, in sentence case so words stay apart; one family for headings and text.
     typography: {
-      displayFont: "archivo-condensed",
-      displayWeight: "900",
-      displayUppercase: true,
+      displayFont: "archivo-wide",
+      displayWeight: "800",
+      displayUppercase: false,
       headingScale: 100,
-      headingLineHeight: 92,
-      bodyFont: "inter",
+      headingLineHeight: 105,
+      bodyFont: "archivo",
       bodySize: 16,
       bodyLineHeight: 150,
     },
-    shape: { buttonShape: "pill", buttonUppercase: false, corners: "large", shadows: "soft" },
-    layout: { container: "normal", spacing: "normal", navStyle: "floating", formStyle: "filled" },
+    shape: { buttonShape: "square", buttonUppercase: false, corners: "small", shadows: "none" },
+    layout: { container: "normal", spacing: "compact", formStyle: "filled" },
     brand: { logo: null, favicon: null, showGorilla: true },
   };
 }

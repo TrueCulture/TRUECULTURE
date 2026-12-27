@@ -61,6 +61,7 @@ function backgroundOf(section: Section): Bg {
     case "pageHero":
     case "closingCta":
     case "contactHero":
+    case "comparison":
       return "dark";
     case "introSplit":
     case "servicesDetailed":

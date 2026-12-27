@@ -17,9 +17,18 @@ export function telHref(number: string | null | undefined) {
   return digits.length >= 9 ? `tel:${digits}` : null;
 }
 
+/** A Dutch number the way people here write it: "+31 6 12345678" becomes "06 12345678". */
+export function displayPhone(number: string | null | undefined) {
+  return (number ?? "").trim().replace(/^(\+|00)31\s*(\(0\))?\s*/, "0");
+}
+
+/** The message that is ready to send when a chat opens (naming the vacancy when there is one). */
+export function whatsappMessage(contact: Settings["contact"], vacancyTitle?: string | null) {
+  const vacancyMessage = contact.whatsappVacancyMessage.trim();
+  return (vacancyTitle && vacancyMessage ? vacancyMessage.replaceAll("{vacature}", vacancyTitle) : contact.whatsappMessage).trim();
+}
+
 /** A chat with the company, with the standard message ready to send (naming the vacancy when there is one). */
 export function whatsappChat(contact: Settings["contact"], vacancyTitle?: string | null) {
-  const vacancyMessage = contact.whatsappVacancyMessage.trim();
-  const message = vacancyTitle && vacancyMessage ? vacancyMessage.replaceAll("{vacature}", vacancyTitle) : contact.whatsappMessage;
-  return whatsappHref(contact.whatsapp, message.trim());
+  return whatsappHref(contact.whatsapp, whatsappMessage(contact, vacancyTitle));
 }

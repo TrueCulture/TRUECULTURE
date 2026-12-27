@@ -1,40 +1,43 @@
 @import "tailwindcss";
 
-/* Design tokens. These defaults are the original True Culture look; the CMS theme
-   overrides them per site with a generated :root block (see lib/cms/theme-css.ts). */
+/* Design tokens. These defaults are the True Culture look: asphalt black, road-marking yellow and
+   the wide, heavy typeface of the logo. The CMS theme overrides them per site with a generated
+   :root block (see lib/cms/theme-css.ts). */
 :root {
   --tc-ink: #050505;
-  --tc-ink-2: #0e0e0e;
-  --tc-ink-3: #161616;
-  --tc-line: #232323;
+  --tc-ink-2: #111110;
+  --tc-ink-3: #1b1a18;
+  --tc-line: #2b2a27;
   --tc-paper: #ffffff;
-  --tc-mist: #f3f3f1;
+  --tc-mist: #f3f1ea;
   --tc-accent: #fece00;
   --tc-accent-hover: #ffda3d;
   --tc-on-accent: #050505;
 
   --tc-font-display: var(--font-archivo);
-  --tc-display-width: 62;
-  --tc-display-weight: 900;
-  --tc-display-transform: uppercase;
-  --tc-heading-scale: 1;
-  --tc-heading-lh: 0.92;
-  --tc-font-body: var(--font-inter);
+  --tc-display-width: 125;
+  --tc-display-weight: 800;
+  --tc-display-transform: none;
+  /* Headings in the new blocks (text-title, text-subtitle) follow --tc-title-scale. The older
+     text-4xl…9xl sizes were chosen for a condensed typeface and are scaled down for a wide one. */
+  --tc-title-scale: 1;
+  --tc-heading-scale: 0.62;
+  --tc-heading-lh: 1.05;
+  --tc-font-body: var(--font-archivo);
   --tc-body-scale: 1;
   --tc-lh-scale: 1;
 
-  --tc-radius-btn: 9999px;
-  --tc-radius-scale: 1;
+  --tc-radius-btn: 0.125rem;
+  --tc-radius-scale: 0.3;
   --tc-btn-transform: none;
-  --tc-shadow-nav: 0 10px 40px -10px rgba(0, 0, 0, 0.6);
   --tc-shadow-card: 0 30px 80px -20px rgba(0, 0, 0, 0.6);
   --tc-watermark: 1;
 
   --tc-container: 72rem;
-  --tc-section-y: 5rem;
-  --tc-section-y-md: 9rem;
-  --tc-section-y-sm: 4rem;
-  --tc-section-y-sm-md: 8rem;
+  --tc-section-y: 4rem;
+  --tc-section-y-md: 7rem;
+  --tc-section-y-sm: 3rem;
+  --tc-section-y-sm-md: 6rem;
 }
 
 @theme inline {
@@ -50,6 +53,8 @@
   /* WhatsApp's green, a shade darker so the white logo on it stays clearly visible. */
   --color-whatsapp: #1da851;
   --color-whatsapp-hover: #178f45;
+  /* The green of a message you sent, as WhatsApp shows it on a dark screen. */
+  --color-whatsapp-sent: #005c4b;
   --font-sans: var(--tc-font-body), system-ui, sans-serif;
   --font-display: var(--tc-font-display), "Arial Narrow", sans-serif;
 
@@ -69,6 +74,8 @@
   --text-base: calc(1rem * var(--tc-body-scale));
   --text-lg: calc(1.125rem * var(--tc-body-scale));
   --text-xl: calc(1.25rem * var(--tc-body-scale));
+  --text-title: calc(clamp(1.625rem, 1.2rem + 1.9vw, 2.75rem) * var(--tc-title-scale));
+  --text-subtitle: calc(clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem) * var(--tc-title-scale));
   --text-4xl: calc(2.25rem * var(--tc-heading-scale));
   --text-5xl: calc(3rem * var(--tc-heading-scale));
   --text-6xl: calc(3.75rem * var(--tc-heading-scale));
@@ -87,10 +94,38 @@
   font-weight: var(--tc-display-weight);
   text-transform: var(--tc-display-transform);
   line-height: var(--tc-heading-lh);
-  letter-spacing: -0.005em;
+  letter-spacing: -0.01em;
+  /* Heavy letters need a little more air between words, or two words read as one. */
+  word-spacing: 0.06em;
   text-wrap: balance;
   overflow-wrap: break-word;
+  /* Only words too long for a phone screen are broken, never short ones at the end of a line. */
   hyphens: auto;
+  hyphenate-limit-chars: 12 5 5;
+}
+
+/* The poster headline: capitals in the heaviest cut, like the logo. Its lines are sized to the
+   width of their column (see PosterTitle), so no spacing is added here. */
+@utility poster {
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" var(--tc-display-width);
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 0.92;
+  /* Without kerning a line is exactly as wide as its letters, so two lines end on the same edge. */
+  font-kerning: none;
+  /* A word that is wider than the screen at the smallest size breaks instead of pushing the page wide. */
+  overflow-wrap: anywhere;
+}
+
+/* One focus ring for every link and button: dark against light, yellow against dark. A black button
+   swaps the two colours (--focus-inner, --focus-outer), or its ring would vanish on yellow. */
+@utility focus-ring {
+  &:focus-visible {
+    outline: 2px solid var(--focus-inner, var(--color-ink));
+    outline-offset: 0;
+    box-shadow: 0 0 0 4px var(--focus-outer, var(--color-accent));
+  }
 }
 
 @utility wordmark {
@@ -126,13 +161,6 @@
   }
 }
 
-@utility py-section-lg {
-  padding-block: var(--tc-section-y);
-  @media (width >= 48rem) {
-    padding-block: calc(var(--tc-section-y-md) + 1rem);
-  }
-}
-
 @utility py-section-sm {
   padding-block: var(--tc-section-y-sm);
   @media (width >= 48rem) {
@@ -147,23 +175,27 @@
   }
 }
 
-@utility shadow-nav {
-  box-shadow: var(--tc-shadow-nav);
-}
-
 @utility shadow-card {
   box-shadow: var(--tc-shadow-card);
 }
 
 html {
-  /* Keeps anchors and focused fields clear of the fixed menu, the apply bar on phones and the chat button. */
-  scroll-padding-top: 6rem;
-  scroll-padding-bottom: 6.5rem;
+  /* Keeps anchors and focused fields clear of the fixed menu and the apply bar on phones. */
+  scroll-padding-top: 5.5rem;
+  scroll-padding-bottom: 5.5rem;
 }
 
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
+  }
+}
+
+/* The open phone menu covers the whole screen, so the page behind it stays where it is. The menu only
+   exists while it is open, and only below the width at which the links move into the bar. */
+@media (width < 48rem) {
+  html:has(#mobiel-menu) {
+    overflow: hidden;
   }
 }
 
@@ -199,15 +231,6 @@ body {
   }
 }
 
-.grain::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  opacity: 0.05;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
 
 /* Rich text written in the CMS editor. */
 .rich > * + * {
@@ -281,7 +304,7 @@ body {
     /* Barely visible rather than invisible: browsers skip fully transparent text when they time how
        fast the main content appears (LCP), which would then be measured on something else. */
     opacity: 0.02;
-    transform: translateY(16px);
+    transform: translateY(12px);
   }
 }
 
@@ -296,9 +319,20 @@ body {
   }
 }
 
+@keyframes tc-menu-in {
+  from {
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .rise {
-    animation: tc-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: tc-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  /* The phone menu covers the page, so it only fades in: nothing has to move. */
+  .menu-in {
+    animation: tc-menu-in 0.15s ease-out both;
   }
 
   @supports (animation-timeline: view()) {

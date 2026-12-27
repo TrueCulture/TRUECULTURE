@@ -1,6 +1,6 @@
 import { backgroundOptions, defaultsFor, type FieldDef, type Values } from "./fields";
 
-const eyebrow: FieldDef = { key: "eyebrow", label: "Label boven de kop", type: "text", max: 60, help: "Kort label met een geel bolletje, bijv. ‘Diensten’." };
+const eyebrow: FieldDef = { key: "eyebrow", label: "Regel boven de kop", type: "text", max: 60, help: "Een korte regel in rustige letters boven de kop, bijv. ‘Vacatures’. Leeg = geen regel." };
 const title: FieldDef = { key: "title", label: "Kop", type: "text", max: 160 };
 const highlight: FieldDef = { key: "highlight", label: "Geel gemarkeerd deel van de kop", type: "text", max: 120, help: "Wordt direct na de kop in het geel getoond. Laat leeg als je geen geel deel wilt." };
 const intro: FieldDef = { key: "intro", label: "Introductietekst", type: "textarea", max: 600 };
@@ -42,7 +42,7 @@ export type BlockDef = {
 export const blockDefs = {
   hero: {
     label: "Grote openingskop",
-    description: "De grote kop bovenaan de homepage, met knoppen en optioneel de vacaturetegels.",
+    description: "De kop bovenaan de homepage als affiche, met knoppen om te solliciteren, te appen en te bellen, en een rekenvoorbeeld naast de gorilla.",
     category: "Kop",
     fields: [
       eyebrow,
@@ -51,14 +51,15 @@ export const blockDefs = {
       { key: "highlightNewLine", label: "Geel deel op een nieuwe regel", type: "boolean" },
       intro,
       { key: "primaryCta", label: "Hoofdknop (geel)", type: "cta" },
-      { key: "secondaryCta", label: "Tweede knop", type: "cta" },
+      { key: "chatLabel", label: "Tekst op de WhatsApp-knop", type: "text", max: 30, help: "Opent WhatsApp met het nummer en het bericht uit Instellingen. Leeg = geen knop." },
+      { key: "callLabel", label: "Tekst op de belknop", type: "text", max: 30, help: "Belt het telefoonnummer uit Instellingen; op grotere schermen staat het nummer zelf op de knop. Leeg = geen knop." },
       { key: "trustPoints", label: "Korte zekerheden onder de knoppen", type: "stringList", itemLabel: "Punt", max: 4, help: "Bijv. ‘Geen cv nodig’. Haalt drempels weg vlak bij de knop." },
-      { key: "showServiceTiles", label: "Vacaturetegels onder de kop tonen", type: "boolean" },
-      { key: "tileLinkLabel", label: "Linktekst op de vacaturetegels", type: "text", max: 40 },
-      { ...mobileCarousel, label: "Vacaturetegels op mobiel naast elkaar tonen (swipen)" },
-      watermark,
+      { key: "exampleLabel", label: "Rekenvoorbeeld: titel", type: "text", max: 40 },
+      { key: "exampleText", label: "Rekenvoorbeeld: wat je doet", type: "text", max: 60, help: "Bijv. ‘4 klanten op een dag’. Begint de tekst met een getal tot en met 10, dan staan er zoveel turfstreepjes boven." },
+      { key: "exampleResult", label: "Rekenvoorbeeld: wat het oplevert", type: "text", max: 20, help: "Bijv. ‘€320’. Leeg = geen rekenvoorbeeld. Gebruik alleen een bedrag dat klopt." },
+      { key: "exampleNote", label: "Rekenvoorbeeld: toelichting", type: "text", max: 80 },
     ],
-    defaults: { highlightNewLine: true, showServiceTiles: true, tileLinkLabel: "Meer weten", mobileCarousel: true, showWatermark: true },
+    defaults: { highlightNewLine: true },
   },
   pageHero: {
     label: "Paginakop",
@@ -74,31 +75,24 @@ export const blockDefs = {
     fields: [{ key: "items", label: "Trefwoorden", type: "stringList", itemLabel: "Trefwoord", max: 20 }],
   },
   introSplit: {
-    label: "Tekst met kaart",
-    description: "Kop en tekst links, zwarte kaart met opsomming rechts.",
+    label: "Tekst met lijst",
+    description: "Kop en tekst links, een lijst met punten rechts.",
     category: "Tekst",
     fields: [
       eyebrow,
       title,
       { key: "body", label: "Tekst", type: "richtext" },
       { key: "cta", label: "Knop", type: "cta" },
-      { key: "cardTitle", label: "Titel van de kaart", type: "text", max: 80 },
-      { key: "cardItems", label: "Punten in de kaart", type: "stringList", itemLabel: "Punt", max: 8 },
+      { key: "cardTitle", label: "Titel boven de lijst", type: "text", max: 80 },
+      { key: "cardItems", label: "Punten in de lijst", type: "stringList", itemLabel: "Punt", max: 8 },
     ],
   },
   servicesOverview: {
     label: "Vacatures (overzicht)",
-    description: "Zwart paneel met alle gepubliceerde vacatures in kaarten.",
+    description: "Alle gepubliceerde vacatures als lijst; elke regel opent de pagina van die vacature.",
     category: "Collecties",
-    fields: [
-      eyebrow,
-      title,
-      intro,
-      { key: "linkLabel", label: "Linktekst per vacature (als die zelf geen knop heeft)", type: "text", max: 40 },
-      detailLabel,
-      mobileCarousel,
-    ],
-    defaults: { linkLabel: "Lees meer", detailLabel: "Bekijk vacature", mobileCarousel: true },
+    fields: [eyebrow, title, intro, detailLabel],
+    defaults: { detailLabel: "Bekijk vacature" },
   },
   servicesDetailed: {
     label: "Vacatures (uitgebreid)",
@@ -109,7 +103,7 @@ export const blockDefs = {
   },
   comparison: {
     label: "Vergelijking",
-    description: "Tabel die twee aanpakken naast elkaar zet.",
+    description: "Zwarte sectie met een tabel die twee keuzes naast elkaar zet.",
     category: "Inhoud",
     fields: [
       eyebrow,
@@ -119,34 +113,30 @@ export const blockDefs = {
         { value: "split", label: "Kop links, tekst rechts" },
         { value: "stacked", label: "Kop en tekst onder elkaar" },
       ] },
-      { ...background, options: backgroundOptions.filter((o) => o.value !== "dark") },
       { key: "selfLabel", label: "Kolomtitel links", type: "text", max: 40 },
       { key: "usAccent", label: "Kolomtitel rechts – geel deel", type: "text", max: 30 },
       { key: "usLabel", label: "Kolomtitel rechts – wit deel", type: "text", max: 30 },
       { key: "rows", label: "Rijen", type: "repeater", itemLabel: "Rij", titleKey: "label", max: 10, fields: [
         { key: "label", label: "Onderdeel", type: "text", max: 80 },
         { key: "self", label: "Linkerkolom", type: "text", max: 120 },
-        { key: "us", label: "Rechterkolom (met vinkje)", type: "text", max: 120 },
+        { key: "us", label: "Rechterkolom", type: "text", max: 120 },
       ] },
-      mobileCarousel,
     ],
-    defaults: { layout: "split", background: "light", selfLabel: "Zelf doen", usAccent: "True", usLabel: "Culture", mobileCarousel: true },
+    defaults: { layout: "split", selfLabel: "Zelf doen", usAccent: "True", usLabel: "Culture" },
   },
   steps: {
     label: "Stappen (overzicht)",
-    description: "Genummerde stappen in kaarten naast elkaar.",
+    description: "Stappen op een tijdlijn: naast elkaar op de computer, onder elkaar op de telefoon.",
     category: "Inhoud",
     fields: [
       eyebrow,
       title,
-      { key: "cta", label: "Knop naast de kop", type: "cta" },
+      { key: "cta", label: "Link naast de kop", type: "cta" },
       { key: "items", label: "Stappen", type: "repeater", itemLabel: "Stap", titleKey: "title", max: 8, fields: [
         { key: "title", label: "Titel", type: "text", max: 60 },
         { key: "description", label: "Omschrijving", type: "textarea", max: 400 },
       ] },
-      mobileCarousel,
     ],
-    defaults: { mobileCarousel: true },
   },
   stepsDetailed: {
     label: "Stappen (uitgebreid)",
@@ -201,10 +191,22 @@ export const blockDefs = {
   },
   closingCta: {
     label: "Afsluitende oproep",
-    description: "Zwarte sectie met grote kop en één duidelijke knop.",
+    description: "Gele band met grote kop, de sollicitatieknop, het telefoonnummer en het WhatsApp-bericht dat al klaarstaat.",
     category: "Oproep",
-    fields: [title, highlight, { key: "text", label: "Tekst", type: "textarea", max: 400 }, { key: "cta", label: "Knop", type: "cta" }, watermark],
-    defaults: { showWatermark: true },
+    fields: [
+      title,
+      { ...highlight, label: "Tweede regel van de kop", help: "Staat op een eigen regel onder de kop. Laat leeg voor een kop van één regel." },
+      { key: "text", label: "Tekst", type: "textarea", max: 400 },
+      { key: "cta", label: "Knop", type: "cta" },
+      { key: "chatTitle", label: "WhatsApp-kaart: titel", type: "text", max: 60, help: "De kaart toont het bericht uit Instellingen dat in WhatsApp klaarstaat. Leeg = geen kaart." },
+      { key: "chatNote", label: "WhatsApp-kaart: toelichting", type: "text", max: 120 },
+      { key: "chatButton", label: "WhatsApp-kaart: knoptekst", type: "text", max: 30 },
+    ],
+    defaults: {
+      chatTitle: "Liever eerst appen?",
+      chatNote: "Dit bericht staat al voor je klaar. Je kunt het nog aanpassen.",
+      chatButton: "Open WhatsApp",
+    },
   },
   storySplit: {
     label: "Verhaal met beeld",

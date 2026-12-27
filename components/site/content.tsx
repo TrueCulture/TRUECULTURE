@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Button from "@/components/Button";
 import Comparison, { type ComparisonRow } from "@/components/Comparison";
 import Eyebrow from "@/components/Eyebrow";
@@ -6,16 +7,29 @@ import Faq, { type FaqItem } from "@/components/Faq";
 import GorillaMark from "@/components/GorillaMark";
 import Marquee from "@/components/Marquee";
 import type { CtaValue } from "@/lib/cms/fields";
-import { CheckIcon } from "@/lib/icons";
+import { ArrowRightIcon, CheckIcon, PhoneIcon, WhatsAppIcon } from "@/lib/icons";
+import { displayPhone, telHref, whatsappChat, whatsappMessage } from "@/lib/whatsapp";
 import { MediaSlot } from "./media";
 import MobileCarousel from "./MobileCarousel";
-import { asBg, bgClass, list, MediaImage, pad, RichText, str, Title, type BlockProps } from "./shared";
+import { asBg, bgClass, list, MediaImage, pad, PosterTitle, RichText, SectionHeading, str, type BlockProps } from "./shared";
 
 const nn = (i: number) => String(i + 1).padStart(2, "0");
 
-function CtaButton({ cta, ctx, variant = "primary", arrow = true }: { cta: CtaValue; ctx: BlockProps["ctx"]; variant?: "primary" | "dark" | "outline-dark" | "outline-light"; arrow?: boolean }) {
+function CtaButton({
+  cta,
+  ctx,
+  variant = "primary",
+  arrow = true,
+  size,
+}: {
+  cta: CtaValue;
+  ctx: BlockProps["ctx"];
+  variant?: "primary" | "dark" | "outline-dark" | "outline-light";
+  arrow?: boolean;
+  size?: "lg" | "xl";
+}) {
   return (
-    <Button href={ctx.href(cta?.link)} newTab={ctx.isExternal(cta?.link)} variant={variant} arrow={arrow}>
+    <Button href={ctx.href(cta?.link)} newTab={ctx.isExternal(cta?.link)} variant={variant} arrow={arrow} size={size}>
       {cta?.label}
     </Button>
   );
@@ -32,79 +46,55 @@ export function MarqueeBlock({ data }: BlockProps) {
 
 export function IntroSplitBlock({ data, ctx, layout }: BlockProps) {
   const ctaValue = data.cta as CtaValue;
+  const items = list<string>(data.cardItems).filter(Boolean);
   return (
-    <div className="bg-mist">
-      <section className={`mx-auto max-w-site px-6 ${pad(layout.spaceTop)}`}>
-        <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-20">
-          <FadeIn>
-            {str(data.eyebrow) && <Eyebrow tone="light">{str(data.eyebrow)}</Eyebrow>}
-            <h2 className="display mt-6 text-fluid-6xl text-ink md:text-7xl">{str(data.title)}</h2>
-            <RichText html={str(data.body)} className="mt-8 text-lg leading-relaxed text-ink/70" />
-            {ctx.href(ctaValue?.link) && ctaValue?.label && (
-              <div className="mt-9">
-                <CtaButton cta={ctaValue} ctx={ctx} variant="outline-dark" />
-              </div>
-            )}
-          </FadeIn>
-
-          <FadeIn delay={120}>
-            <div className="relative overflow-hidden rounded-box bg-ink p-8 sm:p-12">
-              <GorillaMark watermark className="absolute -bottom-6 -right-6 w-[300px] text-accent/[0.12] sm:-bottom-10 sm:-right-16 sm:w-[440px]" />
-              {str(data.cardTitle) && (
-                <p className="relative text-sm font-semibold uppercase tracking-[0.18em] text-accent">{str(data.cardTitle)}</p>
-              )}
-              <ul className="relative mt-8 space-y-6">
-                {list<string>(data.cardItems).map((p, i) => (
-                  <li key={i} className="flex items-start gap-4">
-                    <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent text-on-accent">
-                      <CheckIcon className="h-4 w-4" />
-                    </span>
-                    <span className="text-lg leading-snug text-paper">{p}</span>
-                  </li>
-                ))}
-              </ul>
+    <section className={`bg-mist text-ink ${pad(layout.spaceTop)}`}>
+      <div className="mx-auto grid max-w-site gap-12 px-6 lg:grid-cols-[1.15fr_1fr] lg:gap-20">
+        <div>
+          <SectionHeading eyebrow={str(data.eyebrow)} title={str(data.title)} />
+          <RichText html={str(data.body)} className="mt-6 max-w-xl text-lg leading-relaxed text-ink/70" />
+          {ctx.href(ctaValue?.link) && ctaValue?.label && (
+            <div className="mt-8">
+              <CtaButton cta={ctaValue} ctx={ctx} variant="dark" />
             </div>
-          </FadeIn>
+          )}
         </div>
-      </section>
-    </div>
+
+        {items.length > 0 && (
+          <div>
+            {str(data.cardTitle) && <h3 className="display text-subtitle">{str(data.cardTitle)}</h3>}
+            {/* One tally stroke per point: the mark the whole site counts with. */}
+            <ul className="mt-5 border-t-2 border-ink">
+              {items.map((item, i) => (
+                <li key={i} className="flex gap-4 border-b border-ink/15 py-4 text-lg leading-snug">
+                  <span aria-hidden="true" className="mt-0.5 h-6 w-1 shrink-0 bg-accent" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+    </section>
   );
 }
 
 export function ComparisonBlock({ data, layout }: BlockProps) {
-  const bg = asBg(data.background, "light");
-  const stacked = data.layout === "stacked";
+  const intro = str(data.intro);
   return (
-    <section className={`${bgClass[bg]} ${pad(layout.spaceTop)}`}>
+    <section className={`bg-ink text-paper ${pad(layout.spaceTop)}`}>
       <div className="mx-auto max-w-site px-6">
-        <FadeIn>
-          {stacked ? (
-            <div className="max-w-3xl">
-              {str(data.eyebrow) && <Eyebrow tone="light">{str(data.eyebrow)}</Eyebrow>}
-              <h2 className="display mt-6 text-fluid-6xl text-ink md:text-7xl">{str(data.title)}</h2>
-              {str(data.intro) && <p className="mt-6 text-lg leading-relaxed text-ink/65">{str(data.intro)}</p>}
-            </div>
-          ) : (
-            <div className="grid gap-8 lg:grid-cols-2 lg:items-end">
-              <div>
-                {str(data.eyebrow) && <Eyebrow tone="light">{str(data.eyebrow)}</Eyebrow>}
-                <h2 className="display mt-6 text-fluid-6xl text-ink md:text-7xl">{str(data.title)}</h2>
-              </div>
-              {str(data.intro) && <p className="text-lg leading-relaxed text-ink/65 lg:pb-2">{str(data.intro)}</p>}
-            </div>
-          )}
-        </FadeIn>
-        <FadeIn delay={100}>
-          <div className="mt-16">
-            <Comparison
-              rows={list<ComparisonRow>(data.rows)}
-              selfLabel={str(data.selfLabel)}
-              usAccent={str(data.usAccent)}
-              usLabel={str(data.usLabel)}
-              carousel={data.mobileCarousel !== false}
-            />
+        {data.layout === "stacked" ? (
+          <SectionHeading eyebrow={str(data.eyebrow)} title={str(data.title)} intro={intro} tone="dark" />
+        ) : (
+          <div className="grid gap-5 lg:grid-cols-2 lg:items-end lg:gap-20">
+            <SectionHeading eyebrow={str(data.eyebrow)} title={str(data.title)} tone="dark" />
+            {intro && <p className="max-w-xl text-lg leading-relaxed text-paper/70">{intro}</p>}
           </div>
-        </FadeIn>
+        )}
+        <div className="mt-10 md:mt-14">
+          <Comparison rows={list<ComparisonRow>(data.rows)} selfLabel={str(data.selfLabel)} usAccent={str(data.usAccent)} usLabel={str(data.usLabel)} />
+        </div>
       </div>
     </section>
   );
@@ -112,30 +102,38 @@ export function ComparisonBlock({ data, layout }: BlockProps) {
 
 export function StepsBlock({ data, ctx, layout }: BlockProps) {
   const items = list<{ title: string; description: string }>(data.items);
-  const carousel = data.mobileCarousel !== false;
+  const more = data.cta as CtaValue;
+  const moreHref = ctx.href(more?.link);
   return (
-    <section className={`bg-paper ${pad(layout.spaceTop)}`}>
+    <section className={`bg-paper text-ink ${pad(layout.spaceTop)}`}>
       <div className="mx-auto max-w-site px-6">
-        <FadeIn>
-          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-            <div>
-              {str(data.eyebrow) && <Eyebrow tone="light">{str(data.eyebrow)}</Eyebrow>}
-              <h2 className="display mt-6 text-fluid-6xl text-ink md:text-7xl">{str(data.title)}</h2>
-            </div>
-            <CtaButton cta={data.cta as CtaValue} ctx={ctx} variant="outline-dark" />
-          </div>
-        </FadeIn>
+        <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between md:gap-8">
+          <SectionHeading eyebrow={str(data.eyebrow)} title={str(data.title)} />
+          {moreHref && more?.label && (
+            <Link
+              href={moreHref}
+              {...(ctx.isExternal(more.link) ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+              className="group focus-ring inline-flex min-h-11 shrink-0 items-center gap-2 self-start font-semibold underline decoration-accent decoration-2 underline-offset-4 md:self-auto"
+            >
+              {more.label}
+              <ArrowRightIcon className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5" />
+            </Link>
+          )}
+        </div>
 
-        <MobileCarousel as="ol" enabled={carousel} label="Stappen" className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {/* A timeline: a rail down the side on phones, across the top on wide screens. The first step is where you start. */}
+        <ol className="mt-10 lg:mt-14 lg:grid lg:grid-cols-4">
           {items.map((step, i) => (
-            <FadeIn as="li" key={i} className={`flex h-full flex-col rounded-card bg-mist p-8 ${carousel ? "max-md:p-6" : ""}`}>
-              <span className={`display text-7xl text-ink ${carousel ? "max-md:text-6xl" : ""}`}>{nn(i)}</span>
-              <span className={`mt-6 h-1 w-10 rounded-full bg-accent ${carousel ? "max-md:mt-5" : ""}`} />
-              <h3 className={`mt-6 text-xl font-semibold text-ink ${carousel ? "max-md:mt-5" : ""}`}>{step.title}</h3>
-              <p className="mt-3 leading-relaxed text-ink/65">{step.description}</p>
-            </FadeIn>
+            <li key={i} className="relative border-l-2 border-ink pb-8 pl-6 last:pb-0 lg:border-l-0 lg:border-t-2 lg:pb-0 lg:pl-0 lg:pr-8 lg:pt-8">
+              <span
+                aria-hidden="true"
+                className={`absolute -left-[7px] top-0 h-3 w-3 lg:-top-[7px] lg:left-0 ${i === 0 ? "border-2 border-ink bg-accent" : "bg-ink"}`}
+              />
+              <h3 className="text-lg font-semibold leading-snug max-lg:-mt-1.5">{step.title}</h3>
+              <p className="mt-2 leading-relaxed text-ink/70">{step.description}</p>
+            </li>
           ))}
-        </MobileCarousel>
+        </ol>
       </div>
     </section>
   );
@@ -185,46 +183,56 @@ export function StepsDetailedBlock({ data, layout }: BlockProps) {
 export function FaqBlock({ data, layout }: BlockProps) {
   const bg = asBg(data.background, "light");
   return (
-    <section className={`${bgClass[bg]} ${pad(layout.spaceTop)}`}>
-      <div className="mx-auto grid max-w-site gap-12 px-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-        <FadeIn>
-          {str(data.eyebrow) && <Eyebrow tone="light">{str(data.eyebrow)}</Eyebrow>}
-          <h2 className="display mt-6 text-fluid-6xl text-ink md:text-7xl">{str(data.title)}</h2>
-          <RichText html={str(data.text)} className="mt-6 text-lg text-ink/65 [&_a]:text-ink" />
-        </FadeIn>
-        <FadeIn delay={100}>
-          <Faq items={list<FaqItem>(data.items)} />
-        </FadeIn>
+    <section className={`${bgClass[bg]} text-ink ${pad(layout.spaceTop)}`}>
+      <div className="mx-auto grid max-w-site gap-10 px-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+        <div>
+          <SectionHeading eyebrow={str(data.eyebrow)} title={str(data.title)} />
+          <RichText html={str(data.text)} className="mt-5 max-w-md text-lg leading-relaxed text-ink/70 [&_a]:text-ink" />
+        </div>
+        <Faq items={list<FaqItem>(data.items)} />
       </div>
     </section>
   );
 }
 
+/** The last word on every page: a yellow band with the three ways to get in touch. */
 export function ClosingCtaBlock({ data, ctx }: BlockProps) {
+  const { contact } = ctx.bundle.settings;
+  const phone = telHref(contact.phone);
+  // On a vacancy page the chat opens with a message that names the vacancy.
+  const chat = whatsappChat(contact, ctx.vacancy?.title);
+  const message = whatsappMessage(contact, ctx.vacancy?.title);
+  const chatTitle = str(data.chatTitle);
+  const showChat = Boolean(chat && message && chatTitle);
   return (
-    <section className="grain clip bg-ink">
-      {Boolean(data.showWatermark) && (
-        <GorillaMark
-          watermark
-          className="absolute left-1/2 top-1/2 w-[110%] max-w-none -translate-x-1/2 -translate-y-1/2 text-white/[0.05] md:w-[min(900px,100%)] md:text-white/[0.035]"
-        />
-      )}
-      <div className="relative mx-auto max-w-site px-6 py-section-lg text-center">
-        <FadeIn>
-          <h2 className="display mx-auto max-w-4xl text-fluid-6xl text-paper sm:text-7xl md:text-8xl">
-            <Title title={str(data.title)} highlight={str(data.highlight)} />
-          </h2>
-        </FadeIn>
-        {str(data.text) && (
-          <FadeIn delay={100}>
-            <p className="mx-auto mt-7 max-w-xl text-lg text-paper/65">{str(data.text)}</p>
-          </FadeIn>
-        )}
-        <FadeIn delay={200}>
-          <div className="mt-10 flex justify-center">
-            <CtaButton cta={data.cta as CtaValue} ctx={ctx} />
+    <section className="bg-accent text-on-accent">
+      <div className={`mx-auto grid max-w-site gap-12 px-6 py-section lg:items-center lg:gap-20 ${showChat ? "lg:grid-cols-[1.1fr_1fr]" : ""}`}>
+        <div>
+          <PosterTitle title={str(data.title)} highlight={str(data.highlight)} highlightClass="" className="max-w-[30rem]" />
+          {str(data.text) && <p className="mt-6 max-w-md text-lg leading-relaxed">{str(data.text)}</p>}
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <CtaButton cta={data.cta as CtaValue} ctx={ctx} variant="dark" size="xl" />
+            <Button href={phone} variant="outline-dark" icon={<PhoneIcon className="h-5 w-5 shrink-0" />} size="xl" className="tabular-nums">
+              Bel {displayPhone(contact.phone)}
+            </Button>
           </div>
-        </FadeIn>
+        </div>
+
+        {showChat && (
+          <div className="rounded-inner bg-ink p-6 text-paper sm:p-8">
+            <p className="flex items-center gap-2 text-sm font-medium text-paper/70">
+              <WhatsAppIcon className="h-4 w-4 text-whatsapp" />
+              WhatsApp
+            </p>
+            <h3 className="display mt-3 text-subtitle">{chatTitle}</h3>
+            {/* The message exactly as it will be in the chat, shown the way a sent message looks. */}
+            <p className="ml-auto mt-6 w-fit max-w-[92%] rounded-inner rounded-br-none bg-whatsapp-sent px-4 py-3 leading-snug">{message}</p>
+            {str(data.chatNote) && <p className="mt-3 text-sm text-paper/60">{str(data.chatNote)}</p>}
+            <Button href={chat} newTab variant="light" icon={<WhatsAppIcon className="h-5 w-5 shrink-0 text-whatsapp" />} className="mt-6 w-full">
+              {str(data.chatButton) || chatTitle}
+            </Button>
+          </div>
+        )}
       </div>
     </section>
   );

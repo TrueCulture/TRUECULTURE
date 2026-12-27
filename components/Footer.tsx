@@ -1,6 +1,8 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import GorillaMark from "@/components/GorillaMark";
 import { WhatsAppIcon } from "@/lib/icons";
+import { displayPhone, telHref } from "@/lib/whatsapp";
 
 export type FooterData = {
   logo: ReactNode;
@@ -12,6 +14,10 @@ export type FooterData = {
   socials: { platform: string; url: string }[];
   copyright: string;
 };
+
+// Every link is at least 44px tall, so it is easy to hit with a thumb.
+const quietLink = "focus-ring inline-flex min-h-11 items-center gap-2 transition-colors duration-150 hover:text-paper";
+const linkClass = `${quietLink} text-paper/70`;
 
 function FooterLink({ href, external, className, children }: { href: string; external: boolean; className: string; children: ReactNode }) {
   return external ? (
@@ -26,51 +32,21 @@ function FooterLink({ href, external, className, children }: { href: string; ext
 }
 
 export default function Footer({ data }: { data: FooterData }) {
-  const hasExtra = Boolean(data.text || data.contact || data.socials.length);
+  const phone = telHref(data.contact?.phone);
   return (
-    <footer className="bg-ink">
+    <footer className="bg-ink text-paper">
       <div className="mx-auto max-w-site px-6">
-        <div className="flex flex-col items-center gap-8 py-14 md:flex-row md:items-start md:justify-between">
-          <div className={`flex flex-col items-center gap-5 md:items-start ${hasExtra ? "" : "md:self-center"}`}>
-            <Link href={data.homeHref} className="-my-1 py-1" aria-label="Naar de homepage">
+        <div className="grid gap-10 py-12 md:grid-cols-[1.4fr_1fr_1fr] md:gap-12 md:py-16">
+          <div>
+            <Link href={data.homeHref} className="focus-ring -my-1 inline-block py-1" aria-label="Naar de homepage">
               {data.logo}
             </Link>
-            {data.text && <p className="max-w-sm text-center text-sm leading-relaxed text-paper/55 md:text-left">{data.text}</p>}
-            {data.contact && (
-              <div className="flex flex-col items-center text-sm md:items-start">
-                {data.contact.email && (
-                  <a href={`mailto:${data.contact.email}`} className="inline-flex min-h-11 items-center text-paper/75 transition-colors hover:text-paper">
-                    {data.contact.email}
-                  </a>
-                )}
-                {data.contact.phone && (
-                  <a href={`tel:${data.contact.phone.replace(/\(0\)/g, "").replace(/[^0-9+]/g, "")}`} className="inline-flex min-h-11 items-center text-paper/75 transition-colors hover:text-paper">
-                    {data.contact.phone}
-                  </a>
-                )}
-                {data.contact.whatsapp && (
-                  <a
-                    href={data.contact.whatsapp.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-11 items-center gap-2 text-paper/75 transition-colors hover:text-paper"
-                  >
-                    <WhatsAppIcon className="h-4 w-4 text-whatsapp" />
-                    {data.contact.whatsapp.label}
-                  </a>
-                )}
-              </div>
-            )}
+            {data.text && <p className="mt-5 max-w-sm text-sm leading-relaxed text-paper/60">{data.text}</p>}
             {data.socials.length > 0 && (
-              <ul className="flex flex-wrap gap-2">
+              <ul className="mt-5 flex flex-wrap gap-x-6">
                 {data.socials.map((s) => (
                   <li key={s.platform + s.url}>
-                    <a
-                      href={s.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex rounded-full border border-white/15 px-3.5 py-2 text-xs font-medium text-paper/75 transition-colors hover:border-white/40 hover:text-paper"
-                    >
+                    <a href={s.url} target="_blank" rel="noopener noreferrer" className={`${linkClass} text-sm`}>
                       {s.platform}
                     </a>
                   </li>
@@ -78,12 +54,44 @@ export default function Footer({ data }: { data: FooterData }) {
               </ul>
             )}
           </div>
+
+          {data.contact && (
+            <div>
+              <h2 className="text-sm font-medium text-paper/60">Contact</h2>
+              <ul className="mt-2">
+                {phone && (
+                  <li>
+                    <a href={phone} className={`${linkClass} tabular-nums`}>
+                      {displayPhone(data.contact.phone)}
+                    </a>
+                  </li>
+                )}
+                {data.contact.whatsapp && (
+                  <li>
+                    <a href={data.contact.whatsapp.href} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                      <WhatsAppIcon className="h-4 w-4 text-whatsapp" />
+                      {data.contact.whatsapp.label}
+                    </a>
+                  </li>
+                )}
+                {data.contact.email && (
+                  <li>
+                    <a href={`mailto:${data.contact.email}`} className={linkClass}>
+                      {data.contact.email}
+                    </a>
+                  </li>
+                )}
+              </ul>
+            </div>
+          )}
+
           {data.links.length > 0 && (
-            <nav aria-label="Footer" className={hasExtra ? "md:pt-3" : "md:self-center"}>
-              <ul className="flex flex-wrap justify-center gap-x-8">
+            <nav aria-label="Footer">
+              <h2 className="text-sm font-medium text-paper/60">Menu</h2>
+              <ul className="mt-2">
                 {data.links.map((link) => (
                   <li key={link.label + link.href}>
-                    <FooterLink href={link.href} external={link.external} className="inline-flex min-h-11 items-center text-[15px] text-paper/70 transition-colors hover:text-paper">
+                    <FooterLink href={link.href} external={link.external} className={linkClass}>
                       {link.label}
                     </FooterLink>
                   </li>
@@ -92,19 +100,21 @@ export default function Footer({ data }: { data: FooterData }) {
             </nav>
           )}
         </div>
-        <div className="flex flex-col items-center justify-between gap-1 border-t border-line py-6 text-sm text-paper/60 md:flex-row">
+
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-1 border-t border-line py-6 text-sm text-paper/60">
           <p>{data.copyright}</p>
           {data.legalLinks.length > 0 && (
-            <ul className="flex flex-wrap justify-center gap-x-6">
+            <ul className="flex flex-wrap gap-x-6">
               {data.legalLinks.map((link) => (
                 <li key={link.label + link.href}>
-                  <FooterLink href={link.href} external={link.external} className="inline-flex min-h-11 items-center transition-colors hover:text-paper">
+                  <FooterLink href={link.href} external={link.external} className={quietLink}>
                     {link.label}
                   </FooterLink>
                 </li>
               ))}
             </ul>
           )}
+          <GorillaMark watermark className="ml-auto h-8 text-accent max-sm:hidden" />
         </div>
       </div>
     </footer>

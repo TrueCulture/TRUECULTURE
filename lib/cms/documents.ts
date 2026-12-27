@@ -7,7 +7,6 @@ import {
   cornerStyles,
   displayFonts,
   formStyles,
-  navStyles,
   sectionSpacings,
   shadowStyles,
 } from "@/lib/theme-options";
@@ -205,8 +204,8 @@ export const singletonDefs = {
         { key: "whatsapp", label: "WhatsApp-nummer", type: "text", max: 30, help: "Bijv. 06 12345678 of +31 6 12345678. Leeg = geen WhatsApp-knoppen op de website." },
         { key: "whatsappMessage", label: "Bericht dat in WhatsApp al klaarstaat", type: "textarea", max: 200, rows: 2, help: "Wie op een WhatsApp-knop klikt, ziet dit bericht al in de chat staan en kan het nog aanpassen voordat hij het verstuurt." },
         { key: "whatsappVacancyMessage", label: "Bericht vanaf de pagina van een vacature", type: "textarea", max: 200, rows: 2, help: "{vacature} wordt vervangen door de naam van de vacature. Leeg = het bericht hierboven." },
-        { key: "whatsappButton", label: "WhatsApp-knop rechtsonder tonen", type: "boolean", help: "Een knop die altijd in beeld blijft, behalve op de sollicitatiepagina. Op telefoons schuift hij na het scrollen in de balk met de sollicitatieknop." },
-        { key: "whatsappLabel", label: "Tekst op de WhatsApp-knop", type: "text", max: 30, help: "Op de computer staat deze tekst naast het WhatsApp-icoon, en in het menu op telefoons." },
+        { key: "whatsappButton", label: "WhatsApp-knop in het menu en de balk onderaan tonen", type: "boolean", help: "Op computers en tablets staat de knop in het menu bovenaan. Op telefoons staat hij naast de sollicitatieknop in de balk die na het scrollen onderaan verschijnt. Op de sollicitatiepagina blijft de balk weg." },
+        { key: "whatsappLabel", label: "Tekst bij de WhatsApp-knop", type: "text", max: 30, help: "Staat in het menu op telefoons en onderaan de pagina, en is de naam van de knop voor schermlezers." },
       ] },
       { key: "socials", label: "Social media", type: "repeater", itemLabel: "Profiel", titleKey: "platform", max: 8, fields: [
         { key: "platform", label: "Platform", type: "select", options: [
@@ -310,8 +309,8 @@ export const singletonDefs = {
       { key: "typography", label: "Typografie", type: "group", fields: [
         { key: "displayFont", label: "Lettertype koppen", type: "select", options: opts(displayFonts) },
         { key: "displayWeight", label: "Dikte koppen", type: "select", options: [
-          { value: "900", label: "Extra vet (standaard)" },
-          { value: "800", label: "Vet" },
+          { value: "900", label: "Extra vet" },
+          { value: "800", label: "Vet (standaard)" },
           { value: "700", label: "Halfvet" },
         ] },
         { key: "displayUppercase", label: "Koppen in hoofdletters", type: "boolean" },
@@ -330,13 +329,12 @@ export const singletonDefs = {
       { key: "layout", label: "Indeling", type: "group", fields: [
         { key: "container", label: "Breedte van de inhoud", type: "select", options: opts(containerWidths) },
         { key: "spacing", label: "Ruimte tussen secties", type: "select", options: opts(sectionSpacings) },
-        { key: "navStyle", label: "Stijl van het menu", type: "select", options: opts(navStyles) },
         { key: "formStyle", label: "Stijl van formuliervelden", type: "select", options: opts(formStyles) },
       ] },
       { key: "brand", label: "Logo en icoon", type: "group", fields: [
         { key: "logo", label: "Logo", type: "image", help: "Leeg = het huidige True Culture-logo. Gebruik bij voorkeur een PNG met transparante achtergrond." },
         { key: "favicon", label: "Favicon (icoon in het tabblad)", type: "image", help: "Leeg = de gele gorilla. Gebruik een vierkante afbeelding." },
-        { key: "showGorilla", label: "Gorilla-beeldmerk als achtergrond tonen", type: "boolean" },
+        { key: "showGorilla", label: "Gorilla-beeldmerk tonen", type: "boolean", help: "Het beeldmerk in het gele vlak bovenaan de homepage en als achtergrond op de andere pagina's." },
       ] },
     ] as FieldDef[],
   },
@@ -398,7 +396,7 @@ export type Theme = {
     bodyLineHeight: number;
   };
   shape: { buttonShape: string; buttonUppercase: boolean; corners: string; shadows: string };
-  layout: { container: string; spacing: string; navStyle: string; formStyle: string };
+  layout: { container: string; spacing: string; formStyle: string };
   brand: { logo: string | null; favicon: string | null; showGorilla: boolean };
 };
 

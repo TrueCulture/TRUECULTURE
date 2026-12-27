@@ -8,96 +8,57 @@ import type { RenderCtx } from "@/lib/cms/render";
 import type { Bundle } from "@/lib/cms/types";
 import { ArrowRightIcon, CheckIcon } from "@/lib/icons";
 import MobileCarousel from "./MobileCarousel";
-import { asBg, bgClass, MediaImage, pad, str, Title, type BlockProps } from "./shared";
+import { asBg, bgClass, MediaImage, pad, SectionHeading, str, Title, type BlockProps } from "./shared";
 
 const nn = (i: number) => String(i + 1).padStart(2, "0");
 
+/** The vacancies as a list, like a job board: one row each, and the whole row opens the vacancy. */
 export function ServicesOverviewBlock({ data, ctx, layout }: BlockProps) {
   const services = ctx.bundle.services;
-  const carousel = data.mobileCarousel !== false;
+  const detailLabel = str(data.detailLabel);
   return (
-    <section className={`bg-paper ${pad(layout.spaceTop)}`}>
+    <section className={`bg-paper text-ink ${pad(layout.spaceTop)}`}>
       <div className="mx-auto max-w-site px-6">
-        <FadeIn>
-          <div className="mx-auto max-w-3xl text-center">
-            {str(data.eyebrow) && <Eyebrow tone="light">{str(data.eyebrow)}</Eyebrow>}
-            <h2 className="display mt-6 text-fluid-6xl text-ink md:text-[calc(5.5rem*var(--tc-heading-scale))]">{str(data.title)}</h2>
-            {str(data.intro) && <p className="mx-auto mt-6 max-w-xl text-lg text-ink/65">{str(data.intro)}</p>}
-          </div>
-        </FadeIn>
-      </div>
+        <SectionHeading eyebrow={str(data.eyebrow)} title={str(data.title)} intro={str(data.intro)} />
 
-      {services.length > 0 && (
-        <div className="mx-auto mt-16 max-w-site-wide px-3 sm:px-6">
-          <div className="grain clip rounded-panel bg-ink p-4 sm:p-6 md:p-8">
-            <GorillaMark
-              watermark
-              className="absolute -right-[10%] top-1/2 w-[110%] max-w-none -translate-y-1/2 text-white/[0.04] md:-right-40 md:w-[900px] md:text-white/[0.03]"
-            />
-            <MobileCarousel
-              enabled={carousel}
-              tone="dark"
-              label="Vacatures"
-              className="relative grid gap-4 md:grid-cols-2"
-              bleed="max-md:-mx-4 max-md:px-4 max-md:scroll-px-4 sm:max-md:-mx-6 sm:max-md:px-6 sm:max-md:scroll-px-6"
-            >
-              {services.map((s, i) => {
-                const href = ctx.serviceHref(s);
-                const detail = ctx.serviceDetailHref(s);
-                const detailLabel = str(data.detailLabel);
-                return (
-                  <FadeIn key={s.id} delay={i * 70}>
-                    <article className={`flex h-full flex-col rounded-card border border-white/[0.07] bg-ink-2 p-8 md:p-10 ${carousel ? "max-md:p-6" : ""}`}>
-                      <div className="flex items-center justify-between">
-                        <span className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">{s.tag}</span>
-                        <span className="display text-2xl text-paper/40">{nn(i)}</span>
-                      </div>
-                      <h3 className={`display mt-6 text-5xl text-paper ${carousel ? "max-md:mt-5 max-md:text-[calc(2rem*var(--tc-heading-scale))]" : ""}`}>
-                        {detailLabel ? (
-                          <Link href={detail} className="transition-colors hover:text-accent">
-                            {s.title}
-                          </Link>
-                        ) : (
-                          s.title
-                        )}
-                      </h3>
-                      <p className={`mt-4 leading-relaxed text-paper/60 ${carousel ? "max-md:text-[15px]" : ""}`}>{s.description}</p>
-                      {s.points.length > 0 && (
-                        <ul className="mt-6 space-y-2.5">
-                          {s.points.map((p, j) => (
-                            <li key={j} className="flex items-start gap-3 text-[15px] text-paper/80">
-                              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                              {p}
-                            </li>
-                          ))}
-                        </ul>
+        {services.length > 0 && (
+          <ul className="mt-10 border-t-2 border-ink md:mt-14">
+            {services.map((s) => (
+              <li key={s.id} className="border-b border-ink/15">
+                <div
+                  className={`relative -mx-6 grid gap-x-6 gap-y-2 px-6 py-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] md:items-center md:py-7 ${
+                    detailLabel ? "group transition-colors duration-150 hover:bg-accent has-[a:active]:bg-accent has-[a:focus-visible]:bg-accent" : ""
+                  }`}
+                >
+                  <div>
+                    {s.tag && <p className="text-sm text-ink/60">{s.tag}</p>}
+                    <h3 className="display mt-1 text-subtitle">
+                      {detailLabel ? (
+                        // The link covers the whole row, so the row is one big target for a thumb.
+                        <Link
+                          href={ctx.serviceDetailHref(s)}
+                          className="outline-none after:absolute after:inset-0 focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-ink"
+                        >
+                          {s.title}
+                        </Link>
+                      ) : (
+                        s.title
                       )}
-                      {((href && str(data.linkLabel)) || (detailLabel && detail !== href)) && (
-                        <div className="mt-auto flex flex-wrap items-center gap-x-7 gap-y-1 pt-5">
-                          {href && str(data.linkLabel) && (
-                            <Link href={href} className="group inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-paper">
-                              {s.cta?.label || str(data.linkLabel)}
-                              <ArrowRightIcon className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
-                            </Link>
-                          )}
-                          {detailLabel && detail !== href && (
-                            <Link
-                              href={detail}
-                              className="inline-flex min-h-11 items-center text-sm font-medium text-paper/70 underline decoration-white/25 underline-offset-4 transition-colors hover:text-paper hover:decoration-accent"
-                            >
-                              {detailLabel}
-                            </Link>
-                          )}
-                        </div>
-                      )}
-                    </article>
-                  </FadeIn>
-                );
-              })}
-            </MobileCarousel>
-          </div>
-        </div>
-      )}
+                    </h3>
+                  </div>
+                  <p className="max-w-xl text-ink/70">{s.short}</p>
+                  {detailLabel && (
+                    <p aria-hidden="true" className="flex items-center gap-2 whitespace-nowrap text-sm font-semibold">
+                      {detailLabel}
+                      <ArrowRightIcon className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-1" />
+                    </p>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
     </section>
   );
 }

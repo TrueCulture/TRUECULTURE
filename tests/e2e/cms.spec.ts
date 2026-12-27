@@ -333,7 +333,7 @@ test("every vacancy has its own page with Google job data and a share image, and
 
 test("a vacancy's address can change, the old address forwards, and two vacancies cannot share one", async ({ request }) => {
   await page.goto("/admin/vacatures");
-  await page.getByRole("link", { name: /Events en in-store/ }).click();
+  await page.getByRole("main").getByRole("link", { name: /^Events/ }).click();
   await page.getByLabel("URL-naam").fill("events");
   await page.getByRole("button", { name: "Publiceren", exact: true }).click();
   await expectToast(page, /Gepubliceerd/);
@@ -352,8 +352,22 @@ test("a vacancy's address can change, the old address forwards, and two vacancie
   await expectToast(page, /Gepubliceerd/);
 });
 
-test("videos can be uploaded and played; empty photo and video spots show placeholders that can be switched off", async () => {
+test("videos can be uploaded and played; empty photo and video spots only show placeholders when that is switched on", async () => {
+  const togglePlaceholders = async () => {
+    await page.goto("/admin/instellingen");
+    await page.getByRole("switch", { name: "Lege foto- en videoplekken tonen" }).click();
+    await page.getByRole("button", { name: "Publiceren", exact: true }).click();
+    await expectToast(page, /Gepubliceerd/);
+  };
+
+  // Out of the box a spot without a photo or video is simply left out.
   let pub = await publicPage(page, "/");
+  await expect(pub.visitor.getByText(/Foto volgt|Video volgt/)).toHaveCount(0);
+  await expect(pub.visitor.getByRole("heading", { name: "Zo ziet het werk eruit" })).toHaveCount(0);
+  await pub.close();
+
+  await togglePlaceholders();
+  pub = await publicPage(page, "/");
   await expect(pub.visitor.getByText("Foto volgt")).toHaveCount(4);
   await expect(pub.visitor.getByText("Video volgt")).toHaveCount(3);
   await pub.close();
@@ -400,10 +414,7 @@ test("videos can be uploaded and played; empty photo and video spots show placeh
   await page.locator("main ul button").first().click();
   await expect(page.getByRole("link", { name: "Home" })).toBeVisible();
 
-  await page.goto("/admin/instellingen");
-  await page.getByRole("switch", { name: "Lege foto- en videoplekken tonen" }).click();
-  await page.getByRole("button", { name: "Publiceren", exact: true }).click();
-  await expectToast(page, /Gepubliceerd/);
+  await togglePlaceholders();
   pub = await publicPage(page, "/");
   await expect(pub.visitor.getByText("Foto volgt")).toHaveCount(0);
   await expect(pub.visitor.getByText("Video volgt")).toHaveCount(0);
@@ -414,10 +425,6 @@ test("videos can be uploaded and played; empty photo and video spots show placeh
   await expect(pub.visitor.locator("h1")).toBeVisible();
   await expect(pub.visitor.getByText(/Foto volgt|Video volgt/)).toHaveCount(0);
   await pub.close();
-
-  await page.getByRole("switch", { name: "Lege foto- en videoplekken tonen" }).click();
-  await page.getByRole("button", { name: "Publiceren", exact: true }).click();
-  await expectToast(page, /Gepubliceerd/);
 });
 
 test("visitors can start a WhatsApp chat with a ready-made message from every page, and find the contact details", async ({ browser }) => {
@@ -428,14 +435,30 @@ test("visitors can start a WhatsApp chat with a ready-made message from every pa
     return url.searchParams.get("text");
   };
 
+  // Computers: WhatsApp and the phone number are in the menu, on every page.
   const desktop = await publicPage(page, "/");
-  const corner = desktop.visitor.getByRole("link", { name: chatName });
-  await expect(corner).toBeVisible();
-  await expect(corner).toHaveAttribute("target", "_blank");
-  expect(await messageOf(corner)).toBe("Hoi! Ik zou graag wat meer willen weten over jullie bedrijf.");
+  const menu = desktop.visitor.getByRole("navigation", { name: "Hoofdmenu" });
+  const inMenu = menu.getByRole("link", { name: chatName });
+  await expect(inMenu).toBeVisible();
+  await expect(inMenu).toHaveAttribute("target", "_blank");
+  expect(await messageOf(inMenu)).toBe("Hoi! Ik zou graag wat meer willen weten over jullie bedrijf.");
+  await expect(menu.getByRole("link", { name: "06 42787443" })).toHaveAttribute("href", "tel:+31642787443");
+  // Tablets have no bar at the bottom, so both stay in the menu there too.
+  await desktop.visitor.setViewportSize({ width: 768, height: 1024 });
+  await expect(inMenu).toBeVisible();
+  await expect(menu.getByRole("link", { name: "06 42787443" })).toBeVisible();
+  await expect(desktop.visitor.locator('aside[aria-label="Snel contact"]')).toBeHidden();
+  await desktop.visitor.setViewportSize({ width: 1280, height: 720 });
+  // The page itself offers all three ways to get in touch: apply, WhatsApp and the phone.
+  const main = desktop.visitor.getByRole("main");
+  expect(await messageOf(main.getByRole("link", { name: "App ons" }))).toBe("Hoi! Ik zou graag wat meer willen weten over jullie bedrijf.");
+  await expect(main.getByRole("link", { name: "Bel ons: 06 42787443" })).toHaveAttribute("href", "tel:+31642787443");
+  // The closing band shows the message that is waiting in the chat.
+  await expect(main.getByText("Hoi! Ik zou graag wat meer willen weten over jullie bedrijf.")).toBeVisible();
+  expect(await messageOf(main.getByRole("link", { name: "Open WhatsApp" }))).toBe("Hoi! Ik zou graag wat meer willen weten over jullie bedrijf.");
   const footer = desktop.visitor.locator("footer");
   await expect(footer.getByRole("link", { name: "info@trueculture.nl" })).toHaveAttribute("href", "mailto:info@trueculture.nl");
-  await expect(footer.getByRole("link", { name: "+31 6 42787443" })).toHaveAttribute("href", "tel:+31642787443");
+  await expect(footer.getByRole("link", { name: "06 42787443" })).toHaveAttribute("href", "tel:+31642787443");
   await expect(footer.getByRole("link", { name: "Chat direct met ons" })).toHaveAttribute("href", /^https:\/\/wa\.me\/31642787443\?text=/);
   // Search engines learn the contact details from the homepage.
   const organization = (await desktop.visitor.locator('script[type="application/ld+json"]').allTextContents())
@@ -445,34 +468,36 @@ test("visitors can start a WhatsApp chat with a ready-made message from every pa
 
   // On a vacancy page the message names the vacancy.
   await desktop.visitor.goto("/vacatures/straatwerving");
-  expect(await messageOf(desktop.visitor.getByRole("link", { name: chatName }))).toBe(
-    "Hoi! Ik zou graag wat meer willen weten over de vacature Straatwerving.",
-  );
-  // On the application page nothing floats over the form; its own WhatsApp button sits above it.
+  expect(await messageOf(menu.getByRole("link", { name: chatName }))).toBe("Hoi! Ik zou graag wat meer willen weten over de vacature Straatwerving.");
+  await expect(main.getByText("Hoi! Ik zou graag wat meer willen weten over de vacature Straatwerving.")).toBeVisible();
+  expect(await messageOf(main.getByRole("link", { name: "Open WhatsApp" }))).toBe("Hoi! Ik zou graag wat meer willen weten over de vacature Straatwerving.");
+  // The application page has its own WhatsApp button above the form.
   await desktop.visitor.goto("/solliciteren");
-  await expect(desktop.visitor.getByRole("link", { name: chatName })).toHaveCount(0);
   expect(await messageOf(desktop.visitor.getByRole("link", { name: "Eerst een vraag? App ons" }))).toBe(
     "Hoi! Ik zou graag wat meer willen weten over jullie bedrijf.",
   );
   await desktop.close();
 
-  // Phones: a round button that makes way for the apply bar, which has the same button next to "Solliciteer".
+  // Phones: nothing floats over the page. The buttons sit in the page itself, and after scrolling in the bar at the bottom.
   const phone = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   const visitor = await phone.newPage();
   await visitor.goto("/");
-  const bubble = visitor.locator("a.fixed");
-  await expect(bubble).toBeInViewport();
-  await expect(bubble).not.toHaveAttribute("inert", "");
+  await expect(visitor.getByRole("main").getByRole("link", { name: "App ons" })).toBeInViewport();
+  const bar = visitor.locator('aside[aria-label="Snel contact"]');
+  await expect(bar).toHaveAttribute("inert", "");
+  await expect(bar).not.toBeInViewport();
   await visitor.evaluate(() => window.scrollTo(0, 1600));
-  const bar = visitor.locator("div.fixed").filter({ has: visitor.getByRole("link", { name: "Solliciteer in 2 minuten" }) });
-  await expect(bar.getByRole("link", { name: chatName })).toBeInViewport();
-  await expect(bubble).toHaveAttribute("inert", "");
+  await expect(bar).not.toHaveAttribute("inert", "");
+  await expect(bar.getByRole("link", { name: "Solliciteer nu" })).toBeInViewport();
+  expect(await messageOf(bar.getByRole("link", { name: chatName }))).toBe("Hoi! Ik zou graag wat meer willen weten over jullie bedrijf.");
+  await expect(bar.getByRole("link", { name: "Bel ons" })).toHaveAttribute("href", "tel:+31642787443");
   await visitor.evaluate(() => window.scrollTo(0, 0));
-  await expect(bubble).not.toHaveAttribute("inert", "");
+  await expect(bar).toHaveAttribute("inert", "");
   await visitor.getByRole("button", { name: "Menu openen" }).click();
   expect(await messageOf(visitor.locator("#mobiel-menu").getByRole("link", { name: "Chat direct met ons" }))).toBe(
     "Hoi! Ik zou graag wat meer willen weten over jullie bedrijf.",
   );
+  await expect(visitor.locator("#mobiel-menu").getByRole("link", { name: "Bel 06 42787443" })).toHaveAttribute("href", "tel:+31642787443");
   await phone.close();
 });
 
@@ -536,48 +561,64 @@ test("public pages have no broken images, broken links, console errors or horizo
 });
 
 test("card lists are swipeable carousels on phones, unchanged on desktop, and can be switched off per section", async ({ browser }) => {
+  const applyPageId = "6a1b7c00-0000-4000-8000-000000000005";
   const phone = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
   const visitor = await phone.newPage();
+  // The homepage is built from lists and has nothing to swipe.
   await visitor.goto("/");
+  await expect(visitor.getByRole("group", { name: /kies een kaart/ })).toHaveCount(0);
+  await visitor.goto("/solliciteren");
   const steps = visitor.getByRole("group", { name: "Stappen: kies een kaart" });
   await steps.scrollIntoViewIfNeeded();
   const dots = steps.getByRole("button");
-  await expect(dots).toHaveCount(4);
+  await expect(dots).toHaveCount(3);
   await expect(dots.first()).toHaveAttribute("aria-current", "true");
   await dots.last().click();
   await expect(dots.last()).toHaveAttribute("aria-current", "true");
   await phone.close();
 
-  const desktop = await publicPage(page, "/");
+  const desktop = await publicPage(page, "/solliciteren");
   await expect(desktop.visitor.getByRole("group", { name: "Stappen: kies een kaart" })).toBeHidden();
   await desktop.close();
 
-  await page.goto(`/admin/paginas/${HOME_ID}`);
-  await page.getByRole("button", { name: /Stappen \(overzicht\)/ }).click();
+  await page.goto(`/admin/paginas/${applyPageId}`);
+  await page.getByRole("button", { name: /Genummerde kaarten/ }).click();
   await page.getByRole("switch", { name: "Op mobiel naast elkaar tonen (swipen)" }).click();
   await page.getByRole("button", { name: "Publiceren", exact: true }).click();
   await expectToast(page, /Gepubliceerd/);
 
   const phoneAfter = await browser.newContext({ viewport: { width: 390, height: 844 } });
   const after = await phoneAfter.newPage();
-  await after.goto("/");
-  await expect(after.getByRole("group", { name: "Vacatures: kies een kaart" }).first()).toBeAttached();
+  await after.goto("/solliciteren");
+  await expect(after.getByRole("heading", { name: "We bellen je binnen 24 uur" })).toBeVisible();
   await expect(after.getByRole("group", { name: "Stappen: kies een kaart" })).toHaveCount(0);
+  // Other sections keep their own setting.
+  await after.goto("/vacatures/promotor");
+  await expect(after.getByRole("group", { name: "Andere vacatures: kies een kaart" })).toBeAttached();
   await phoneAfter.close();
 });
 
-test("phones get a fixed apply button after scrolling, except on the application page", async ({ browser }) => {
+test("phones get an apply bar at the bottom after scrolling, which never covers the page, except on the application page", async ({ browser }) => {
   const phone = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   const visitor = await phone.newPage();
   await visitor.goto("/");
-  const sticky = visitor.locator("div.fixed").getByRole("link", { name: "Solliciteer in 2 minuten" });
+  const bar = visitor.locator('aside[aria-label="Snel contact"]');
+  const sticky = bar.getByRole("link", { name: "Solliciteer nu" });
   await expect(sticky).not.toBeInViewport();
-  await visitor.evaluate(() => window.scrollTo(0, 1600));
+  // At the very end of the page the bar sits under the last line of the footer, not on top of it.
+  await visitor.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
   await expect(sticky).toBeInViewport();
+  const lastLine = await visitor.locator("footer").getByRole("link", { name: "Privacyverklaring" }).boundingBox();
+  const barBox = await bar.boundingBox();
+  expect(lastLine!.y + lastLine!.height).toBeLessThanOrEqual(barBox!.y);
+  // On a computer there is no bar: the menu stays in view there.
+  await visitor.setViewportSize({ width: 1280, height: 800 });
+  await expect(bar).toBeHidden();
+  await visitor.setViewportSize({ width: 390, height: 844 });
   await sticky.click();
   await expect(visitor).toHaveURL(/\/solliciteren$/);
   await visitor.evaluate(() => window.scrollTo(0, 1600));
-  await expect(visitor.locator("div.fixed").getByRole("link", { name: "Solliciteer in 2 minuten" })).toHaveCount(0);
+  await expect(visitor.locator('aside[aria-label="Snel contact"]')).toHaveCount(0);
   await phone.close();
 });
 
@@ -591,10 +632,14 @@ test("on phones the menu slides away while scrolling down and returns when scrol
   await expect(menu).not.toBeInViewport();
   await visitor.mouse.wheel(0, -200);
   await expect(menu).toBeInViewport();
-  // An open menu stays in place while the page behind it scrolls.
+  // The open menu fills the screen and holds the page behind it still.
+  const before = await visitor.evaluate(() => window.scrollY);
   await menu.getByRole("button", { name: "Menu openen" }).click();
   await visitor.mouse.wheel(0, 600);
   await expect(menu.getByRole("link", { name: "Vacatures" })).toBeInViewport();
+  expect(await visitor.evaluate(() => window.scrollY)).toBe(before);
+  const panel = await visitor.locator("#mobiel-menu").boundingBox();
+  expect(Math.round(panel!.y + panel!.height)).toBe(844);
   // Escape closes it and returns focus to the button; so does a tap outside the menu.
   await visitor.keyboard.press("Escape");
   await expect(menu.getByRole("link", { name: "Vacatures" })).toBeHidden();
@@ -603,6 +648,16 @@ test("on phones the menu slides away while scrolling down and returns when scrol
   await expect(menu.getByRole("link", { name: "Vacatures" })).toBeVisible();
   await visitor.locator("footer").dispatchEvent("pointerdown");
   await expect(menu.getByRole("link", { name: "Vacatures" })).toBeHidden();
+  // Tabbing past the last link closes the menu, so the focus never sits on the page behind it.
+  await menu.getByRole("button", { name: "Menu openen" }).click();
+  await visitor.locator("#mobiel-menu").getByRole("link", { name: "Bel 06 42787443" }).focus();
+  await visitor.keyboard.press("Tab");
+  await expect(visitor.locator("#mobiel-menu")).toHaveCount(0);
+  // An open menu no longer holds the page still once the screen is wide enough for the links in the bar.
+  await menu.getByRole("button", { name: "Menu openen" }).click();
+  await visitor.setViewportSize({ width: 1024, height: 768 });
+  await visitor.mouse.wheel(0, 600);
+  await expect.poll(() => visitor.evaluate(() => window.scrollY)).toBeGreaterThan(0);
   await phone.close();
 
   // On larger screens the menu stays fixed.

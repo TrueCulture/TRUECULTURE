@@ -14,16 +14,14 @@ export default function Faq({ items }: { items: FaqItem[] }) {
   };
 
   return (
-    <div className="divide-y divide-ink/10 border-y border-ink/10">
+    <div className="border-t-2 border-ink">
       {items.map((f, i) => (
-        <details key={i} className="group">
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-left text-lg font-semibold text-ink [&::-webkit-details-marker]:hidden">
+        <details key={i} className="group border-b border-ink/15">
+          <summary className="focus-ring flex min-h-16 cursor-pointer list-none items-center justify-between gap-6 py-4 text-left text-lg font-semibold text-ink [&::-webkit-details-marker]:hidden">
             {f.question}
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ink/5 text-ink transition-transform duration-300 group-open:rotate-45">
-              <PlusIcon className="h-4 w-4" />
-            </span>
+            <PlusIcon className="h-5 w-5 shrink-0 text-ink transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-open:rotate-45" />
           </summary>
-          <p className="-mt-2 max-w-3xl whitespace-pre-line pb-6 leading-relaxed text-ink/65">{f.answer}</p>
+          <p className="max-w-2xl whitespace-pre-line pb-6 leading-relaxed text-ink/70">{f.answer}</p>
         </details>
       ))}
       <script

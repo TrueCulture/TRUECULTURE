@@ -2,10 +2,12 @@ type GorillaMarkProps = {
   className?: string;
   /** Decorative background use; hidden when the theme turns the gorilla watermark off. */
   watermark?: boolean;
+  /** Where the mark sits when its box has another shape: `bottom` lets it stand on the lower edge. */
+  position?: "center" | "bottom";
 };
 
 // Rendered as a CSS mask so the brand mark can take any text color/opacity.
-export default function GorillaMark({ className = "", watermark = false }: GorillaMarkProps) {
+export default function GorillaMark({ className = "", watermark = false, position = "center" }: GorillaMarkProps) {
   return (
     <div
       aria-hidden="true"
@@ -17,8 +19,8 @@ export default function GorillaMark({ className = "", watermark = false }: Goril
         WebkitMaskSize: "contain",
         maskRepeat: "no-repeat",
         WebkitMaskRepeat: "no-repeat",
-        maskPosition: "center",
-        WebkitMaskPosition: "center",
+        maskPosition: position,
+        WebkitMaskPosition: position,
       }}
     />
   );

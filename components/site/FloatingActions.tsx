@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { ArrowRightIcon, WhatsAppIcon } from "@/lib/icons";
+import { ArrowRightIcon, PhoneIcon, WhatsAppIcon } from "@/lib/icons";
 import { vacancyFromPath, withVacancy } from "@/lib/vacancy-link";
 
 export type ChatLinks = {
@@ -24,6 +24,8 @@ type FloatingActionsProps = {
   /** The fixed apply button on phones; `form`: it leads to the application form, so on a vacancy page it says which vacancy. */
   apply: { label: string; href: string; external: boolean; form: boolean } | null;
   chat: ChatLinks | null;
+  /** tel: link for the call button in the bar on phones. */
+  phone: string | null;
   /** Show the chat button in the corner (the apply bar on phones has its own). */
   floatingChat: boolean;
   /** Pages with the application form, where the form itself is the call to action. */
@@ -38,7 +40,7 @@ const applyClasses =
  * button and the same WhatsApp button once the visitor scrolls past the top of the page, so there is never
  * more than one thing floating over the content. On larger screens: a labelled WhatsApp button in the corner.
  */
-export default function FloatingActions({ apply, chat, floatingChat, formPaths }: FloatingActionsProps) {
+export default function FloatingActions({ apply, chat, phone, floatingChat, formPaths }: FloatingActionsProps) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [typing, setTyping] = useState(false);
@@ -93,6 +95,15 @@ export default function FloatingActions({ apply, chat, floatingChat, formPaths }
                 {apply.label}
                 <ArrowRightIcon className="h-4 w-4" />
               </Link>
+            )}
+            {phone && (
+              <a
+                href={phone}
+                aria-label="Bel ons"
+                className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white/10 text-paper transition-colors duration-150 active:bg-white/20"
+              >
+                <PhoneIcon className="h-5 w-5" />
+              </a>
             )}
             {chatHref && (
               <a

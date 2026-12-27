@@ -4,7 +4,7 @@ import Nav, { type NavLink } from "@/components/Nav";
 import type { RenderCtx } from "@/lib/cms/render";
 import { themeToCss } from "@/lib/cms/theme-css";
 import { serviceSlug } from "@/lib/cms/render";
-import { whatsappChat } from "@/lib/whatsapp";
+import { telHref, whatsappChat } from "@/lib/whatsapp";
 import FloatingActions, { type ChatLinks } from "./FloatingActions";
 import VisitSourceTracker from "./VisitSourceTracker";
 
@@ -110,6 +110,7 @@ export default function SiteChrome({ ctx, children, banner }: { ctx: RenderCtx; 
             : null
         }
         chat={chat}
+        phone={telHref(ctx.bundle.settings.contact.phone)}
         floatingChat={floatingChat}
         formPaths={formPaths}
       />

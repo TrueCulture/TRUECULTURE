@@ -9,7 +9,7 @@ import type { Settings } from "@/lib/cms/documents";
 import { ArrowRightIcon, WhatsAppIcon } from "@/lib/icons";
 import { VACANCY_PARAM } from "@/lib/vacancy-link";
 import { readVisitSource } from "@/lib/visit-source";
-import { whatsappHref } from "@/lib/whatsapp";
+import { telHref, whatsappHref } from "@/lib/whatsapp";
 
 const initialState: ContactFormState = { status: "idle", message: "" };
 
@@ -61,7 +61,7 @@ function focusNextField(e: KeyboardEvent<HTMLFormElement>) {
 }
 
 /** The details someone filled in as a ready message, for when the website itself cannot deliver the application. */
-function Handoff({ values, vacancy, contact }: { values: NonNullable<ContactFormState["values"]>; vacancy: string; contact: Settings["contact"] }) {
+function Handoff({ values, vacancy, source, contact }: { values: NonNullable<ContactFormState["values"]>; vacancy: string; source: string; contact: Settings["contact"] }) {
   const headingRef = useRef<HTMLParagraphElement>(null);
   useEffect(() => headingRef.current?.focus(), []);
   const text = [
@@ -80,9 +80,9 @@ function Handoff({ values, vacancy, contact }: { values: NonNullable<ContactForm
     .join("\n");
   const whatsapp = whatsappHref(contact.whatsapp, text);
   const mail = contact.email
-    ? `mailto:${contact.email}?subject=${encodeURIComponent(`Sollicitatie: ${values.name} (${values.city})`)}&body=${encodeURIComponent(text)}`
+    ? `mailto:${contact.email}?subject=${encodeURIComponent(`Sollicitatie: ${values.name} (${values.city})`)}&body=${encodeURIComponent(source ? `${text}\n\nHerkomst: ${source}` : text)}`
     : null;
-  const tel = contact.phone ? `tel:${contact.phone.replace(/\(0\)/g, "").replace(/[^0-9+]/g, "")}` : null;
+  const tel = telHref(contact.phone);
   const secondary = "inline-flex min-h-12 w-full items-center justify-center rounded-btn border border-ink/15 px-5 py-3 text-sm font-semibold text-ink transition-colors hover:border-ink/40";
   return (
     <div className="py-6 text-center">
@@ -211,7 +211,7 @@ export default function ContactForm({ config, formStyle = "filled", whatsapp = n
   }
 
   if (state.status === "handoff" && v && (contact.whatsapp || contact.email || contact.phone)) {
-    return <Handoff values={v} vacancy={vacancies.find((o) => o.slug === v.vacancy)?.title ?? ""} contact={contact} />;
+    return <Handoff values={v} source={readVisitSource()} vacancy={vacancies.find((o) => o.slug === v.vacancy)?.title ?? ""} contact={contact} />;
   }
 
   return (

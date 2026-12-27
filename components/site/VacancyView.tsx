@@ -6,8 +6,8 @@ import GorillaMark from "@/components/GorillaMark";
 import { createRenderCtx } from "@/lib/cms/render";
 import type { Bundle, BundleService } from "@/lib/cms/types";
 import { breadcrumbJsonLd, employmentLabel, jobPostingJsonLd, paragraphsOf, regionsText, vacanciesPage } from "@/lib/cms/vacancy";
-import { ArrowRightIcon, CheckIcon, ClockIcon, EuroIcon, MapPinIcon, WhatsAppIcon } from "@/lib/icons";
-import { whatsappChat } from "@/lib/whatsapp";
+import { ArrowRightIcon, CheckIcon, ClockIcon, EuroIcon, MapPinIcon, WhatsAppIcon, PhoneIcon } from "@/lib/icons";
+import { telHref, whatsappChat } from "@/lib/whatsapp";
 import JsonLd from "./JsonLd";
 import { hasMedia, MediaSlot } from "./media";
 import MobileCarousel from "./MobileCarousel";
@@ -47,6 +47,7 @@ export default function VacancyView({ bundle, service }: { bundle: Bundle; servi
   const formHero = bundle.pages.flatMap((p) => p.sections).find((s) => s.type === "contactHero" && !s.hidden);
   const whatsappLabel = str(formHero?.data.whatsappLabel);
   const whatsapp = whatsappChat(bundle.settings.contact, service.title);
+  const phone = telHref(bundle.settings.contact.phone);
 
   const facts = [
     { icon: MapPinIcon, label: "Werkgebied", value: regionsText(service) },
@@ -144,6 +145,15 @@ export default function VacancyView({ bundle, service }: { bundle: Bundle; servi
                   >
                     <WhatsAppIcon className="h-5 w-5 text-whatsapp" />
                     {whatsappLabel}
+                  </a>
+                )}
+                {phone && (
+                  <a
+                    href={phone}
+                    className="inline-flex items-center justify-center gap-2.5 rounded-btn border border-white/15 px-6 py-3.5 text-sm font-semibold text-paper transition-colors hover:border-white/40"
+                  >
+                    <PhoneIcon className="h-5 w-5 text-accent" />
+                    Bel ons
                   </a>
                 )}
               </div>

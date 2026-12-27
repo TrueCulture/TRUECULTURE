@@ -567,11 +567,11 @@ const roles: Role[] = [
   },
 ];
 
-// Placeholder work areas, one per province; adjust them in the dashboard to where the teams actually go.
-const northernCities = [
+// The company is based in Groningen and works throughout these provinces; places elsewhere are not confirmed.
+const northernProvinces = [
   { city: "Groningen", region: "Groningen" },
-  { city: "Leeuwarden", region: "Friesland" },
-  { city: "Assen", region: "Drenthe" },
+  { city: "", region: "Friesland" },
+  { city: "", region: "Drenthe" },
 ];
 
 export function seedServices(): { id: string; doc: ServiceDoc }[] {
@@ -584,7 +584,8 @@ export function seedServices(): { id: string; doc: ServiceDoc }[] {
       offer: [...role.offer],
       employmentType: "PART_TIME,FULL_TIME",
       salary: { min: 0, max: 0, unit: "DAY" },
-      locations: northernCities.map((l) => ({ ...l })),
+      // Team leader is a step up for colleagues, not an opening for outsiders: without a place it is not sent to Google as a vacancy.
+      locations: role.anchor === "teamleider" ? [] : northernProvinces.map((l) => ({ ...l })),
       image: null,
       video: null,
       videoPoster: null,
@@ -633,7 +634,7 @@ export function seedNavigation(): Navigation {
     items: [item("Vacatures", P.vacatures), item("Zo werkt het", P.zoWerktHet), item("Over ons", P.overOns)],
     cta: {
       label: "Solliciteer direct",
-      mobileLabel: "Solliciteer in 2 minuten",
+      mobileLabel: "Solliciteer nu",
       link: pageLink(P.solliciteren),
       visible: true,
       mobileSticky: true,

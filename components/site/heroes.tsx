@@ -8,7 +8,7 @@ import MobileCarousel from "./MobileCarousel";
 import type { CtaValue } from "@/lib/cms/fields";
 import { serviceSlug } from "@/lib/cms/render";
 import { ArrowRightIcon, CheckIcon, WhatsAppIcon } from "@/lib/icons";
-import { whatsappChat } from "@/lib/whatsapp";
+import { telHref, whatsappChat } from "@/lib/whatsapp";
 import { bgClass, list, str, Title, type BlockProps } from "./shared";
 
 const tileCols: Record<number, string> = { 1: "lg:grid-cols-1", 2: "lg:grid-cols-2", 3: "lg:grid-cols-3" };
@@ -149,6 +149,7 @@ export function ContactHeroBlock({ data, ctx, layout }: BlockProps) {
   const Heading = layout.index === 0 ? "h1" : "h2";
   const whatsapp = whatsappChat(ctx.bundle.settings.contact);
   const whatsappLabel = str(data.whatsappLabel);
+  const phone = telHref(ctx.bundle.settings.contact.phone);
   return (
     <div className={layout.nextBg ? bgClass[layout.nextBg] : "bg-ink"}>
       <section className="grain clip rounded-b-panel bg-ink md:rounded-b-hero-lg">
@@ -200,6 +201,16 @@ export function ContactHeroBlock({ data, ctx, layout }: BlockProps) {
                   <WhatsAppIcon className="h-5 w-5 text-whatsapp" />
                   {whatsappLabel}
                 </a>
+              </FadeIn>
+            )}
+            {phone && (
+              <FadeIn immediate delay={300}>
+                <p className="mt-5 text-sm text-paper/65">
+                  Liever meteen bellen?{" "}
+                  <a href={phone} className="inline-block py-2 font-semibold text-paper underline decoration-accent decoration-2 underline-offset-4">
+                    {ctx.bundle.settings.contact.phone}
+                  </a>
+                </p>
               </FadeIn>
             )}
           </div>

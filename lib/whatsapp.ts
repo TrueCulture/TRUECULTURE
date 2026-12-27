@@ -11,6 +11,12 @@ export function whatsappHref(number: string | null | undefined, text = "") {
   return `https://wa.me/${digits}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
 }
 
+/** A tel: link for a Dutch or international phone number, or null when there is none. */
+export function telHref(number: string | null | undefined) {
+  const digits = (number ?? "").replace(/\(0\)/g, "").replace(/[^0-9+]/g, "");
+  return digits.length >= 9 ? `tel:${digits}` : null;
+}
+
 /** A chat with the company, with the standard message ready to send (naming the vacancy when there is one). */
 export function whatsappChat(contact: Settings["contact"], vacancyTitle?: string | null) {
   const vacancyMessage = contact.whatsappVacancyMessage.trim();

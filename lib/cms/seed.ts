@@ -74,7 +74,7 @@ const faqItems = [
   {
     question: "Wat voor werk is het precies?",
     answer:
-      "Je bent promotor op locatie, dus geen online marketing. Je gaat met je team op pad, voert gesprekken met mensen, vertelt over een product of dienst van een van onze opdrachtgevers en helpt ze om klant te worden. Soms bel je bij mensen thuis aan, soms sta je op straat of op een event.",
+      "Je bent promotor op locatie, dus geen online marketing. Je gaat met je team op pad, voert gesprekken met mensen, vertelt over een product of dienst van een van onze opdrachtgevers en helpt ze om klant te worden. Je werkt op steeds andere locaties, bijvoorbeeld in een winkelcentrum, op straat of op een event.",
   },
   {
     question: "Voor welke opdrachtgevers werk ik?",
@@ -491,10 +491,10 @@ const roles: Role[] = [
     anchor: "promotor",
     jobTitle: "Promotor op locatie",
     tag: "Op locatie",
-    short: "Je gaat met je team langs bij mensen thuis en vertelt over het aanbod van onze opdrachtgever.",
+    short: "Je gaat met je team naar verschillende locaties en vertelt over het aanbod van onze opdrachtgever.",
     description:
-      "Als promotor op locatie ga je met je team op pad, elke dag op een andere plek in Noord-Nederland. Je belt bij mensen thuis aan, maakt een praatje en vertelt over een product, dienst of organisatie van een van onze opdrachtgevers. Je leert snel contact maken en mensen eerlijk informeren, zodat ze zelf een goede keuze maken.",
-    points: ["Gesprekken voeren bij mensen thuis", "Met je team op pad in Noord-Nederland", "Mensen helpen om klant te worden"],
+      "Als promotor op locatie ga je met je team op pad, elke dag op een andere plek in Noord-Nederland. Je spreekt mensen aan, maakt een praatje en vertelt over een product, dienst of organisatie van een van onze opdrachtgevers. Je leert snel contact maken en mensen eerlijk informeren, zodat ze zelf een goede keuze maken.",
+    points: ["Gesprekken voeren op verschillende locaties", "Met je team op pad in Noord-Nederland", "Mensen helpen om klant te worden"],
     requirements: [
       "Energie, een open houding en zin om te leren",
       "Je vindt het leuk om met mensen in gesprek te gaan",

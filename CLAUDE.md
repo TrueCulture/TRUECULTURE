@@ -66,6 +66,8 @@ Karakter: brutaal, direct, nuchter. De code staat in `components/poster/`.
 
 **Af, nog niet live** (branch `claude/sharp-cori-aijadp`)
 - De homepage, met een eigen uitwerking voor de telefoon. De andere pagina's zijn precies zoals ze waren.
+- Let op: in een andere sessie is ook een ontwerp voor de homepage gemaakt (branch `claude/wonderful-gates-c8kp5t`).
+  De eigenaar kiest er één. De twee gaan niet samen.
 
 **Nog te doen**
 1. Akkoord van de eigenaar op de telefoonversie van de homepage. Tot die tijd niets live en geen andere pagina's.

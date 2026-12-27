@@ -5,9 +5,11 @@ import { useFormStatus } from "react-dom";
 import { submitContactForm, type ContactFormState } from "@/app/actions/contact";
 import { applicationChecks, type CheckedField } from "@/lib/application-checks";
 import type { FormsConfig } from "@/lib/cms/documents";
+import type { Settings } from "@/lib/cms/documents";
 import { ArrowRightIcon, WhatsAppIcon } from "@/lib/icons";
 import { VACANCY_PARAM } from "@/lib/vacancy-link";
 import { readVisitSource } from "@/lib/visit-source";
+import { whatsappHref } from "@/lib/whatsapp";
 
 const initialState: ContactFormState = { status: "idle", message: "" };
 
@@ -58,15 +60,76 @@ function focusNextField(e: KeyboardEvent<HTMLFormElement>) {
   next.focus();
 }
 
+/** The details someone filled in as a ready message, for when the website itself cannot deliver the application. */
+function Handoff({ values, vacancy, contact }: { values: NonNullable<ContactFormState["values"]>; vacancy: string; contact: Settings["contact"] }) {
+  const headingRef = useRef<HTMLParagraphElement>(null);
+  useEffect(() => headingRef.current?.focus(), []);
+  const text = [
+    "Hoi! Ik wil graag solliciteren.",
+    "",
+    `Naam: ${values.name}`,
+    `Telefoon: ${values.phone}`,
+    `E-mail: ${values.email}`,
+    `Woonplaats: ${values.city}`,
+    values.availability && `Beschikbaar: ${values.availability}`,
+    vacancy && `Vacature: ${vacancy}`,
+    values.message && `\n${values.message}`,
+  ]
+    // An empty line separates the greeting from the details; optional details that were left out are dropped.
+    .filter((line, i) => i === 1 || Boolean(line))
+    .join("\n");
+  const whatsapp = whatsappHref(contact.whatsapp, text);
+  const mail = contact.email
+    ? `mailto:${contact.email}?subject=${encodeURIComponent(`Sollicitatie: ${values.name} (${values.city})`)}&body=${encodeURIComponent(text)}`
+    : null;
+  const tel = contact.phone ? `tel:${contact.phone.replace(/\(0\)/g, "").replace(/[^0-9+]/g, "")}` : null;
+  const secondary = "inline-flex min-h-12 w-full items-center justify-center rounded-btn border border-ink/15 px-5 py-3 text-sm font-semibold text-ink transition-colors hover:border-ink/40";
+  return (
+    <div className="py-6 text-center">
+      <p ref={headingRef} tabIndex={-1} className="display text-5xl text-ink outline-none">
+        Nog één tik
+      </p>
+      <p className="mx-auto mt-4 max-w-sm text-ink/70">
+        Je gegevens staan klaar, maar zijn nog niet verstuurd. Stuur ze naar ons door en we bellen je binnen 24 uur.
+      </p>
+      <div className="mx-auto mt-7 flex max-w-sm flex-col gap-3">
+        {whatsapp && (
+          <a
+            href={whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-text inline-flex w-full items-center justify-center gap-2.5 rounded-btn bg-accent px-7 py-4 font-semibold text-on-accent transition-colors hover:bg-accent-hover"
+          >
+            <WhatsAppIcon className="h-5 w-5" />
+            Verstuur via WhatsApp
+          </a>
+        )}
+        {mail && (
+          <a href={mail} className={secondary}>
+            Verstuur per e-mail
+          </a>
+        )}
+        {tel && (
+          <a href={tel} className={secondary}>
+            Of bel ons: {contact.phone}
+          </a>
+        )}
+      </div>
+    </div>
+  );
+}
+
 type ContactFormProps = {
   config: FormsConfig;
   formStyle?: string;
   whatsapp?: { href: string; label: string } | null;
   /** The published vacancies to choose from. */
   vacancies?: { slug: string; title: string }[];
+  /** Where an application can go when the website cannot deliver it. */
+  contact: Settings["contact"];
 };
 
-export default function ContactForm({ config, formStyle = "filled", whatsapp = null, vacancies = [] }: ContactFormProps) {
+export default function ContactForm({ config, formStyle = "filled", whatsapp = null, vacancies = [], contact }: ContactFormProps) {
   const [state, formAction] = useActionState(submitContactForm, initialState);
   const sourceRef = useRef<HTMLInputElement>(null);
   const vacancyRef = useRef<HTMLSelectElement>(null);
@@ -145,6 +208,10 @@ export default function ContactForm({ config, formStyle = "filled", whatsapp = n
         )}
       </div>
     );
+  }
+
+  if (state.status === "handoff" && v && (contact.whatsapp || contact.email || contact.phone)) {
+    return <Handoff values={v} vacancy={vacancies.find((o) => o.slug === v.vacancy)?.title ?? ""} contact={contact} />;
   }
 
   return (
@@ -292,7 +359,7 @@ export default function ContactForm({ config, formStyle = "filled", whatsapp = n
         />
       )}
 
-      {state.status === "error" && (
+      {(state.status === "error" || state.status === "handoff") && (
         <p role="alert" className="text-center text-sm text-red-600">
           {state.message}
         </p>

@@ -213,6 +213,7 @@ export function ContactHeroBlock({ data, ctx, layout }: BlockProps) {
                   config={ctx.bundle.forms}
                   formStyle={ctx.bundle.theme.layout.formStyle}
                   whatsapp={whatsapp && whatsappLabel ? { href: whatsapp, label: whatsappLabel } : null}
+                  contact={ctx.bundle.settings.contact}
                   vacancies={ctx.bundle.services.map((s) => ({ slug: serviceSlug(s), title: s.title }))}
                 />
               </div>

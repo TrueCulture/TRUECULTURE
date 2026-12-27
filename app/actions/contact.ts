@@ -10,7 +10,8 @@ import { serviceSlug } from "@/lib/cms/render";
 type Field = "name" | "phone" | "email" | "city" | "availability";
 
 export type ContactFormState = {
-  status: "idle" | "success" | "error";
+  /** "handoff": the site could not deliver it, so the applicant sends the same details by WhatsApp or e-mail. */
+  status: "idle" | "success" | "error" | "handoff";
   message: string;
   fieldErrors?: Partial<Record<Field, string>>;
   values?: { name: string; phone: string; email: string; city: string; availability: string; vacancy: string; message: string };
@@ -106,6 +107,6 @@ export async function submitContactForm(_prevState: ContactFormState, formData: 
   }
 
   if (emailed || stored) return { status: "success", message: m.success };
-  if (!recipient || !isEmailConfigured()) return { status: "error", message: m.notConfigured, values };
-  return { status: "error", message: m.failed, values };
+  // Never lose an applicant: the form offers to send the details another way.
+  return { status: "handoff", message: !recipient || !isEmailConfigured() ? m.notConfigured : m.failed, values };
 }

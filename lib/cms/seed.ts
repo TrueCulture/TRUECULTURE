@@ -423,7 +423,7 @@ export function seedPages(): SeedPage[] {
   const privacyItems = [
     [
       "Welke gegevens verwerken we",
-      "Als je solliciteert, verwerken we de gegevens die je zelf invult: je naam, telefoonnummer, e-mailadres, woonplaats, beschikbaarheid en eventueel je bericht. Ook slaan we op via welke campagne of website je bij ons terechtkwam, zodat we weten welke kanalen werken.",
+      "Als je solliciteert, verwerken we de gegevens die je zelf invult: je naam, telefoonnummer, e-mailadres, woonplaats, beschikbaarheid en eventueel je bericht. Ook slaan we op via welke campagne of website je bij ons terechtkwam, zodat we weten welke kanalen werken. Stuur je je sollicitatie via WhatsApp of e-mail, dan ontvangen we dezelfde gegevens daar.",
     ],
     [
       "Waarvoor gebruiken we ze",
@@ -431,11 +431,11 @@ export function seedPages(): SeedPage[] {
     ],
     [
       "Hoe lang bewaren we ze",
-      "We bewaren je sollicitatie tot uiterlijk vier weken na afloop van de sollicitatieprocedure. Opgeslagen sollicitaties worden na twee maanden automatisch verwijderd. Willen we je gegevens langer bewaren voor een toekomstige vacature, dan vragen we je eerst om toestemming (maximaal een jaar). Kom je bij ons werken, dan nemen we je gegevens op in je personeelsdossier.",
+      "We bewaren je sollicitatie tot uiterlijk vier weken na afloop van de sollicitatieprocedure. Sollicitaties die in onze website zijn opgeslagen, worden na twee maanden automatisch verwijderd. Willen we je gegevens langer bewaren voor een toekomstige vacature, dan vragen we je eerst om toestemming (maximaal een jaar). Kom je bij ons werken, dan nemen we je gegevens op in je personeelsdossier.",
     ],
     [
       "Cookies",
-      "Deze website gebruikt geen tracking- of marketingcookies. Kom je via een advertentie of link binnen, dan onthoudt je browser tijdelijk (alleen zolang het tabblad open is) via welke campagne je kwam. Die informatie sturen we alleen mee als je solliciteert.",
+      "Op trueculture.nl gebruiken we geen tracking- of marketingcookies. Kom je via een advertentie of link binnen, dan onthoudt je browser tijdelijk (alleen zolang het tabblad open is) via welke campagne je kwam. Die informatie sturen we alleen mee als je solliciteert. Op onze vacaturesite werk.trueculture.nl meten we wel hoe de pagina's worden gebruikt, zodat we ze kunnen verbeteren. Daarvoor plaatsen we twee eigen cookies: één met een willekeurig nummer (90 dagen) en één die onthoudt via welke link je kwam (tot je de browser sluit). In die meting staat geen naam, e-mailadres of IP-adres, en we bewaren haar 12 maanden. Vraagt je browser om niet gevolgd te worden, dan meten we niets en plaatsen we geen cookies.",
     ],
     [
       "Jouw rechten",
@@ -494,7 +494,7 @@ const roles: Role[] = [
     short: "Je gaat met je team langs bij mensen thuis en vertelt over het aanbod van onze opdrachtgever.",
     description:
       "Als promotor op locatie ga je met je team op pad, elke dag op een andere plek in Noord-Nederland. Je belt bij mensen thuis aan, maakt een praatje en vertelt over een product, dienst of organisatie van een van onze opdrachtgevers. Je leert snel contact maken en mensen eerlijk informeren, zodat ze zelf een goede keuze maken.",
-    points: ["Gesprekken voeren bij mensen thuis", "Met je team op pad in Noord-Nederland", "Vast uurloon met daarbovenop provisie"],
+    points: ["Gesprekken voeren bij mensen thuis", "Met je team op pad in Noord-Nederland", "Mensen helpen om klant te worden"],
     requirements: [
       "Energie, een open houding en zin om te leren",
       "Je vindt het leuk om met mensen in gesprek te gaan",
@@ -513,7 +513,7 @@ const roles: Role[] = [
     short: "In winkelstraten, winkelcentra en op stations spreek je voorbijgangers aan. Elke dag een andere plek.",
     description:
       "Bij straatwerving sta je op drukke plekken: in winkelstraten, in winkelcentra of op stations. Je spreekt voorbijgangers aan, maakt ze nieuwsgierig en vertelt over het aanbod van onze opdrachtgever. Je werkt met een team om je heen en elke dag ziet er weer anders uit.",
-    points: ["Voorbijgangers aanspreken en enthousiast maken", "Steeds wisselende locaties", "Vast uurloon met daarbovenop provisie"],
+    points: ["Voorbijgangers aanspreken en enthousiast maken", "Steeds wisselende locaties", "Mensen helpen om klant te worden"],
     requirements: [
       "Je durft voorbijgangers aan te spreken",
       "Een nee neem je niet persoonlijk",
@@ -532,7 +532,7 @@ const roles: Role[] = [
     short: "Op evenementen, beurzen en in winkels sta je met een stand en vertel je bezoekers over het aanbod.",
     description:
       "Op evenementen, beurzen en in winkels sta je met een stand van een van onze opdrachtgevers. Bezoekers komen naar je toe of jij stapt op ze af. Je geeft uitleg, beantwoordt vragen en helpt mensen om klant te worden. Ideaal als je houdt van drukte en afwisseling.",
-    points: ["Bezoekers ontvangen bij een stand", "Werken op evenementen en in winkels", "Vast uurloon met daarbovenop provisie"],
+    points: ["Bezoekers ontvangen bij een stand", "Werken op evenementen en in winkels", "Mensen helpen om klant te worden"],
     requirements: [
       "Je houdt van drukte en afwisseling",
       "Je geeft graag uitleg en beantwoordt vragen",
@@ -611,7 +611,8 @@ export function seedSettings(): Settings {
       "€300+ per dag als promotor in Noord-Nederland: vast uurloon plus provisie, afhankelijk van je resultaat. Geen cv nodig, binnen 24 uur een belletje.",
     ogImage: null,
     allowIndexing: true,
-    showMediaPlaceholders: true,
+    // Off while there are no photos or videos yet: applicants should not see empty places.
+    showMediaPlaceholders: false,
     company: { legalName: "", kvk: "", vat: "", address: "" },
     contact: {
       email: "info@trueculture.nl",

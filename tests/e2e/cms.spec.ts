@@ -410,7 +410,7 @@ test("videos can be uploaded and played; empty photo and video spots show placeh
   // Without any photo the photo row disappears; the video row keeps its one real video.
   await expect(pub.visitor.getByRole("heading", { name: "Zo ziet het werk eruit" })).toHaveCount(0);
   await expect(pub.visitor.getByRole("button", { name: /Speel de video af/ })).toHaveCount(1);
-  await pub.visitor.goto("/vacatures/deur-aan-deur");
+  await pub.visitor.goto("/vacatures/promotor");
   await expect(pub.visitor.locator("h1")).toBeVisible();
   await expect(pub.visitor.getByText(/Foto volgt|Video volgt/)).toHaveCount(0);
   await pub.close();

@@ -104,7 +104,7 @@ export const collectionDefs = {
     titleKey: "title",
     fields: [
       { key: "title", label: "Functienaam", type: "text", max: 80 },
-      { key: "anchor", label: "URL-naam", type: "text", max: 60, help: "De vacature staat op /vacatures/<url-naam>, bijv. /vacatures/deur-aan-deur. Alleen kleine letters, cijfers en streepjes. Leeg = afgeleid van de functienaam." },
+      { key: "anchor", label: "URL-naam", type: "text", max: 60, help: "De vacature staat op /vacatures/<url-naam>, bijv. /vacatures/promotor. Alleen kleine letters, cijfers en streepjes. Leeg = afgeleid van de functienaam." },
       { key: "jobTitle", label: "Functietitel voor Google", type: "text", max: 80, help: "Zoals mensen de baan zoeken, bijv. ‘Promotor deur-aan-deur’. Google toont deze titel in de vacatureresultaten. Leeg = de functienaam." },
       { key: "tag", label: "Kort label (geel)", type: "text", max: 30 },
       { key: "short", label: "Korte omschrijving (tegels, overzicht en Google)", type: "textarea", max: 220, rows: 3 },

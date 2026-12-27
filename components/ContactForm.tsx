@@ -178,7 +178,7 @@ export default function ContactForm({ config, formStyle = "filled", whatsapp = n
     if (sourceRef.current) sourceRef.current.value = readVisitSource();
   });
 
-  // Someone who comes from a vacancy page (/solliciteren?vacature=deur-aan-deur) has that vacancy filled in already.
+  // Someone who comes from a vacancy page (/solliciteren?vacature=promotor) has that vacancy filled in already.
   useEffect(() => {
     const slug = new URLSearchParams(window.location.search).get(VACANCY_PARAM);
     const select = vacancyRef.current;

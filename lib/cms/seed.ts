@@ -69,7 +69,7 @@ const faqItems = [
   {
     question: "Hoeveel kan ik verdienen?",
     answer:
-      "Je bent in loondienst en krijgt een vast uurloon, met daarbovenop provisie. Wat je verdient, hangt af van je resultaat: bij 4 nieuwe klanten op een dag is dat €320. De hoogte van je uurloon hangt af van je leeftijd. Bel of app ons, dan vertellen we wat het voor jou is.",
+      "Je bent in loondienst en krijgt een vast uurloon, met daarbovenop provisie. Wat je verdient, hangt af van je resultaat. Bijvoorbeeld: bij 4 klanten op een dag zit je op €320. De hoogte van je uurloon hangt af van je leeftijd. Bel of app ons, dan vertellen we wat het voor jou is.",
   },
   {
     question: "Wat voor werk is het precies?",
@@ -435,7 +435,7 @@ export function seedPages(): SeedPage[] {
     ],
     [
       "Cookies",
-      "Op trueculture.nl gebruiken we geen tracking- of marketingcookies. Kom je via een advertentie of link binnen, dan onthoudt je browser tijdelijk (alleen zolang het tabblad open is) via welke campagne je kwam. Die informatie sturen we alleen mee als je solliciteert. Op onze vacaturesite werk.trueculture.nl meten we wel hoe de pagina's worden gebruikt, zodat we ze kunnen verbeteren. Daarvoor plaatsen we twee eigen cookies: één met een willekeurig nummer (90 dagen) en één die onthoudt via welke link je kwam (tot je de browser sluit). In die meting staat geen naam, e-mailadres of IP-adres, en we bewaren haar 12 maanden. Vraagt je browser om niet gevolgd te worden, dan meten we niets en plaatsen we geen cookies.",
+      "Op trueculture.nl gebruiken we geen tracking- of marketingcookies. Kom je via een advertentie of link binnen, dan onthoudt je browser tijdelijk (alleen zolang het tabblad open is) via welke campagne je kwam. Die informatie sturen we alleen mee als je solliciteert. Op onze vacaturesite werk.trueculture.nl meten we wel hoe de pagina's worden gebruikt, zodat we ze kunnen verbeteren. Daarvoor plaatsen we twee eigen cookies: één met een willekeurig nummer (90 dagen) en één die onthoudt via welke link je kwam (tot je de browser sluit). In die meting staat geen naam, e-mailadres of IP-adres, en we bewaren haar 12 maanden. Vraagt je browser om niet gevolgd te worden, dan meten we niets en plaatsen we geen cookies. Je kunt de meting ook zelf uitzetten, onderaan elke pagina van de vacaturesite: dan onthoudt één cookie een jaar lang alleen die keuze.",
     ],
     [
       "Jouw rechten",
@@ -488,7 +488,7 @@ const fieldOffer = [
 const roles: Role[] = [
   {
     title: "Promotor op locatie",
-    anchor: "deur-aan-deur",
+    anchor: "promotor",
     jobTitle: "Promotor op locatie",
     tag: "Op locatie",
     short: "Je gaat met je team langs bij mensen thuis en vertelt over het aanbod van onze opdrachtgever.",

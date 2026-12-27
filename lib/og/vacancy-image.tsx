@@ -9,48 +9,38 @@ import { employmentLabel, regionsText } from "@/lib/cms/vacancy";
 
 export const shareImageSize = { width: 1200, height: 630 };
 
-const PHOTO = { width: 430, height: 550 };
-const GORILLA = { width: 640, height: 490 };
-// The bottom row stays left of the gorilla's shoulder (and of the photo).
-const PILLS_WIDTH = 600;
+const PHOTO = { width: 416, height: 520 };
+// As on the site: the logo on a black bar, the rest in yellow.
+const BAR = 104;
+const EDGE = 60;
 
 const dataUri = (type: string, data: Buffer) => `data:${type};base64,${data.toString("base64")}`;
 
-type Assets = { archivo: Buffer; interMedium: Buffer; interBold: Buffer; wordmark: string; gorilla: Buffer };
+type Assets = Record<"semibold" | "extrabold" | "narrow", Buffer> & Record<"wordmark" | "gorilla", string>;
 let assets: Promise<Assets> | null = null;
 
 // Fonts and brand files are read once per server instance.
 function loadAssets() {
   // Literal paths, so only these files are bundled with the server code.
   assets ??= Promise.all([
-    readFile(path.join(process.cwd(), "lib/og/fonts/archivo-condensed-black.ttf")),
-    readFile(path.join(process.cwd(), "lib/og/fonts/inter-medium.ttf")),
-    readFile(path.join(process.cwd(), "lib/og/fonts/inter-bold.ttf")),
+    readFile(path.join(process.cwd(), "lib/og/fonts/archivo-semibold.ttf")),
+    readFile(path.join(process.cwd(), "lib/og/fonts/archivo-extrabold.ttf")),
+    readFile(path.join(process.cwd(), "lib/og/fonts/archivo-narrow-bold-italic.ttf")),
     readFile(path.join(process.cwd(), "public/brand/wordmark.png")),
-    readFile(path.join(process.cwd(), "public/brand/gorilla-mark.png")),
+    readFile(path.join(process.cwd(), "components/site/art/gorilla.svg")),
   ])
-    .then(([archivo, interMedium, interBold, wordmark, gorilla]) => ({ archivo, interMedium, interBold, wordmark: dataUri("image/png", wordmark), gorilla }))
+    .then(([semibold, extrabold, narrow, wordmark, gorilla]) => ({
+      semibold,
+      extrabold,
+      narrow,
+      wordmark: dataUri("image/png", wordmark),
+      gorilla: dataUri("image/svg+xml", gorilla),
+    }))
     .catch((error) => {
       assets = null;
       throw error;
     });
   return assets;
-}
-
-function rgb(hex: string) {
-  const color = /^#([0-9a-f]{6})$/i.exec(hex)?.[1] ?? "fece00";
-  return [0, 2, 4].map((i) => parseInt(color.slice(i, i + 2), 16));
-}
-
-/** The white gorilla mark recoloured in the site's accent colour. */
-async function tintedGorilla(png: Buffer, hex: string) {
-  const [r, g, b] = rgb(hex);
-  const { data, info } = await sharp(png).resize(GORILLA.width).ensureAlpha().extractChannel(3).raw().toBuffer({ resolveWithObject: true });
-  const out = await sharp({ create: { width: info.width, height: info.height, channels: 3, background: { r, g, b } } })
-    .joinChannel(data, { raw: { width: info.width, height: info.height, channels: 1 } })
-    .png()
-    .toBuffer();
-  return dataUri("image/png", out);
 }
 
 /** The vacancy's photo, cut to the frame around its focal point. */
@@ -80,92 +70,63 @@ async function photoOf(bundle: Bundle, service: BundleService) {
   }
 }
 
-/** Share image for a vacancy: its title and key facts in the house style, with its photo when there is one. */
+/** Share image for a vacancy, like the opening of the homepage: its title and key facts on yellow, with its photo when there is one. */
 export async function vacancyShareImage(bundle: Bundle, service: BundleService) {
-  const [{ archivo, interMedium, interBold, wordmark, gorilla }, photo] = await Promise.all([loadAssets(), photoOf(bundle, service)]);
-  const { accent, ink, paper } = bundle.theme.colors;
-  const art = photo ?? (await tintedGorilla(gorilla, accent));
+  const [{ semibold, extrabold, narrow, wordmark, gorilla }, photo] = await Promise.all([loadAssets(), photoOf(bundle, service)]);
+  const { accent, onAccent, ink } = bundle.theme.colors;
 
-  const columnWidth = (photo ? 690 : 720) - 64;
-  const title = service.title.toUpperCase();
+  const column = 640;
+  const words = service.title.split(/\s+/);
   // The longest word must fit on one line and the whole title on two.
-  const longestWord = Math.max(...title.split(/\s+/).map((w) => w.length), 1);
-  const titleSize = Math.round(Math.max(56, Math.min(116, columnWidth / (0.52 * longestWord), (columnWidth * 2) / (0.5 * title.length))));
-  const eyebrow = ["Vacature", service.tag].filter(Boolean);
-  const subtitle = regionsText(service) || service.short;
-  const pills = [service.payText, employmentLabel(service.employmentType)].filter(Boolean);
+  const longest = Math.max(...words.map((w) => w.length), 1);
+  const titleSize = Math.round(Math.max(52, Math.min(124, column / (0.54 * longest), (column * 2) / (0.6 * service.title.length))));
+  const regions = regionsText(service);
+  // Without a place to work it is not an opening but a step up, and a sentence about it says more than hours and pay.
+  const facts = (regions ? [service.payText, employmentLabel(service.employmentType)] : [service.short]).filter(Boolean);
 
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", position: "relative", backgroundColor: ink, color: paper, fontFamily: "Inter" }}>
-        <div
-          style={{
-            position: "absolute",
-            top: 0,
-            left: 0,
-            width: shareImageSize.width,
-            height: shareImageSize.height,
-            backgroundImage: `radial-gradient(circle at 12% 0%, rgba(${rgb(accent).join(", ")}, 0.16), rgba(${rgb(accent).join(", ")}, 0) 55%)`,
-          }}
-        />
+      <div style={{ width: "100%", height: "100%", display: "flex", position: "relative", backgroundColor: accent, color: onAccent, fontFamily: "Archivo", fontWeight: 600 }}>
         {photo ? (
           // eslint-disable-next-line @next/next/no-img-element -- drawn by the image generator, not shown in a page
-          <img src={art} width={PHOTO.width} height={PHOTO.height} alt="" style={{ position: "absolute", top: 40, right: 40, borderRadius: 32 }} />
+          <img src={photo} {...PHOTO} alt="" style={{ position: "absolute", top: BAR + 34, right: EDGE, borderRadius: 24, transform: "rotate(2deg)" }} />
         ) : (
           // eslint-disable-next-line @next/next/no-img-element -- drawn by the image generator, not shown in a page
-          <img src={art} width={GORILLA.width} height={GORILLA.height} alt="" style={{ position: "absolute", right: -130, bottom: -50 }} />
+          <img src={gorilla} width={720} height={551} alt="" style={{ position: "absolute", right: -10, bottom: -96 }} />
         )}
-        <div
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            justifyContent: "space-between",
-            width: columnWidth + 64,
-            height: "100%",
-            padding: "56px 0 56px 64px",
-          }}
-        >
+        <div style={{ position: "absolute", top: 0, left: 0, width: "100%", height: BAR, display: "flex", alignItems: "center", padding: `0 ${EDGE}px`, backgroundColor: ink }}>
           {/* eslint-disable-next-line @next/next/no-img-element -- drawn by the image generator, not shown in a page */}
-          <img src={wordmark} width={150} height={58} alt="" />
-          <div style={{ display: "flex", flexDirection: "column" }}>
-            <div style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 22, fontWeight: 700, letterSpacing: 3.5, textTransform: "uppercase", color: accent }}>
-              {eyebrow.map((part, i) => (
-                <div key={part} style={{ display: "flex", alignItems: "center", gap: 14 }}>
-                  {i > 0 && <div style={{ width: 7, height: 7, borderRadius: 7, backgroundColor: accent }} />}
-                  {part}
-                </div>
-              ))}
-            </div>
-            {/* Words never break inside, so "IN-STORE" stays whole; lines only wrap between words. */}
-            <div style={{ display: "flex", flexWrap: "wrap", columnGap: Math.round(titleSize * 0.22), marginTop: 18, fontFamily: "Archivo", fontSize: titleSize, lineHeight: 0.92 }}>
-              {title.split(/\s+/).map((word, i) => (
-                <span key={i} style={{ whiteSpace: "nowrap" }}>
-                  {word}
-                </span>
-              ))}
-            </div>
-            {subtitle && (
-              <div style={{ display: "flex", marginTop: 24, fontSize: 30, lineHeight: 1.3, color: "rgba(255, 255, 255, 0.72)" }}>{subtitle}</div>
-            )}
+          <img src={wordmark} width={155} height={60} alt="" />
+        </div>
+        <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "flex-start", width: column + EDGE, padding: `${BAR}px 0 0 ${EDGE}px` }}>
+          {/* Words never break inside; lines only wrap between words. */}
+          <div style={{ display: "flex", flexWrap: "wrap", columnGap: titleSize * 0.2, fontSize: titleSize, fontWeight: 800, lineHeight: 0.98, letterSpacing: titleSize * -0.04 }}>
+            {words.map((word, i) => (
+              <span key={i} style={{ whiteSpace: "nowrap" }}>
+                {word}
+              </span>
+            ))}
           </div>
-          {/* Long texts wrap onto a second row instead of squeezing the labels or running into the gorilla. */}
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 12, width: PILLS_WIDTH }}>
-            {pills.map((pill) => (
-              <div
-                key={pill}
-                style={{
-                  display: "flex",
-                  flexShrink: 0,
-                  padding: "11px 20px",
-                  borderRadius: 999,
-                  border: "2px solid rgba(255, 255, 255, 0.18)",
-                  fontSize: 21,
-                  fontWeight: 500,
-                  whiteSpace: "nowrap",
-                }}
-              >
-                {pill}
-              </div>
+          {regions && (
+            <div
+              style={{
+                marginTop: 26,
+                padding: "3px 14px 7px",
+                backgroundColor: ink,
+                color: accent,
+                fontFamily: "Archivo Narrow",
+                fontSize: 40,
+                fontStyle: "italic",
+                fontWeight: 700,
+                transform: "rotate(-1.5deg)",
+              }}
+            >
+              {regions}
+            </div>
+          )}
+          <div style={{ display: "flex", flexDirection: "column", marginTop: 26, fontSize: 32, lineHeight: 1.35 }}>
+            {facts.map((fact) => (
+              <span key={fact}>{fact}</span>
             ))}
           </div>
         </div>
@@ -174,9 +135,9 @@ export async function vacancyShareImage(bundle: Bundle, service: BundleService) 
     {
       ...shareImageSize,
       fonts: [
-        { name: "Archivo", data: archivo, weight: 900, style: "normal" },
-        { name: "Inter", data: interMedium, weight: 500, style: "normal" },
-        { name: "Inter", data: interBold, weight: 700, style: "normal" },
+        { name: "Archivo", data: semibold, weight: 600, style: "normal" },
+        { name: "Archivo", data: extrabold, weight: 800, style: "normal" },
+        { name: "Archivo Narrow", data: narrow, weight: 700, style: "italic" },
       ],
     },
   );

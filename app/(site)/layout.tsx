@@ -1,8 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import SiteChrome from "@/components/site/SiteChrome";
-import { getLiveBundle } from "@/lib/cms/repo";
-import { createRenderCtx } from "@/lib/cms/render";
 import { siteIcons, siteUrl } from "@/lib/cms/metadata";
+import { getLiveBundle } from "@/lib/cms/repo";
 import { browserBarColor } from "@/lib/cms/theme-css";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -13,15 +11,22 @@ export async function generateMetadata(): Promise<Metadata> {
     description: bundle.settings.defaultDescription,
     icons: siteIcons(bundle),
     robots: bundle.settings.allowIndexing ? undefined : { index: false, follow: false },
+    // iPhones turn numbers in the text into links of their own, which breaks what React expects to find.
+    formatDetection: { telephone: false, date: false, address: false, email: false },
   };
 }
 
 export async function generateViewport(): Promise<Viewport> {
   const bundle = await getLiveBundle();
-  return { themeColor: browserBarColor(bundle.theme) };
+  return {
+    themeColor: browserBarColor(bundle.theme),
+    // Edge to edge on phones with a notch, and no automatic dark version of the yellow and white.
+    viewportFit: "cover",
+    colorScheme: "only light",
+  };
 }
 
-export default async function SiteLayout({ children }: { children: React.ReactNode }) {
-  const bundle = await getLiveBundle();
-  return <SiteChrome ctx={createRenderCtx(bundle)}>{children}</SiteChrome>;
+// Menu and footer are part of each page (see components/site/Chrome.tsx).
+export default function SiteLayout({ children }: { children: React.ReactNode }) {
+  return children;
 }

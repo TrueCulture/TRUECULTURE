@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { notFound, permanentRedirect, redirect } from "next/navigation";
-import Sections from "@/components/site/Sections";
+import PageView from "@/components/site/PageView";
 import { getLiveBundle, getRedirect } from "@/lib/cms/repo";
 import { buildMetadata } from "@/lib/cms/metadata";
-import { createRenderCtx, pathForSlug } from "@/lib/cms/render";
+import { pathForSlug } from "@/lib/cms/render";
 
 type Props = { params: Promise<{ slug: string[] }> };
 
@@ -39,5 +39,5 @@ export default async function CmsPage({ params }: Props) {
     notFound();
   }
 
-  return <Sections sections={page.sections} ctx={createRenderCtx(bundle)} />;
+  return <PageView bundle={bundle} page={page} />;
 }

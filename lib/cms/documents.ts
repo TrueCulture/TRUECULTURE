@@ -1,19 +1,5 @@
 import { defaultsFor, type CtaValue, type FieldDef, type LinkValue, type Values } from "./fields";
 import type { Section } from "./blocks";
-import {
-  bodyFonts,
-  buttonShapes,
-  containerWidths,
-  cornerStyles,
-  displayFonts,
-  formStyles,
-  navStyles,
-  sectionSpacings,
-  shadowStyles,
-} from "@/lib/theme-options";
-
-const opts = (record: Record<string, { label: string }>) =>
-  Object.entries(record).map(([value, { label }]) => ({ value, label }));
 
 export const seoFields: FieldDef[] = [
   { key: "title", label: "SEO-titel", type: "text", max: 70, help: "Titel in Google en in het browsertabblad. Leeg = paginatitel." },
@@ -41,7 +27,6 @@ export type ServiceDoc = {
   title: string;
   anchor: string;
   jobTitle: string;
-  tag: string;
   short: string;
   description: string;
   points: string[];
@@ -105,15 +90,14 @@ export const collectionDefs = {
     fields: [
       { key: "title", label: "Functienaam", type: "text", max: 80 },
       { key: "anchor", label: "URL-naam", type: "text", max: 60, help: "De vacature staat op /vacatures/<url-naam>, bijv. /vacatures/promotor. Alleen kleine letters, cijfers en streepjes. Leeg = afgeleid van de functienaam." },
-      { key: "jobTitle", label: "Functietitel voor Google", type: "text", max: 80, help: "Zoals mensen de baan zoeken, bijv. ‘Promotor deur-aan-deur’. Google toont deze titel in de vacatureresultaten. Leeg = de functienaam." },
-      { key: "tag", label: "Kort label (geel)", type: "text", max: 30 },
+      { key: "jobTitle", label: "Functietitel voor Google", type: "text", max: 80, help: "Zoals mensen de baan zoeken, bijv. ‘Promotor straatwerving’. Google toont deze titel in de vacatureresultaten. Leeg = de functienaam." },
       { key: "short", label: "Korte omschrijving (tegels, overzicht en Google)", type: "textarea", max: 220, rows: 3 },
       { key: "description", label: "Uitgebreide omschrijving", type: "textarea", max: 1200, rows: 5 },
       { key: "points", label: "Wat je doet", type: "stringList", itemLabel: "Punt", max: 8 },
       { key: "requirements", label: "Wat we vragen", type: "stringList", itemLabel: "Punt", max: 8 },
       { key: "offer", label: "Wat je krijgt", type: "stringList", itemLabel: "Punt", max: 8 },
       { key: "employmentType", label: "Soort dienstverband", type: "select", options: employmentTypes, help: "Google toont dit bij de vacature." },
-      { key: "payText", label: "Beloning in het kort", type: "text", max: 80, help: "Staat bij de kerngegevens op de vacaturepagina, bijv. ‘Per resultaat, zonder plafond’." },
+      { key: "payText", label: "Beloning in het kort", type: "text", max: 80, help: "Staat bij de kerngegevens op de vacaturepagina, bijv. ‘Vast uurloon plus provisie’." },
       { key: "salary", label: "Beloning voor Google (optioneel)", type: "group", help: "Alleen invullen als dit de werkelijke beloning is, geen schatting. Laat ‘Vanaf’ op 0 staan om geen bedrag aan Google door te geven.", fields: [
         { key: "min", label: "Vanaf", type: "number", min: 0, max: 100000, step: 1, unit: "euro", control: "input" },
         { key: "max", label: "Tot (optioneel)", type: "number", min: 0, max: 100000, step: 1, unit: "euro", control: "input" },
@@ -131,8 +115,8 @@ export const collectionDefs = {
       { key: "image", label: "Foto", type: "image", help: "Staat op de vacaturepagina en in het vacatureoverzicht. Een echte foto van het team in actie werkt het best." },
       { key: "video", label: "Video van een collega (optioneel)", type: "video", help: "Een korte, staande video (9:16) waarin een collega vertelt hoe het werk echt is. Zet ondertitels in de video zelf." },
       { key: "videoPoster", label: "Eigen beeld vóór het afspelen (optioneel)", type: "image", help: "Leeg = een beeld uit de video zelf." },
-      { key: "videoCaption", label: "Bij de video", type: "text", max: 120, help: "Bijv. ‘Sanne, deur-aan-deur in Groningen’." },
-      { key: "cta", label: "Knop (optioneel)", type: "cta", help: "Bijv. ‘Solliciteer direct’ naar de sollicitatiepagina. De kaarten op de homepage gebruiken deze knop ook." },
+      { key: "videoCaption", label: "Bij de video", type: "text", max: 120, help: "Bijv. ‘Sanne, promotor in Groningen’." },
+      { key: "cta", label: "Knop (optioneel)", type: "cta", help: "Bijv. ‘Solliciteer direct’ naar de sollicitatiepagina. Leeg = de knop Solliciteer direct naar het sollicitatieformulier." },
       { key: "seo", label: "SEO en delen", type: "group", fields: vacancySeoFields },
     ] as FieldDef[],
   },
@@ -192,7 +176,7 @@ export const singletonDefs = {
       { key: "defaultDescription", label: "Standaard meta description", type: "textarea", max: 200, rows: 3, help: "Ideaal 120–160 tekens; Google kort langere teksten af." },
       { key: "ogImage", label: "Standaard afbeelding bij delen", type: "image", help: "Leeg = de huidige True Culture-banner." },
       { key: "allowIndexing", label: "Website tonen in zoekmachines", type: "boolean", help: "Zet alleen uit als de hele website (tijdelijk) niet gevonden mag worden." },
-      { key: "showMediaPlaceholders", label: "Lege foto- en videoplekken tonen", type: "boolean", help: "Toont een nette plaatshouder op plekken waar nog een foto of video moet komen. Zet uit om die plekken te verbergen tot er echt beeld is." },
+      { key: "showMediaPlaceholders", label: "Lege foto- en videoplekken tonen", type: "boolean", help: "Zet op elke tekening dat er nog een foto of video komt, en welke. Uit: de tekeningen staan er zonder tekst, en rijen met alleen tekeningen verdwijnen." },
       { key: "company", label: "Bedrijfsgegevens", type: "group", fields: [
         { key: "legalName", label: "Statutaire naam", type: "text", max: 120 },
         { key: "kvk", label: "KvK-nummer", type: "text", max: 20 },
@@ -205,8 +189,7 @@ export const singletonDefs = {
         { key: "whatsapp", label: "WhatsApp-nummer", type: "text", max: 30, help: "Bijv. 06 12345678 of +31 6 12345678. Leeg = geen WhatsApp-knoppen op de website." },
         { key: "whatsappMessage", label: "Bericht dat in WhatsApp al klaarstaat", type: "textarea", max: 200, rows: 2, help: "Wie op een WhatsApp-knop klikt, ziet dit bericht al in de chat staan en kan het nog aanpassen voordat hij het verstuurt." },
         { key: "whatsappVacancyMessage", label: "Bericht vanaf de pagina van een vacature", type: "textarea", max: 200, rows: 2, help: "{vacature} wordt vervangen door de naam van de vacature. Leeg = het bericht hierboven." },
-        { key: "whatsappButton", label: "WhatsApp-knop rechtsonder tonen", type: "boolean", help: "Een knop die altijd in beeld blijft, behalve op de sollicitatiepagina. Op telefoons schuift hij na het scrollen in de balk met de sollicitatieknop." },
-        { key: "whatsappLabel", label: "Tekst op de WhatsApp-knop", type: "text", max: 30, help: "Op de computer staat deze tekst naast het WhatsApp-icoon, en in het menu op telefoons." },
+        { key: "whatsappLabel", label: "Tekst van de WhatsApp-link onderaan elke pagina", type: "text", max: 30 },
       ] },
       { key: "socials", label: "Social media", type: "repeater", itemLabel: "Profiel", titleKey: "platform", max: 8, fields: [
         { key: "platform", label: "Platform", type: "select", options: [
@@ -294,49 +277,19 @@ export const singletonDefs = {
   },
   theme: {
     label: "Huisstijl",
-    description: "Kleuren, lettertypen, vormen en logo.",
+    description: "Kleuren, logo en icoon.",
     fields: [
       { key: "colors", label: "Kleuren", type: "group", fields: [
         { key: "accent", label: "Accentkleur (primair, geel)", type: "color" },
         { key: "accentHover", label: "Accentkleur bij aanwijzen", type: "color" },
         { key: "onAccent", label: "Tekst op de accentkleur", type: "color" },
         { key: "ink", label: "Donkere achtergrond (secundair)", type: "color" },
-        { key: "ink2", label: "Donkere kaarten en menu", type: "color" },
-        { key: "ink3", label: "Donker vlak bij aanwijzen", type: "color" },
-        { key: "line", label: "Lijnen op donker", type: "color" },
         { key: "paper", label: "Wit / lichte tekst", type: "color" },
-        { key: "mist", label: "Lichtgrijze achtergrond", type: "color" },
-      ] },
-      { key: "typography", label: "Typografie", type: "group", fields: [
-        { key: "displayFont", label: "Lettertype koppen", type: "select", options: opts(displayFonts) },
-        { key: "displayWeight", label: "Dikte koppen", type: "select", options: [
-          { value: "900", label: "Extra vet (standaard)" },
-          { value: "800", label: "Vet" },
-          { value: "700", label: "Halfvet" },
-        ] },
-        { key: "displayUppercase", label: "Koppen in hoofdletters", type: "boolean" },
-        { key: "headingScale", label: "Grootte van de koppen", type: "number", min: 80, max: 115, step: 5, unit: "%" },
-        { key: "headingLineHeight", label: "Regelhoogte koppen", type: "number", min: 85, max: 120, step: 1, unit: "%" },
-        { key: "bodyFont", label: "Lettertype lopende tekst", type: "select", options: opts(bodyFonts) },
-        { key: "bodySize", label: "Grootte lopende tekst", type: "number", min: 14, max: 19, step: 1, unit: "px" },
-        { key: "bodyLineHeight", label: "Regelhoogte lopende tekst", type: "number", min: 130, max: 190, step: 5, unit: "%" },
-      ] },
-      { key: "shape", label: "Vormen", type: "group", fields: [
-        { key: "buttonShape", label: "Vorm van de knoppen", type: "select", options: opts(buttonShapes) },
-        { key: "buttonUppercase", label: "Knoptekst in hoofdletters", type: "boolean" },
-        { key: "corners", label: "Afronding van kaarten en panelen", type: "select", options: opts(cornerStyles) },
-        { key: "shadows", label: "Schaduwen", type: "select", options: opts(shadowStyles) },
-      ] },
-      { key: "layout", label: "Indeling", type: "group", fields: [
-        { key: "container", label: "Breedte van de inhoud", type: "select", options: opts(containerWidths) },
-        { key: "spacing", label: "Ruimte tussen secties", type: "select", options: opts(sectionSpacings) },
-        { key: "navStyle", label: "Stijl van het menu", type: "select", options: opts(navStyles) },
-        { key: "formStyle", label: "Stijl van formuliervelden", type: "select", options: opts(formStyles) },
+        { key: "mist", label: "Lichte achtergrond", type: "color" },
       ] },
       { key: "brand", label: "Logo en icoon", type: "group", fields: [
         { key: "logo", label: "Logo", type: "image", help: "Leeg = het huidige True Culture-logo. Gebruik bij voorkeur een PNG met transparante achtergrond." },
         { key: "favicon", label: "Favicon (icoon in het tabblad)", type: "image", help: "Leeg = de gele gorilla. Gebruik een vierkante afbeelding." },
-        { key: "showGorilla", label: "Gorilla-beeldmerk als achtergrond tonen", type: "boolean" },
       ] },
     ] as FieldDef[],
   },
@@ -363,7 +316,6 @@ export type Settings = {
     whatsapp: string;
     whatsappMessage: string;
     whatsappVacancyMessage: string;
-    whatsappButton: boolean;
     whatsappLabel: string;
   };
   socials: { platform: string; url: string }[];
@@ -386,20 +338,8 @@ export type FormsConfig = {
   privacyNote: string;
 };
 export type Theme = {
-  colors: Record<"accent" | "accentHover" | "onAccent" | "ink" | "ink2" | "ink3" | "line" | "paper" | "mist", string>;
-  typography: {
-    displayFont: string;
-    displayWeight: string;
-    displayUppercase: boolean;
-    headingScale: number;
-    headingLineHeight: number;
-    bodyFont: string;
-    bodySize: number;
-    bodyLineHeight: number;
-  };
-  shape: { buttonShape: string; buttonUppercase: boolean; corners: string; shadows: string };
-  layout: { container: string; spacing: string; navStyle: string; formStyle: string };
-  brand: { logo: string | null; favicon: string | null; showGorilla: boolean };
+  colors: Record<"accent" | "accentHover" | "onAccent" | "ink" | "paper" | "mist", string>;
+  brand: { logo: string | null; favicon: string | null };
 };
 
 export const pageFields: FieldDef[] = [

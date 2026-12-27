@@ -1,86 +1,57 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import Eyebrow from "@/components/Eyebrow";
-import FadeIn from "@/components/FadeIn";
-import GorillaMark from "@/components/GorillaMark";
-import Sections from "./Sections";
-import { MediaImage, RichText } from "./shared";
 import { createRenderCtx } from "@/lib/cms/render";
 import type { Bundle } from "@/lib/cms/types";
+import Chrome from "./Chrome";
+import Photo from "./Photo";
+import Sections from "./Sections";
+import { RichText } from "./shared";
+import { SmartLink, textLink, wrap } from "./ui";
 
 export default function CaseView({ bundle, slug }: { bundle: Bundle; slug: string }) {
   const item = bundle.cases.find((c) => c.slug === slug);
   if (!item) notFound();
   const ctx = createRenderCtx(bundle);
-  const cover = ctx.media(item.coverImage);
-  const gallery = item.gallery.map((id) => ctx.media(id)).filter((m) => m !== null);
   const closing = bundle.pages
     .find((p) => p.systemKey === "home")
     ?.sections.filter((s) => s.type === "closingCta" && !s.hidden)
     .slice(0, 1);
 
   return (
-    <>
-      <section className="grain clip bg-ink">
-        <GorillaMark watermark className="absolute -right-[8%] bottom-0 w-[80%] text-white/[0.055] md:-right-24 md:w-[680px] md:text-white/[0.045]" />
-        <div className="relative mx-auto max-w-site px-6 pb-16 pt-40 md:pb-20 md:pt-48">
-          <FadeIn immediate>
-            <Eyebrow>{item.client || "Case"}</Eyebrow>
-          </FadeIn>
-          <FadeIn immediate delay={80}>
-            <h1 className="display mt-7 max-w-5xl text-fluid-6xl text-paper sm:text-7xl md:text-8xl">{item.title}</h1>
-          </FadeIn>
-          {item.summary && (
-            <FadeIn immediate delay={160}>
-              <p className="mt-8 max-w-2xl text-lg leading-relaxed text-paper/65">{item.summary}</p>
-            </FadeIn>
-          )}
-          {item.results.length > 0 && (
-            <FadeIn immediate delay={220}>
-              <dl className="mt-12 grid gap-4 sm:grid-cols-3">
-                {item.results.map((r, i) => (
-                  <div key={i} className="rounded-tile border border-white/[0.08] bg-ink-2 p-6">
-                    <dt className="display text-5xl text-accent">{r.value}</dt>
-                    <dd className="mt-2 text-sm text-paper/65">{r.label}</dd>
-                  </div>
-                ))}
-              </dl>
-            </FadeIn>
-          )}
+    <Chrome ctx={ctx}>
+      <article className={`${wrap} pt-12 pb-18 lg:pt-22 lg:pb-32`}>
+        <div className="text-center">
+          {item.client && <p className="font-semibold">{item.client}</p>}
+          <h1 className="head-1 mx-auto mt-2 max-w-[56rem]">{item.title}</h1>
+          {item.summary && <p className="lead mx-auto mt-5 max-w-[38rem] text-(--soft) lg:mt-8">{item.summary}</p>}
         </div>
-      </section>
-
-      <section className="bg-mist py-section-sm">
-        <div className="mx-auto max-w-site px-6">
-          {cover && (
-            <FadeIn>
-              <div className="relative aspect-[16/9] overflow-hidden rounded-panel bg-ink">
-                <MediaImage media={cover} preload sizes="(min-width: 1280px) 1152px, 100vw" />
+        {item.results.length > 0 && (
+          <dl className="mt-9 grid gap-6 sm:grid-cols-3 lg:mt-14">
+            {item.results.map((r, i) => (
+              <div key={i} className="flex flex-col-reverse border-t-3 border-(--text) pt-4">
+                <dt className="text-(--soft)">{r.label}</dt>
+                <dd className="head-2">{r.value}</dd>
               </div>
-            </FadeIn>
-          )}
-          <div className={`mx-auto max-w-3xl ${cover ? "mt-16" : ""}`}>
-            <RichText html={item.body} className="text-lg leading-relaxed text-ink/75 [&_h2]:text-ink [&_h3]:text-ink" />
-          </div>
-          {gallery.length > 0 && (
-            <div className="mt-16 grid gap-4 sm:grid-cols-2">
-              {gallery.map((m) => (
-                <div key={m.id} className="relative aspect-[4/3] overflow-hidden rounded-card bg-ink">
-                  <MediaImage media={m} sizes="(min-width: 640px) 50vw, 100vw" />
-                </div>
-              ))}
-            </div>
-          )}
-          <div className="mx-auto mt-16 max-w-3xl">
-            <Link href="/" className="text-sm font-semibold text-ink underline decoration-accent decoration-2 underline-offset-4">
-              ← Terug naar de homepage
-            </Link>
-          </div>
+            ))}
+          </dl>
+        )}
+        {item.coverImage && <Photo ctx={ctx} image={item.coverImage} place="" sizes="(min-width: 1312px) 1200px, 100vw" className="mt-9 aspect-[4/3] rounded-photo md:aspect-[16/9] lg:mt-16" eager />}
+        <div className="mx-auto mt-10 max-w-[42.5rem] lg:mt-20">
+          <RichText html={item.body} />
         </div>
-      </section>
-
-      {closing && closing.length > 0 && <Sections sections={closing} ctx={ctx} />}
-    </>
+        {item.gallery.length > 0 && (
+          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:mt-20 lg:gap-6">
+            {item.gallery.map((id) => (
+              <Photo key={id} ctx={ctx} image={id} place="" sizes="(min-width: 640px) 50vw, 100vw" className="aspect-[4/3] rounded-photo" />
+            ))}
+          </div>
+        )}
+        <p className="mt-12 text-center">
+          <SmartLink href="/" className={textLink}>
+            Terug naar de homepage
+          </SmartLink>
+        </p>
+      </article>
+      {closing && <Sections sections={closing} ctx={ctx} />}
+    </Chrome>
   );
 }
-

@@ -1,10 +1,11 @@
 Fonts used to draw the share images of the vacancy pages (lib/og/vacancy-image.tsx).
+Each file only holds the characters of the western European languages.
 
-archivo-condensed-black.ttf: a static instance (weight 900, width 62) of Archivo.
+archivo-semibold.ttf and archivo-extrabold.ttf: static instances (weights 600 and 800) of Archivo.
 Copyright 2020 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo)
 
-inter-medium.ttf and inter-bold.ttf: static instances (weights 500 and 700) of Inter.
-Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
+archivo-narrow-bold-italic.ttf: a static instance (weight 700) of Archivo Narrow Italic.
+Copyright 2019 The Archivo Narrow Project Authors (https://github.com/Omnibus-Type/ArchivoNarrow)
 
 Both are licensed under the SIL Open Font License, Version 1.1, reproduced below.
 

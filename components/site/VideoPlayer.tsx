@@ -2,13 +2,12 @@
 
 import Image from "next/image";
 import { useRef, useState } from "react";
-import GorillaMark from "@/components/GorillaMark";
 import { PlayIcon } from "@/lib/icons";
 
 type VideoPlayerProps = {
   src: string;
   type: string;
-  /** Shown until the video plays; without one a branded background stands in. */
+  /** Shown until the video plays. */
   poster: { url: string; position: string } | null;
   /** What the video is about, for the play button. */
   label: string;
@@ -63,22 +62,14 @@ export default function VideoPlayer({ src, type, poster, label, duration, sizes,
           type="button"
           onClick={start}
           aria-label={`Speel de video af: ${label}`}
-          className="group absolute inset-0 flex items-center justify-center overflow-hidden bg-ink-2 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-accent"
+          className="absolute inset-0 flex items-center justify-center overflow-hidden bg-stone-800 focus-visible:-outline-offset-4!"
         >
-          {poster ? (
-            <Image ref={still} src={poster.url} alt="" fill sizes={sizes} className="object-cover" style={{ objectPosition: poster.position }} />
-          ) : (
-            <GorillaMark className="absolute -bottom-[6%] -right-[14%] w-[90%] text-white/[0.06]" />
-          )}
-          <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/10" />
-          <span
-            aria-hidden="true"
-            className="relative flex h-16 w-16 items-center justify-center rounded-full bg-accent text-on-accent shadow-[0_10px_30px_-8px_rgba(0,0,0,0.6)] transition-transform duration-200 group-hover:scale-105 motion-safe:group-active:scale-95"
-          >
+          {poster && <Image ref={still} src={poster.url} alt="" fill sizes={sizes} className="object-cover" style={{ objectPosition: poster.position }} />}
+          <span aria-hidden="true" className="relative flex h-16 w-16 items-center justify-center rounded-full bg-accent text-on-accent">
             <PlayIcon className="ml-1 h-7 w-7 fill-current" />
           </span>
           {duration ? (
-            <span aria-hidden="true" className="absolute bottom-3 right-3 rounded-full bg-black/65 px-2.5 py-1 text-xs font-semibold tabular-nums text-white">
+            <span aria-hidden="true" className="absolute right-2.5 bottom-2.5 rounded-lg bg-ink px-2 py-1 text-[0.8125rem]/5 font-medium text-paper tabular-nums">
               {formatDuration(duration)}
             </span>
           ) : null}

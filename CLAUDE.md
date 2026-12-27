@@ -9,9 +9,8 @@ Alles moet vooral goed werken op een telefoon. De eigenaar leest Nederlands.
 
 **Werkwijze**
 - `main` staat direct live. Zet daar nooit iets op zonder akkoord van de eigenaar. Werk op een aparte branch.
-- Laat eerst screenshots zien. Pas na akkoord verder bouwen of live zetten.
-- Volgorde: eerst de homepage op de telefoon helemaal goed, dan pas de andere pagina's en live zetten.
-- Grote aanpassingen aan het ontwerp mogen.
+- Laat eerst screenshots zien, van telefoon en computer. Pas na akkoord verder bouwen of live zetten.
+- De telefoon gaat voor. Grote aanpassingen aan het ontwerp mogen.
 - Controleer aan het eind met de skill `ponytail-review` en werk dit bestand bij.
 - De repository is openbaar: geen wachtwoorden, sleutels of privégegevens.
 - `werk.trueculture.nl` is van de recruitment agent. Daar blijven we van af.
@@ -30,64 +29,79 @@ sollicitatieformulier, de knoppen voor WhatsApp en bellen, en de privacytekst.
 - Geen "je zit nergens aan vast" of "zonder verplichtingen". Die zinnen zijn er bewust uit.
 - Verzin geen cijfers, reviews of klanten. Alleen feiten die al op de site staan of die de eigenaar geeft.
 
-**Niet meer terug laten komen:** ronde kaarten overal, gele labels in hoofdletters, nummers 01 t/m 04, vinkjes,
+**Niet meer terug laten komen:** kaarten om elke tekst, gele labels in hoofdletters, nummers 01 t/m 04, vinkjes,
 de vier functies dubbel, woorden die aan elkaar plakken in koppen, een lopende tekstband, een zwevende menubalk en
 een WhatsApp-knop die over tekst valt.
 
-## Ontwerp: de gorilla boven de daken
+## Ontwerp: mensen eerst
 
-Een straatposter in zwart, geel en wit. De gorilla komt boven de daken van Groningen uit, het team loopt eronder.
-Karakter: brutaal, direct, nuchter. De code staat in `components/poster/`.
+De eigenaar gaf www.the-a-team-agency.com als voorbeeld: een bureau met dezelfde kleuren en overal echte foto's van het
+team. We nemen de aanpak over: foto's voorop, grote koppen boven smalle tekst en woorden op een streep van een marker.
+Het is inspiratie, geen kopie. Hun foto's, teksten en lettertype gebruiken we niet.
 
-- Eén letter, Archivo: breed en zwaar voor koppen, normaal voor tekst. Koppen in gewone letters, alleen de grote
-  regels (`FitLine`) in hoofdletters.
-- Vlakken van rand tot rand in geel, zwart en wit. Rechte hoeken, geen schaduw, gloed of verloop.
-- Terugkerend detail: de drie strepen van de E uit het logo (menuknop, truien van het team, vlaggen).
-- Knoppen op een telefoon zijn minstens 56 pixels hoog. `App ons` en `Bel ons` staan altijd bij de sollicitatieknop.
-- Op telefoons staat onderin een vaste balk, behalve als de knoppen van de pagina zelf (`data-actions`) in beeld zijn.
-- De tekeningen in `components/poster/art/` hebben vaste kleuren. Een andere themakleur verandert ze niet mee.
-- Zolang er geen echte foto's zijn, staan er tekeningen. Geen stockfoto's of gemaakte mensen alsof het het team is.
-  Een vacature met een eigen foto toont vanzelf die foto.
+- Eén letter: Archivo. Koppen zwaar en in gewone letters. De smalle, schuine versie is alleen voor woorden op een streep
+  van een marker: geel op licht en op zwart, zwart op geel.
+- De pagina is gebroken wit, met zwarte vlakken van rand tot rand. Geel is voor de opening van de homepage, de oproep
+  onderaan, de knoppen en de marker. Geen schaduw, gloed of verloop.
+- Wissel de breedtes af: tekst ongeveer 540 pixels, foto's tot 1200, een rij foto's van rand tot rand.
+- Een blok met een foto ernaast begint links, een blok over de hele breedte staat in het midden.
+- Alleen foto's, knoppen, invoervelden en het vlak van het formulier en de vragen hebben ronde hoeken. Tekst staat los op
+  de pagina, met hooguit een lijn ertussen. Een paar foto's hangen een beetje scheef.
+- Terugkerend detail: de drie strepen van de E uit het logo (menuknop en truien).
+- `App ons` en `Bel ons` staan altijd bij de sollicitatieknop. Op een telefoon zijn die knoppen 56 pixels hoog.
+- Op telefoons staat onderin een vaste balk, behalve als de knoppen van de pagina zelf (`data-actions`) in beeld zijn en
+  op `/solliciteren`.
 
 ### Op de telefoon
 
-- Het eerste scherm telt: de kop, de gorilla en de drie knoppen passen samen in beeld, ook met de balken van de browser
-  erbij. Controleer dat op 375×553 (iPhone SE), 360×660 (Galaxy S24), 393×659 (iPhone 15), 412×785 (Pixel 8) en 440×763
-  (iPhone 16 Pro Max).
-- Elke tekening heeft een eigen telefoonversie in `components/poster/art/phone/`: weinig en grote vormen, van rand tot
-  rand, getekend op ware grootte (1 eenheid is 1 pixel). De versie voor grotere schermen staat een map hoger.
-- Icoontjes naast tekst zijn 24 pixels (`textIcon`), in de vaste balk en in de grote knoppen onderaan 28.
+- Het eerste scherm telt: de kop, het team met de gorilla en de drie knoppen passen samen in beeld, ook met de balken van
+  de browser erbij. Controleer dat op 375×553 (iPhone SE), 360×660 (Galaxy S24), 393×659 (iPhone 15), 412×785 (Pixel 8)
+  en 440×763 (iPhone 16 Pro Max).
+- Icoontjes naast tekst zijn 24 pixels (`textIcon`), in de vaste balk 28.
 - Wat je kunt aantikken is minstens 44 pixels hoog, een link midden in een zin ongeveer 40.
-- Van de intro bovenaan staan op een telefoon alleen de eerste zin (naast de gorilla) en de laatste (onder de knoppen).
-  Wat ertussen staat, het uurloon en de provisie, vertelt het blok eronder.
+- Van de intro bovenaan de homepage staan alleen de eerste zin (onder de kop) en de laatste (onder de knoppen) er. Het
+  uurloon en de provisie staan in het blok daaronder.
 - De ruimte naast de tekst is `--edge`. Die houdt ook de camera vrij als iemand de telefoon op zijn kant houdt.
+
+## Foto's en video's
+
+- Er zijn 22 plekken voor een foto en 4 voor een video (`lib/photo-places.ts`). Zolang er niets is, staat er een tekening
+  uit `fotos/voorbeeld/`. Een foto `fotos/<naam>.jpg` vervangt de tekening met dezelfde naam, overal waar die staat.
+- De lijst voor de eigenaar staat in `fotos/LEESMIJ.md`: welke foto, staand of liggend, en waar hij komt.
+- Stuurt de eigenaar een foto? Maak hem eerst kleiner en haal de locatie eruit, want de repository is openbaar:
+  `node -e "require('sharp')('in.jpg').rotate().resize({width:2400,withoutEnlargement:true}).jpeg({quality:82}).toFile('fotos/naam.jpg')"`.
+  Kijk daarna op telefoon en computer of niemand half buiten beeld valt.
+- Geen stockfoto's of gemaakte mensen alsof het het team is. Wie herkenbaar op een foto staat, moet dat goed vinden.
+- Op de tekeningen staat nu "Foto volgt" en "Video volgt". **Voor het live gaat** moet `showMediaPlaceholders` in
+  `lib/cms/seed.ts` op `false`. Dan verdwijnen die meldingen, en ook wat alleen uit tekeningen bestaat: de werkfoto's en
+  de video's op de homepage, het team op Over ons en de video op Zo werkt het. De andere tekeningen blijven staan.
+- Een video toevoegen kan alleen in het beheer, en dat heeft een database nodig.
+- Het plaatje bij een gedeelde vacature (`lib/og/vacancy-image.tsx`) toont de gorilla, of een foto uit het beheer. De
+  foto's uit `fotos/` gebruikt het nog niet.
 
 ## Stand van zaken
 
 **Af, nog niet live** (branch `claude/sharp-cori-aijadp`)
-- De homepage, met een eigen uitwerking voor de telefoon. De andere pagina's zijn precies zoals ze waren.
+- Alle pagina's in het nieuwe ontwerp, met tekeningen op de plekken van de foto's. Het oude ontwerp en de eerste versie
+  met de gorilla boven de daken zijn opgeruimd.
 - Let op: in een andere sessie is ook een ontwerp voor de homepage gemaakt (branch `claude/wonderful-gates-c8kp5t`).
   De eigenaar kiest er één. De twee gaan niet samen.
 
 **Nog te doen**
-1. Akkoord van de eigenaar op de telefoonversie van de homepage. Tot die tijd niets live en geen andere pagina's.
-2. Echte foto's: het team dat op pad gaat, een gesprek op straat, een stand op een event, het team na een werkdag.
-   Staand (4:5) voor de rij op de homepage, liggend (ongeveer 2:1) per vacature.
-3. De andere pagina's in dezelfde stijl: `/vacatures` en de vacatures zelf, `/zo-werkt-het`, `/over-ons`,
-   `/solliciteren`, `/privacy` en de 404. Ze krijgen dan `PosterChrome` in plaats van `SiteChrome`.
-4. Daarna opruimen: het oude menu en de oude onderkant, de bloksoorten `marquee`, `comparison` en `introSplit` (staan
-   nergens meer op een pagina), de oude stijlen in `app/globals.css` en het vooraf laden van Inter in `lib/fonts.ts`
-   (de homepage gebruikt dat lettertype niet, maar laadt het wel).
-5. De blokken voor video's en ervaringen van collega's zijn verborgen zolang ze leeg zijn. Ze hebben nog het oude
-   uiterlijk. Aanpassen zodra er echte video's of ervaringen zijn.
-6. In het beheer: voorbeeldteksten noemen nog "deur-aan-deur", en op de homepage doen sommige velden niets meer
-   (label boven de kop, achtergrond, swipen, lettertype, hoeken en menustijl).
+1. Akkoord van de eigenaar op dit ontwerp. Tot die tijd gaat er niets live.
+2. Foto's van de eigenaar, en namen en functies voor het team op Over ons (`people` in `lib/cms/seed.ts`).
+3. `showMediaPlaceholders` op `false`, alles nog een keer bekijken op telefoon en computer, en dan pas live.
+4. Daarna: de foto's uit `fotos/` ook gebruiken in het plaatje bij een gedeelde vacature.
+5. Als er video's van collega's zijn: eerst een database koppelen. Geschreven ervaringen kunnen ook zonder, in
+   `seedTestimonials` in `lib/cms/seed.ts`.
 
 ## Techniek
 
 - De teksten staan in `lib/cms/seed.ts`. Er is geen database gekoppeld, dus het beheer (`/admin`) werkt nu niet.
-- Een pagina is een lijst blokken: velden in `lib/cms/blocks.ts`, weergave via `components/site/Sections.tsx`.
-- De homepage is `app/page.tsx`. De andere pagina's staan in `app/(site)`.
+- Een pagina is een lijst blokken: velden in `lib/cms/blocks.ts`, weergave via `components/site/Sections.tsx`. De blokken
+  staan in `home-blocks.tsx` en `page-blocks.tsx`, een vacature heeft een eigen opbouw in `VacancyView.tsx`.
+- De pagina's staan in `app/(site)`. Kleuren, koppen en de marker staan in `components/site/site.css`. Gewone regels
+  daarin winnen van de klassen van Tailwind, behalve wat met `@utility` is gemaakt.
 - Controleren: `npx tsc --noEmit`, `npx eslint .`, `npx next build` en daarna `npx playwright test`. De tests hebben een
   lege Postgres-database nodig met "test" in de naam (`E2E_DATABASE_URL`). Die wordt bij elke start leeggemaakt.
 - Zie je op je eigen computer nog oude teksten na een wijziging in `seed.ts`? Verwijder `.next/cache/fetch-cache` en

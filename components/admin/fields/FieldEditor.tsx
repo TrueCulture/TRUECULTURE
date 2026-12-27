@@ -78,12 +78,6 @@ export function LinkInput({ value, onChange, idPrefix }: { value: LinkValue; onC
           <Input aria-label="Webadres" placeholder="https://… of mailto:…" className="min-w-56 flex-1" value={link.href} onChange={(e) => onChange({ ...link, href: e.target.value })} />
         )}
       </div>
-      {link.kind === "url" && (
-        <label className="flex items-center gap-2 text-sm text-zinc-700">
-          <input type="checkbox" checked={Boolean(link.newTab)} onChange={(e) => onChange({ ...link, newTab: e.target.checked })} />
-          Openen in een nieuw tabblad
-        </label>
-      )}
       {link.kind === "page" && pages.find((p) => p.id === link.pageId)?.status !== "published" && !missingPage && (
         <p className="text-xs text-amber-700">Deze pagina is niet gepubliceerd; de link wordt pas zichtbaar als de pagina live staat.</p>
       )}

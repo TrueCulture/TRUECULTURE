@@ -11,15 +11,10 @@ export type RenderCtx = {
   /** Empty photo and video slots show a placeholder (always in preview, live only when the setting is on). */
   showPlaceholders: boolean;
   href: (link: LinkValue | null | undefined) => string | null;
-  isExternal: (link: LinkValue | null | undefined) => boolean;
   media: (id: string | null | undefined) => MediaInfo | null;
   pagePath: (pageId: string) => string | null;
-  /** The vacancy's own button link, falling back to its own page. */
-  serviceHref: (service: Service) => string | null;
   /** Where to apply for this vacancy: its own button link, else the application form, both mentioning the vacancy. */
   applyHref: (service: Service) => string | null;
-  /** Whether a link leads to the application form. */
-  isFormLink: (link: LinkValue | null | undefined) => boolean;
   /** The vacancy's own page (for "read more" style links), also inside the preview. */
   serviceDetailHref: (service: Service) => string;
 };
@@ -41,9 +36,15 @@ export function vacancyPath(service: Pick<Service, "anchor" | "title">) {
   return `${VACANCY_BASE}/${serviceSlug(service)}`;
 }
 
+/** The text on the button to apply for a vacancy. */
+export const applyLabel = (service: Service) => service.cta?.label || "Solliciteer direct";
+
 export function pathForSlug(slug: string) {
   return slug ? `/${slug}` : "/";
 }
+
+/** Whether the application form is on this page. */
+export const hasForm = (page: Bundle["pages"][number]) => page.sections.some((s) => s.type === "contactHero" && !s.hidden);
 
 export function createRenderCtx(bundle: Bundle, options: { vacancy?: Service } = {}): RenderCtx {
   const pages = new Map(bundle.pages.map((p) => [p.id, p]));
@@ -54,9 +55,8 @@ export function createRenderCtx(bundle: Bundle, options: { vacancy?: Service } =
     return bundle.mode === "preview" ? `/preview/${page.id}` : pathForSlug(page.slug);
   };
   // Pages with the application form: a link there can say which vacancy someone applies for.
-  const formPages = bundle.pages.filter((p) => p.sections.some((s) => s.type === "contactHero" && !s.hidden));
+  const formPages = bundle.pages.filter(hasForm);
   const formPageIds = new Set(formPages.map((p) => p.id));
-  const isFormLink = (link: LinkValue | null | undefined) => link?.kind === "page" && formPageIds.has(link.pageId);
   const linkHref = (link: LinkValue | null | undefined, vacancy: Service | null) => {
     if (!link) return null;
     if (link.kind === "page") {
@@ -84,12 +84,9 @@ export function createRenderCtx(bundle: Bundle, options: { vacancy?: Service } =
     vacancy,
     showPlaceholders: bundle.mode === "preview" || bundle.settings.showMediaPlaceholders,
     href,
-    isExternal: (link) => link?.kind === "url" && (Boolean(link.newTab) || /^https?:\/\//.test(link.href)),
     media: (id) => (id ? (bundle.media[id] ?? null) : null),
     pagePath,
-    serviceHref: (service) => linkHref(service.cta?.link, service) ?? serviceDetailHref(service),
     serviceDetailHref,
     applyHref,
-    isFormLink,
   };
 }

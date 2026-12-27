@@ -56,7 +56,6 @@ const closing = (id: string) =>
     highlight: "beginnen?",
     text: "Laat je nummer achter en we bellen je binnen 24 uur. Of bel of app ons direct op 06 42787443. Een cv is niet nodig.",
     cta: applyFast,
-    showWatermark: true,
   });
 
 // The questions candidates ask before they dare to apply, answered honestly.
@@ -97,7 +96,7 @@ const faqItems = [
   },
   {
     question: "Heb ik een cv nodig?",
-    answer: "Nee. Je naam, telefoonnummer, e-mailadres en woonplaats zijn genoeg. De rest bespreken we in het eerste gesprek.",
+    answer: "Nee. Je naam, telefoonnummer, mailadres en woonplaats zijn genoeg. De rest bespreken we in het eerste gesprek.",
   },
   {
     question: "Hoe snel hoor ik iets?",
@@ -105,13 +104,12 @@ const faqItems = [
   },
 ];
 
-const faq = (id: string, background: "white" | "light") =>
+const faq = (id: string, place = "contact") =>
   section(id, "faq", {
-    eyebrow: "Veelgestelde vragen",
     title: "Goed om te weten",
     text: `<p>Staat je vraag er niet tussen? Stel hem gerust in het eerste belletje. <a href="/solliciteren">Solliciteer direct</a>.</p>`,
-    background,
     items: faqItems,
+    place,
   });
 
 export type SeedPage = { id: string; systemKey: string | null; doc: PageDoc };
@@ -134,7 +132,8 @@ export function seedPages(): SeedPage[] {
         trustPoints: ["Geen cv of ervaring nodig", "We bellen binnen 24 uur"],
       }),
       section("home-earnings", "earnings", {
-        title: "Zo kom je aan €300+ per dag",
+        title: "Zo kom je aan",
+        highlight: "€300+ per dag",
         intro: "Je bent in loondienst. Je krijgt een vast uurloon en daarbovenop provisie. Haal je je targets, dan komen er bonussen bij.",
         baseLabel: "Vast uurloon",
         extraLabel: "provisie",
@@ -143,6 +142,7 @@ export function seedPages(): SeedPage[] {
         note: "Dit is een voorbeeld. Wat je verdient, hangt af van je resultaat, en je uurloon hangt af van je leeftijd.",
         chatLabel: "App je leeftijd, dan hoor je jouw uurloon",
         chatMessage: "Hoi! Ik ben … jaar. Wat wordt mijn uurloon?",
+        place: "gesprek",
       }),
       section("home-services", "servicesOverview", {
         title: "Met je team op pad",
@@ -153,17 +153,17 @@ export function seedPages(): SeedPage[] {
         title: "Zo ziet het werk eruit",
         intro: "Op verschillende locaties in Noord-Nederland, altijd samen met je team.",
         photos: [
-          { image: null, caption: "Op pad met je team" },
-          { image: null, caption: "In gesprek op locatie" },
-          { image: null, caption: "Met een stand op een event" },
-          { image: null, caption: "Samen met het team na een werkdag" },
+          { image: null, place: "werk-1", caption: "Op pad met je team" },
+          { image: null, place: "werk-2", caption: "In gesprek op locatie" },
+          { image: null, place: "werk-3", caption: "Met een stand op een event" },
+          { image: null, place: "werk-4", caption: "Samen met het team na een werkdag" },
         ],
       }),
       section("home-statement", "statement", {
         text: "<p>Ervaring heb je niet nodig. Je krijgt <strong>veel gratis trainingen</strong>, vanaf je eerste dag. Je werkt in <strong>een gezellig team</strong>, met borrels en bedrijfsuitjes.</p>",
+        place: "training",
       }),
       section("home-steps", "steps", {
-        eyebrow: "Solliciteren",
         title: "Zo ga je aan de slag",
         cta: cta("Zo werkt het", pageLink(P.zoWerktHet)),
         items: [
@@ -172,28 +172,23 @@ export function seedPages(): SeedPage[] {
           { title: "Kennismaken", description: "We spreken af en kijken samen of het werk bij je past." },
           { title: "Training en je eerste dag", description: "Je krijgt een training en gaat daarna samen met je team het veld in." },
         ],
-        mobileCarousel: true,
+        place: "kennismaken",
       }),
       section("home-videos", "videoStories", {
-        eyebrow: "In hun eigen woorden",
         title: "Hoor het van je collega's",
         intro: "Collega's vertellen in een minuut hoe het werk echt is: wat ze doen, wat het oplevert en hoe het team is.",
         items: [
-          { video: null, poster: null, name: "", role: "Promotor op locatie", quote: "", transcript: "" },
-          { video: null, poster: null, name: "", role: "Straatwerving", quote: "", transcript: "" },
-          { video: null, poster: null, name: "", role: "Teamleider", quote: "", transcript: "" },
+          { video: null, poster: null, place: "video-1", name: "", role: "Promotor op locatie", quote: "", transcript: "" },
+          { video: null, poster: null, place: "video-2", name: "", role: "Straatwerving", quote: "", transcript: "" },
+          { video: null, poster: null, place: "video-3", name: "", role: "Teamleider", quote: "", transcript: "" },
         ],
         background: "dark",
-        mobileCarousel: true,
       }),
       section("home-testimonials", "testimonials", {
-        eyebrow: "Ervaringen",
         title: "Dit zegt ons team",
         intro: "Echte verhalen van collega's die je voorgingen.",
-        background: "white",
-        mobileCarousel: true,
       }),
-      faq("home-faq", "light"),
+      faq("home-faq"),
       closing("home-closing"),
     ],
   };
@@ -207,16 +202,13 @@ export function seedPages(): SeedPage[] {
     ),
     sections: [
       section("vacatures-hero", "pageHero", {
-        eyebrow: "Vacatures",
         title: "Kies jouw plek",
         highlight: "in het veld",
         intro:
           "Op verschillende locaties in Groningen, Friesland en Drenthe. Overal werk je in een team, leer je mensen enthousiast maken en krijg je een vast uurloon met provisie.",
-        showWatermark: true,
       }),
-      section("vacatures-list", "servicesDetailed", { pointsTitle: "Wat je doet", detailLabel: "Bekijk vacature", mobileCarousel: true }),
+      section("vacatures-list", "servicesDetailed", { pointsTitle: "Wat je doet", detailLabel: "Bekijk vacature" }),
       section("vacatures-usps", "valuesGrid", {
-        eyebrow: "Wat je krijgt",
         title: "Waarom bij ons werken?",
         items: [
           { title: "Vast uurloon plus provisie", text: "Je bent in loondienst. Boven op je uurloon krijg je provisie, en bonussen als je targets haalt. Wat je verdient, hangt af van je resultaat." },
@@ -226,7 +218,7 @@ export function seedPages(): SeedPage[] {
         ],
         secondaryCta: cta("Zo werkt het", pageLink(P.zoWerktHet)),
         primaryCta: applyNow,
-        mobileCarousel: true,
+        place: "werk-4",
       }),
       closing("vacatures-closing"),
     ],
@@ -241,12 +233,10 @@ export function seedPages(): SeedPage[] {
     ),
     sections: [
       section("zo-werkt-het-hero", "pageHero", {
-        eyebrow: "Zo werkt het",
         title: "Van sollicitatie",
         highlight: "tot eerste werkdag",
         intro:
           "Solliciteren bij True Culture is simpel. Geen cv en geen lange formulieren: binnen 24 uur heb je ons aan de lijn.",
-        showWatermark: true,
       }),
       section("zo-werkt-het-steps", "stepsDetailed", {
         resultLabel: "Voor jou",
@@ -254,55 +244,53 @@ export function seedPages(): SeedPage[] {
           {
             title: "Solliciteer in 2 minuten",
             detail:
-              "Vul het korte formulier in met je naam, telefoonnummer, e-mailadres, woonplaats en beschikbaarheid. Een cv of motivatiebrief is niet nodig.",
+              "Vul het korte formulier in met je naam, telefoonnummer, mailadres, woonplaats en beschikbaarheid. Een cv of motivatiebrief is niet nodig.",
             outcome: "Je sollicitatie is binnen, zonder gedoe",
+            place: "solliciteren",
           },
           {
             title: "We bellen je binnen 24 uur",
             detail:
               "We vertellen je hoe het werk eruitziet, hoe je verdient en welke projecten er lopen. Je kunt al je vragen stellen.",
             outcome: "Je weet precies waar je aan begint",
+            place: "contact",
           },
           {
             title: "Kennismaking",
             detail: "We spreken af om kennis te maken en kijken samen of het werk en het team bij je passen.",
-            outcome: "Een eerlijke keuze, voor jou en voor ons",
+            outcome: "Een eerlijke keuze van twee kanten",
+            place: "kennismaken",
           },
           {
             title: "Training en je eerste dag",
             detail:
               "Je krijgt een training over gesprekken voeren en over het project waar je aan werkt. Daarna ga je met je team het veld in.",
             outcome: "Je eerste dag in het veld",
+            place: "training",
           },
         ],
-        mobileCarousel: true,
       }),
       section("zo-werkt-het-day", "numberedCards", {
-        eyebrow: "Een dag in het veld",
         title: "Zo ziet je werkdag eruit",
-        background: "white",
+        background: "dark",
         items: [
-          { title: "Samen van start", text: "Je begint de dag met je team. Je hoort waar jullie naartoe gaan en wat het plan voor vandaag is." },
-          { title: "In gesprek", text: "Je voert gesprekken op locatie en maakt mensen enthousiast voor het aanbod van onze opdrachtgever." },
-          { title: "Samen afsluiten", text: "Aan het eind van de dag kijk je met je team terug: wat ging goed, wat kan beter en wat heb je verdiend?" },
+          { title: "Samen van start", place: "werk-1", text: "Je begint de dag met je team. Je hoort waar jullie naartoe gaan en wat het plan voor vandaag is." },
+          { title: "In gesprek", place: "werk-2", text: "Je voert gesprekken op locatie en maakt mensen enthousiast voor het aanbod van onze opdrachtgever." },
+          { title: "Samen afsluiten", place: "werk-4", text: "Aan het eind van de dag kijk je met je team terug: wat ging goed, wat kan beter en wat heb je verdiend?" },
         ],
-        mobileCarousel: true,
       }),
       section("zo-werkt-het-video", "imageText", {
-        eyebrow: "Kijk mee",
         title: "Een werkdag in het veld",
         body: "<p>Hoe ziet een dag in het veld er echt uit? In deze video neemt een collega je mee: van de start met het team tot het afsluiten aan het eind van de dag.</p>",
         image: null,
         video: null,
         poster: null,
+        place: "werkdag",
         mediaAspect: "9/16",
-        placeholder: "video",
-        placeholderText: "Een werkdag van begin tot eind",
         imagePosition: "right",
         cta: applyNow,
-        background: "white",
       }),
-      faq("zo-werkt-het-faq", "light"),
+      faq("zo-werkt-het-faq"),
       closing("zo-werkt-het-closing"),
     ],
   };
@@ -316,24 +304,20 @@ export function seedPages(): SeedPage[] {
     ),
     sections: [
       section("over-hero", "pageHero", {
-        eyebrow: "Over ons",
         title: "De naam zegt het al:",
         highlight: "cultuur voorop.",
         intro:
           "True Culture Marketing is een face-to-face field marketingbureau uit Noord-Nederland. We werven klanten voor verschillende opdrachtgevers, met een team dat elkaar scherp houdt en elkaars successen viert.",
-        showWatermark: true,
+        place: "team",
       }),
       section("over-story", "storySplit", {
-        eyebrow: "Ons verhaal",
         title: "Gebouwd op mensen",
         body:
           "<p>Field marketing draait om gesprekken. Een goed gesprek voer je alleen als je energie hebt, als je weet waar je over praat en als je je gesteund voelt door je team.</p>" +
           "<p>Daarom investeren we in onze mensen: in training, in coaching en in een sfeer waarin je jezelf kunt zijn. Wie hard werkt, verdient bij ons goed en krijgt de ruimte om door te groeien.</p>",
-        image: null,
-        placeholderText: "Het team van True Culture",
+        place: "werk-1",
       }),
       section("over-values", "valuesGrid", {
-        eyebrow: "Waar we voor staan",
         title: "Onze principes",
         items: [
           { title: "Eerlijk", text: "We zijn eerlijk tegen de mensen die we spreken en tegen elkaar. Geen mooie praatjes, wel duidelijke afspraken." },
@@ -341,9 +325,15 @@ export function seedPages(): SeedPage[] {
           { title: "Groei", text: "Iedereen begint ergens. Met training en coaching word je elke week beter, en wie wil, kan doorgroeien." },
           { title: "Plezier", text: "Hard werken mag leuk zijn. Een goede sfeer in het team is de basis van alles wat we doen." },
         ],
+        place: "werk-2",
         secondaryCta: cta("Bekijk de vacatures", pageLink(P.vacatures)),
         primaryCta: applyNow,
-        mobileCarousel: true,
+      }),
+      section("over-team", "team", {
+        title: "Met wie je op pad gaat",
+        people: [1, 2, 3, 4, 5, 6, 7].map((n) => ({ name: "", role: "", image: null, place: `portret-${n}` })),
+        openText: "Hier kun jij staan",
+        cta: applyNow,
       }),
       closing("over-closing"),
     ],
@@ -358,7 +348,6 @@ export function seedPages(): SeedPage[] {
     ),
     sections: [
       section("solliciteren-hero", "contactHero", {
-        eyebrow: "Solliciteren",
         title: "Solliciteer in",
         highlight: "2 minuten",
         intro:
@@ -367,19 +356,18 @@ export function seedPages(): SeedPage[] {
         whatsappLabel: "Eerst een vraag? App ons",
         formTitle: "Jouw gegevens",
         formIntro: "Het duurt maar 2 minuten.",
+        place: "contact",
       }),
       section("solliciteren-next", "numberedCards", {
-        eyebrow: "Na je sollicitatie",
         title: "Zo gaat het verder",
-        background: "light",
         items: [
           { title: "We bellen je binnen 24 uur", text: "Houd je telefoon bij de hand. We vertellen je alles over het werk en beantwoorden je vragen." },
           { title: "Kennismaking", text: "We spreken af en kijken samen of het werk bij je past." },
           { title: "Training en je eerste dag", text: "Je krijgt een training en gaat met je team het veld in." },
         ],
-        mobileCarousel: true,
       }),
-      faq("solliciteren-faq", "white"),
+      // Without a photo: the same one is next to the form already.
+      faq("solliciteren-faq", ""),
     ],
   };
 
@@ -413,12 +401,10 @@ export function seedPages(): SeedPage[] {
     seo: seo("Privacyverklaring", "Lees hoe True Culture Marketing omgaat met de gegevens van sollicitanten en bezoekers."),
     sections: [
       section("privacy-hero", "pageHero", {
-        eyebrow: "Privacy",
         title: "Privacyverklaring",
         highlight: "",
         intro:
           "True Culture Marketing gaat zorgvuldig om met je persoonsgegevens. Hieronder lees je welke gegevens we verwerken als je solliciteert, waarom we dat doen en hoe lang we ze bewaren.",
-        showWatermark: true,
       }),
       section("privacy-cards", "textCards", {
         items: privacyItems.map(([title, text]) => ({ title, body: `<p>${text}</p>` })),
@@ -438,7 +424,7 @@ export function seedPages(): SeedPage[] {
 
 type Role = Pick<
   ServiceDoc,
-  "title" | "anchor" | "jobTitle" | "tag" | "short" | "description" | "points" | "requirements" | "offer" | "payText" | "videoCaption"
+  "title" | "anchor" | "jobTitle" | "short" | "description" | "points" | "requirements" | "offer" | "payText" | "videoCaption"
 >;
 
 const fieldOffer = [
@@ -453,7 +439,6 @@ const roles: Role[] = [
     title: "Promotor op locatie",
     anchor: "promotor",
     jobTitle: "Promotor op locatie",
-    tag: "Op locatie",
     short: "Je gaat met je team naar verschillende locaties en vertelt over het aanbod van onze opdrachtgever.",
     description:
       "Als promotor op locatie ga je met je team op pad, elke dag op een andere plek in Noord-Nederland. Je spreekt mensen aan, maakt een praatje en vertelt over een product, dienst of organisatie van een van onze opdrachtgevers. Je leert snel contact maken en mensen eerlijk informeren, zodat ze zelf een goede keuze maken.",
@@ -472,7 +457,6 @@ const roles: Role[] = [
     title: "Straatwerving",
     anchor: "straatwerving",
     jobTitle: "Promotor straatwerving",
-    tag: "Op straat",
     short: "In winkelstraten, winkelcentra en op stations spreek je voorbijgangers aan. Elke dag een andere plek.",
     description:
       "Bij straatwerving sta je op drukke plekken: in winkelstraten, in winkelcentra of op stations. Je spreekt voorbijgangers aan, maakt ze nieuwsgierig en vertelt over het aanbod van onze opdrachtgever. Je werkt met een team om je heen en elke dag ziet er weer anders uit.",
@@ -491,7 +475,6 @@ const roles: Role[] = [
     title: "Events",
     anchor: "events-en-in-store",
     jobTitle: "Promotor events",
-    tag: "Op events",
     short: "Op evenementen, beurzen en in winkels sta je met een stand en vertel je bezoekers over het aanbod.",
     description:
       "Op evenementen, beurzen en in winkels sta je met een stand van een van onze opdrachtgevers. Bezoekers komen naar je toe of jij stapt op ze af. Je geeft uitleg, beantwoordt vragen en helpt mensen om klant te worden. Ideaal als je houdt van drukte en afwisseling.",
@@ -510,7 +493,6 @@ const roles: Role[] = [
     title: "Teamleider",
     anchor: "teamleider",
     jobTitle: "Teamleider field marketing",
-    tag: "Doorgroeien",
     short: "Haal je mooie resultaten en help je graag anderen? Dan kun je doorgroeien naar teamleider.",
     description:
       "Ben je een tijd bij ons en haal je goede resultaten? Dan kun je doorgroeien naar teamleider. Je coacht je eigen team, helpt nieuwe collega's op weg en zorgt dat iedereen gemotiveerd het veld in gaat. Zo bouw je ervaring op in leidinggeven die je de rest van je carrière meeneemt.",
@@ -575,8 +557,9 @@ export function seedSettings(): Settings {
       "€300+ per dag als promotor in Noord-Nederland: vast uurloon plus provisie, afhankelijk van je resultaat. Geen cv nodig, binnen 24 uur een belletje.",
     ogImage: null,
     allowIndexing: true,
-    // Off while there are no photos or videos yet: applicants should not see empty places.
-    showMediaPlaceholders: false,
+    // On while the new design waits for photos and videos: every drawing says what should take its place.
+    // Off before it goes live: applicants should not see what is still missing.
+    showMediaPlaceholders: true,
     company: { legalName: "", kvk: "", vat: "", address: "" },
     contact: {
       email: "info@trueculture.nl",
@@ -584,7 +567,6 @@ export function seedSettings(): Settings {
       whatsapp: "+31 6 42787443",
       whatsappMessage: "Hoi! Ik zou graag wat meer willen weten over jullie bedrijf.",
       whatsappVacancyMessage: "Hoi! Ik zou graag wat meer willen weten over de vacature {vacature}.",
-      whatsappButton: true,
       whatsappLabel: "Chat direct met ons",
     },
     socials: [],
@@ -671,24 +653,9 @@ export function seedTheme(): Theme {
       accentHover: "#ffda3d",
       onAccent: "#050505",
       ink: "#050505",
-      ink2: "#0e0e0e",
-      ink3: "#161616",
-      line: "#232323",
       paper: "#ffffff",
-      mist: "#f3f3f1",
+      mist: "#f2efe8",
     },
-    typography: {
-      displayFont: "archivo-condensed",
-      displayWeight: "900",
-      displayUppercase: true,
-      headingScale: 100,
-      headingLineHeight: 92,
-      bodyFont: "inter",
-      bodySize: 16,
-      bodyLineHeight: 150,
-    },
-    shape: { buttonShape: "pill", buttonUppercase: false, corners: "large", shadows: "soft" },
-    layout: { container: "normal", spacing: "normal", navStyle: "floating", formStyle: "filled" },
-    brand: { logo: null, favicon: null, showGorilla: true },
+    brand: { logo: null, favicon: null },
   };
 }

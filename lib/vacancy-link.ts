@@ -11,8 +11,3 @@ export function withVacancy(href: string, slug: string) {
   const query = `${VACANCY_PARAM}=${encodeURIComponent(slug)}`;
   return `${path}${path.includes("?") ? "&" : "?"}${query}${hash ? `#${hash}` : ""}`;
 }
-
-/** The vacancy whose page is open, read from a path like /vacatures/promotor. */
-export function vacancyFromPath(pathname: string) {
-  return /^\/vacatures\/([a-z0-9]+(?:-[a-z0-9]+)*)\/?$/.exec(pathname)?.[1] ?? null;
-}

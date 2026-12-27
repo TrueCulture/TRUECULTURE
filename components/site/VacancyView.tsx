@@ -1,63 +1,39 @@
 import Link from "next/link";
-import Button from "@/components/Button";
-import Eyebrow from "@/components/Eyebrow";
-import FadeIn from "@/components/FadeIn";
-import GorillaMark from "@/components/GorillaMark";
-import { createRenderCtx } from "@/lib/cms/render";
+import { applyLabel, createRenderCtx, serviceSlug } from "@/lib/cms/render";
 import type { Bundle, BundleService } from "@/lib/cms/types";
 import { breadcrumbJsonLd, employmentLabel, jobPostingJsonLd, paragraphsOf, regionsText, vacanciesPage } from "@/lib/cms/vacancy";
-import { ArrowRightIcon, CheckIcon, ClockIcon, EuroIcon, MapPinIcon, WhatsAppIcon, PhoneIcon } from "@/lib/icons";
-import { telHref, whatsappChat } from "@/lib/whatsapp";
+import { ClockIcon, EuroIcon, MapPinIcon } from "@/lib/icons";
+import { vacancyPlaces } from "@/lib/photo-places";
+import Chrome from "./Chrome";
+import Clip, { hasVideo } from "./Clip";
+import { swipe, swipeItem, VacancyTile } from "./home-blocks";
 import JsonLd from "./JsonLd";
-import { hasMedia, MediaSlot } from "./media";
-import MobileCarousel from "./MobileCarousel";
+import { Points } from "./page-blocks";
+import Photo from "./Photo";
 import Sections from "./Sections";
-import { str } from "./shared";
+import { room } from "./shared";
+import { Actions, wrap } from "./ui";
 
-function ListCard({ title, items, dark = false }: { title: string; items: string[]; dark?: boolean }) {
-  const filled = items.filter((i) => i.trim());
-  if (!filled.length) return null;
-  return (
-    <FadeIn>
-      <div className={`rounded-card p-7 sm:p-9 ${dark ? "grain clip bg-ink" : "bg-white"}`}>
-        <h3 className={`text-xl font-semibold ${dark ? "text-paper" : "text-ink"}`}>{title}</h3>
-        <ul className="mt-6 space-y-4">
-          {filled.map((item, i) => (
-            <li key={i} className="flex items-start gap-4">
-              <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent text-on-accent">
-                <CheckIcon className="h-4 w-4" />
-              </span>
-              <span className={`text-[17px] leading-snug ${dark ? "text-paper/90" : "text-ink/85"}`}>{item}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </FadeIn>
-  );
-}
+/** A heading with what it is about next to it; on phones it goes below. */
+const beside = "md:grid md:grid-cols-[1fr_1.6fr] md:gap-10";
 
 /** A vacancy's own page: everything about the job, its photo and video, and the way to apply. */
 export default function VacancyView({ bundle, service }: { bundle: Bundle; service: BundleService }) {
   const ctx = createRenderCtx(bundle, { vacancy: service });
-  const apply = ctx.applyHref(service);
   const listPage = vacanciesPage(bundle);
   const listHref = listPage ? ctx.pagePath(listPage.id) : null;
-
-  // The application page's WhatsApp button, so the wording stays editable in one place.
-  const formHero = bundle.pages.flatMap((p) => p.sections).find((s) => s.type === "contactHero" && !s.hidden);
-  const whatsappLabel = str(formHero?.data.whatsappLabel);
-  const whatsapp = whatsappChat(bundle.settings.contact, service.title);
-  const phone = telHref(bundle.settings.contact.phone);
-
+  const places = vacancyPlaces(serviceSlug(service));
   const facts = [
-    { icon: MapPinIcon, label: "Werkgebied", value: regionsText(service) },
-    { icon: ClockIcon, label: "Uren", value: employmentLabel(service.employmentType) },
-    { icon: EuroIcon, label: "Verdienen", value: service.payText },
-  ].filter((f) => f.value);
-
-  const showPhoto = hasMedia(ctx, service.image, "image") || ctx.showPlaceholders;
-  const realVideo = hasMedia(ctx, service.video, "video");
-  const showVideo = realVideo || ctx.showPlaceholders;
+    { Icon: MapPinIcon, label: "Werkgebied", value: regionsText(service) },
+    { Icon: ClockIcon, label: "Uren", value: employmentLabel(service.employmentType) },
+    { Icon: EuroIcon, label: "Verdienen", value: service.payText },
+  ].filter(({ value }) => value);
+  const lists = [
+    { title: "Wat je doet", items: service.points },
+    { title: "Wat we vragen", items: service.requirements },
+  ].filter(({ items }) => items.some((item) => item.trim()));
+  const realVideo = hasVideo(ctx, service.video);
+  const showsClip = realVideo || ctx.showPlaceholders;
 
   // The steps, questions and closing call of the homepage also serve every vacancy.
   const homeSections = bundle.pages.find((p) => p.systemKey === "home")?.sections.filter((s) => !s.hidden) ?? [];
@@ -66,157 +42,79 @@ export default function VacancyView({ bundle, service }: { bundle: Bundle; servi
   const jobPosting = bundle.mode === "live" ? jobPostingJsonLd(bundle, service) : null;
 
   return (
-    <>
+    <Chrome ctx={ctx}>
       {jobPosting && <JsonLd data={jobPosting} />}
       {bundle.mode === "live" && <JsonLd data={breadcrumbJsonLd(bundle, service)} />}
 
-      <section className="grain clip bg-ink">
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-[560px] bg-[radial-gradient(ellipse_at_top_left,color-mix(in_srgb,var(--tc-accent)_8%,transparent),transparent_55%)]" />
-        <GorillaMark
-          watermark
-          className="absolute -right-[10%] top-24 w-[80%] max-w-[560px] text-white/[0.05] lg:-left-40 lg:bottom-0 lg:right-auto lg:top-auto lg:w-[760px] lg:max-w-none lg:text-white/[0.035]"
-        />
-        <div
-          className={`relative mx-auto grid max-w-site gap-12 px-6 pb-16 pt-36 md:pb-24 md:pt-44 ${
-            showPhoto ? "lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-16" : ""
-          }`}
-        >
-          <div>
-            {listHref && (
-              <FadeIn immediate>
-                <nav aria-label="Kruimelpad" className="text-sm text-paper/60">
-                  <ol className="flex flex-wrap items-center gap-2">
-                    <li>
-                      <Link href={listHref} className="-my-2.5 inline-block py-2.5 underline-offset-4 transition-colors hover:text-paper hover:underline">
-                        {listPage?.title || "Vacatures"}
-                      </Link>
-                    </li>
-                    <li aria-hidden="true">/</li>
-                    <li aria-current="page" className="text-paper/85">
-                      {service.title}
-                    </li>
-                  </ol>
-                </nav>
-              </FadeIn>
-            )}
-            {service.tag && (
-              <FadeIn immediate delay={40}>
-                <div className="mt-8">
-                  <Eyebrow>{service.tag}</Eyebrow>
-                </div>
-              </FadeIn>
-            )}
-            <FadeIn immediate delay={80}>
-              <h1 className={`display mt-7 text-fluid-6xl text-paper sm:text-7xl md:text-8xl ${showPhoto ? "lg:text-7xl" : ""}`}>{service.title}</h1>
-            </FadeIn>
-            {service.short && (
-              <FadeIn immediate delay={140}>
-                <p className="mt-7 max-w-xl text-lg leading-relaxed text-paper/65">{service.short}</p>
-              </FadeIn>
-            )}
-            {facts.length > 0 && (
-              <FadeIn immediate delay={180}>
-                <dl className={`mt-9 grid gap-x-6 gap-y-4 sm:grid-cols-3 ${showPhoto ? "lg:grid-cols-1" : ""}`}>
-                  {facts.map((f) => (
-                    <div key={f.label} className="relative min-h-9 pl-12">
-                      <dt className="text-xs text-paper/55">
-                        <span aria-hidden="true" className="absolute left-0 top-0 flex h-9 w-9 items-center justify-center rounded-full bg-white/[0.07] text-accent">
-                          <f.icon className="h-[18px] w-[18px]" />
-                        </span>
-                        {f.label}
-                      </dt>
-                      <dd className="text-[15px] font-medium leading-snug text-paper">{f.value}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </FadeIn>
-            )}
-            <FadeIn immediate delay={220}>
-              <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
-                <Button href={apply} newTab={ctx.isExternal(service.cta?.link)} arrow>
-                  {service.cta?.label || "Solliciteer direct"}
-                </Button>
-                {whatsapp && whatsappLabel && (
-                  <a
-                    href={whatsapp}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2.5 rounded-btn border border-white/15 px-6 py-3.5 text-sm font-semibold text-paper transition-colors hover:border-white/40"
-                  >
-                    <WhatsAppIcon className="h-5 w-5 text-whatsapp" />
-                    {whatsappLabel}
-                  </a>
-                )}
-                {phone && (
-                  <a
-                    href={phone}
-                    className="inline-flex items-center justify-center gap-2.5 rounded-btn border border-white/15 px-6 py-3.5 text-sm font-semibold text-paper transition-colors hover:border-white/40"
-                  >
-                    <PhoneIcon className="h-5 w-5 text-accent" />
-                    Bel ons
-                  </a>
-                )}
+      <section className={`${wrap} pt-3 lg:pt-8`}>
+        {listHref && (
+          <nav aria-label="Kruimelpad" className="text-base/6">
+            <ol className="flex flex-wrap items-center gap-x-2 md:justify-center">
+              <li>
+                <Link href={listHref} className="flex min-h-11 items-center underline decoration-accent decoration-2 underline-offset-4">
+                  {listPage?.title || "Vacatures"}
+                </Link>
+              </li>
+              <li aria-hidden="true">/</li>
+              <li aria-current="page" className="text-(--soft)">
+                {service.title}
+              </li>
+            </ol>
+          </nav>
+        )}
+        <div className="md:text-center">
+          <h1 className="head-1 mt-2 lg:mt-6">{service.title}</h1>
+          <p className="lead mt-3 max-w-[38rem] text-(--soft) md:mx-auto lg:mt-6">{service.short}</p>
+        </div>
+        <dl className="mt-5 grid gap-2.5 md:flex md:justify-center md:gap-7 lg:mt-8 lg:gap-10">
+          {facts.map(({ Icon, label, value }) => (
+            <div key={label} className="flex gap-2.5">
+              <dt>
+                <Icon className="h-6.5 w-6.5 stroke-2" />
+                <span className="sr-only">{label}</span>
+              </dt>
+              <dd className="font-semibold">{value}</dd>
+            </div>
+          ))}
+        </dl>
+        <Actions ctx={ctx} label={applyLabel(service)} href={ctx.applyHref(service)} className="mt-7 lg:mt-10" />
+        <Photo ctx={ctx} image={service.image} place={places.photo} sizes="(min-width: 1312px) 1200px, 100vw" className="mt-9 aspect-[4/3] rounded-photo md:aspect-[2/1] lg:mt-16" eager />
+      </section>
+
+      <section className={`${wrap} pt-14 pb-18 lg:pt-24 lg:pb-32`}>
+        <div className="mx-auto grid max-w-[64rem] gap-12 lg:gap-20">
+          {service.description && (
+            <div className={beside}>
+              <h2 className="head-2">Over de functie</h2>
+              <div className="mt-4 grid gap-5 md:mt-0 lg:text-xl/8">
+                {paragraphsOf(service.description).map((p, i) => (
+                  <p key={i} className="whitespace-pre-line">
+                    {p}
+                  </p>
+                ))}
               </div>
-            </FadeIn>
-          </div>
-          {showPhoto && (
-            <FadeIn immediate delay={160}>
-              <MediaSlot
-                ctx={ctx}
-                kind="photo"
-                image={service.image}
-                text={`${service.title} in actie`}
-                aspect="4/5"
-                aspectClass="aspect-[4/3] lg:aspect-[4/5]"
-                sizes="(min-width: 1024px) 520px, 100vw"
-                className="rounded-panel"
-                preload
-              />
-            </FadeIn>
+            </div>
           )}
+          {lists.map(({ title, items }) => (
+            <div key={title} className={beside}>
+              <h2 className="head-2">{title}</h2>
+              <Points items={items} className="mt-5 md:mt-2 lg:text-xl/8" />
+            </div>
+          ))}
         </div>
       </section>
 
-      <section className="bg-mist py-section">
-        <div className={`mx-auto grid max-w-site gap-14 px-6 ${showVideo ? "lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-20" : ""}`}>
-          <div className={showVideo ? "" : "mx-auto w-full max-w-3xl"}>
-            {service.description && (
-              <FadeIn>
-                <h2 className="display text-fluid-6xl text-ink md:text-6xl">Over de functie</h2>
-                <div className="mt-6 space-y-5 text-lg leading-relaxed text-ink/70">
-                  {paragraphsOf(service.description).map((p, i) => (
-                    <p key={i} className="whitespace-pre-line">
-                      {p}
-                    </p>
-                  ))}
-                </div>
-              </FadeIn>
-            )}
-            <div className={`grid gap-4 ${service.description ? "mt-12" : ""}`}>
-              <ListCard title="Wat je doet" items={service.points} />
-              <ListCard title="Wat we vragen" items={service.requirements} />
-              <ListCard title="Wat je krijgt" items={service.offer} dark />
-            </div>
+      <section className={`on-ink overflow-x-clip ${room(false)}`}>
+        <div className={showsClip ? `${wrap} md:grid md:grid-cols-12 md:items-center md:gap-10` : wrap}>
+          <div className={showsClip ? "md:col-span-7" : `mx-auto max-w-[64rem] ${beside}`}>
+            <h2 className="head-2">Wat je krijgt</h2>
+            <Points items={service.offer} className={`mt-6 text-lg/7 font-semibold lg:text-2xl/9 ${showsClip ? "lg:mt-10" : "md:mt-2"}`} />
           </div>
-          {showVideo && (
-            <aside aria-label="Video" className="lg:sticky lg:top-28 lg:self-start">
-              <FadeIn>
-                <figure className="mx-auto max-w-[20rem]">
-                  <MediaSlot
-                    ctx={ctx}
-                    kind="video"
-                    video={service.video}
-                    poster={service.videoPoster}
-                    text={service.videoCaption}
-                    label={service.videoCaption || `een collega over ${service.title}`}
-                    aspect="9/16"
-                    sizes="320px"
-                    className="rounded-card"
-                  />
-                  {realVideo && service.videoCaption && <figcaption className="mt-4 text-center text-sm text-ink/60">{service.videoCaption}</figcaption>}
-                </figure>
-              </FadeIn>
-            </aside>
+          {showsClip && (
+            <figure className="mx-auto mt-12 w-[68%] max-w-76 md:col-span-4 md:col-start-9 md:mt-0 md:w-full">
+              <Clip ctx={ctx} video={service.video} poster={service.videoPoster} place={places.video} about={service.videoCaption} sizes="304px" className="aspect-[9/16] rotate-2 rounded-photo" />
+              {realVideo && service.videoCaption && <figcaption className="mt-5 text-center text-(--soft)">{service.videoCaption}</figcaption>}
+            </figure>
           )}
         </div>
       </section>
@@ -224,35 +122,21 @@ export default function VacancyView({ bundle, service }: { bundle: Bundle; servi
       <Sections sections={[...firstOf("steps"), ...firstOf("faq")]} ctx={ctx} />
 
       {others.length > 0 && (
-        <section className="bg-paper py-section">
-          <div className="mx-auto max-w-site px-6">
-            <FadeIn>
-              <h2 className="display text-fluid-6xl text-ink md:text-6xl">Bekijk ook</h2>
-            </FadeIn>
-            <MobileCarousel label="Andere vacatures" className={`mt-10 grid gap-4 ${others.length >= 3 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
-              {others.map((s) => (
-                <FadeIn key={s.id}>
-                  <Link
-                    href={ctx.serviceDetailHref(s)}
-                    className="group flex h-full flex-col rounded-card border border-transparent bg-mist p-7 transition-colors duration-200 hover:border-ink/15"
-                  >
-                    {/* Yellow text is unreadable on light grey, so the label uses a darker shade of the accent colour. */}
-                    <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[color-mix(in_srgb,var(--tc-accent)_45%,black)]">{s.tag}</span>
-                    <span className="display mt-4 text-[calc(2rem*var(--tc-heading-scale))] text-ink">{s.title}</span>
-                    <span className="mt-3 text-[15px] leading-relaxed text-ink/65">{s.short}</span>
-                    <span className="mt-auto flex items-center gap-2 pt-6 text-sm font-semibold text-ink">
-                      Bekijk vacature
-                      <ArrowRightIcon className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
-                    </span>
-                  </Link>
-                </FadeIn>
-              ))}
-            </MobileCarousel>
+        <section className={`overflow-x-clip ${room(true)}`}>
+          <div className={wrap}>
+            <h2 className="head-2 text-center">Bekijk ook</h2>
+          </div>
+          <div className={`mx-auto mt-6 max-w-[82rem] ${swipe} md:grid md:grid-cols-3 md:gap-6 lg:mt-14 lg:px-14`}>
+            {others.map((s) => (
+              <div key={s.id} className={swipeItem}>
+                <VacancyTile service={s} ctx={ctx} />
+              </div>
+            ))}
           </div>
         </section>
       )}
 
       <Sections sections={firstOf("closingCta")} ctx={ctx} />
-    </>
+    </Chrome>
   );
 }

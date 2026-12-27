@@ -25,7 +25,6 @@ const linkSchema = z.union([
       .trim()
       .max(500)
       .refine(isSafeHref, "Gebruik een link die begint met https://, mailto:, tel: of /"),
-    newTab: z.boolean().optional(),
   }),
 ]);
 

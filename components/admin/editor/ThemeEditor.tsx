@@ -30,7 +30,7 @@ function warnings(theme: Theme) {
   };
   check(c.onAccent, c.accent, "Tekst op knoppen in de accentkleur");
   check(c.paper, c.ink, "Witte tekst op de donkere achtergrond");
-  check(c.ink, c.mist, "Donkere tekst op de lichtgrijze achtergrond");
+  check(c.ink, c.mist, "Donkere tekst op de lichte achtergrond");
   check(c.ink, c.paper, "Donkere tekst op wit");
   check(c.accent, c.ink, "Accentkleur op de donkere achtergrond", 3);
   return list;
@@ -68,22 +68,25 @@ export default function ThemeEditor({ docId, fields, initial, defaults, status, 
           <Card className="space-y-3">
             <p className="text-sm font-semibold text-zinc-900">Direct voorbeeld</p>
             <style dangerouslySetInnerHTML={{ __html: css }} />
-            <div className="theme-sample overflow-hidden rounded-2xl border border-zinc-200">
-              <div className="bg-ink p-5 text-paper">
-                <p className="display text-4xl">
-                  Meer afspraken <span className="text-accent">met beslissers</span>
+            <div className="theme-sample site overflow-hidden rounded-2xl border border-zinc-200 text-base/6">
+              <div className="on-ink p-5">
+                <p className="head-3">
+                  Zo kom je aan <span className="marker">€300+ per dag</span>
                 </p>
-                <p className="mt-3 text-sm text-paper/65">Lopende tekst in het gekozen lettertype.</p>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  <span className="btn-text inline-flex rounded-btn bg-accent px-4 py-2 text-sm font-semibold text-on-accent">Plan een gesprek</span>
-                  <span className="btn-text inline-flex rounded-btn border border-white/20 px-4 py-2 text-sm font-semibold text-paper">Bekijk diensten</span>
+                <p className="mt-2 text-(--soft)">Zwart, met de knoppen erop.</p>
+                <div className="mt-4 flex flex-wrap gap-2 font-bold">
+                  <span className="rounded-xl bg-(--go) px-4 py-2.5 text-(--go-text)">Solliciteer direct</span>
+                  <span className="rounded-xl border-2 border-(--text) px-4 py-2">App ons</span>
                 </div>
               </div>
-              <div className="bg-mist p-5">
-                <div className="rounded-card bg-white p-4">
-                  <p className="display text-2xl text-ink">Kaart</p>
-                  <p className="mt-1 text-sm text-ink/65">Afronding en kleuren van kaarten.</p>
-                </div>
+              <div className="p-5">
+                <p className="head-3">Zo ga je aan de slag</p>
+                <p className="mt-1 text-(--soft)">De lichte achtergrond van de meeste blokken.</p>
+              </div>
+              <div className="on-accent p-5">
+                <p className="head-3">
+                  Zin om te <span className="marker">beginnen?</span>
+                </p>
               </div>
             </div>
             <p className="text-xs text-zinc-500">Gebruik ‘Voorbeeld bekijken’ om de hele website met deze huisstijl te zien voordat je publiceert.</p>

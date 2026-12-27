@@ -1,17 +1,19 @@
+import { photoPlaces, videoPlaces } from "@/lib/photo-places";
 import { backgroundOptions, defaultsFor, type FieldDef, type Values } from "./fields";
 
-const eyebrow: FieldDef = { key: "eyebrow", label: "Label boven de kop", type: "text", max: 60, help: "Kort label met een geel bolletje, bijv. ‘Diensten’." };
 const title: FieldDef = { key: "title", label: "Kop", type: "text", max: 160 };
-const highlight: FieldDef = { key: "highlight", label: "Geel gemarkeerd deel van de kop", type: "text", max: 120, help: "Wordt direct na de kop in het geel getoond. Laat leeg als je geen geel deel wilt." };
+const highlight: FieldDef = { key: "highlight", label: "Gemarkeerd deel van de kop", type: "text", max: 120, help: "Staat direct na de kop, met een gele streep van een marker erachter. Laat leeg als je geen gemarkeerd deel wilt." };
 const intro: FieldDef = { key: "intro", label: "Introductietekst", type: "textarea", max: 600 };
-const watermark: FieldDef = { key: "showWatermark", label: "Gorilla als achtergrond tonen", type: "boolean" };
 const background: FieldDef = { key: "background", label: "Achtergrond", type: "select", options: backgroundOptions };
-const mobileCarousel: FieldDef = {
-  key: "mobileCarousel",
-  label: "Op mobiel naast elkaar tonen (swipen)",
-  type: "boolean",
-  help: "Op telefoons staan de kaarten dan naast elkaar en veeg je opzij. Op grotere schermen verandert er niets.",
-};
+
+const place = (places: Record<string, string>): FieldDef => ({
+  key: "place",
+  label: "Plek in de fotolijst",
+  type: "select",
+  options: [{ value: "", label: "Geen" }, ...Object.entries(places).map(([value, label]) => ({ value, label: `${label} (${value})` }))],
+  help: "Zolang je zelf niets kiest, staat hier wat bij deze plek hoort: de foto uit de map fotos, of anders een tekening.",
+});
+const photo: FieldDef[] = [{ key: "image", label: "Foto", type: "image" }, place(photoPlaces)];
 
 const detailLabel: FieldDef = {
   key: "detailLabel",
@@ -42,23 +44,24 @@ export type BlockDef = {
 export const blockDefs = {
   hero: {
     label: "Grote openingskop",
-    description: "De gele opening van de homepage: kop, knoppen om te solliciteren, te appen en te bellen, en de gorilla achter de daken.",
+    description: "De gele opening van de homepage: kop, het team op een rij met de gorilla, en knoppen om te solliciteren, te appen en te bellen.",
     category: "Kop",
     fields: [
       { key: "eyebrow", label: "Regel boven de kop", type: "text", max: 60 },
       title,
-      { key: "highlight", label: "Tweede regel van de kop", type: "text", max: 120, help: "Elke regel wordt zo groot dat hij de volle breedte vult. Hoe korter, hoe groter." },
-      intro,
+      { key: "highlight", label: "Tweede regel van de kop", type: "text", max: 120, help: "Houd de kop kort: hoe minder letters, hoe groter hij kan staan." },
+      { ...intro, help: "De eerste zin staat groot onder de kop, op een streep van een marker. De laatste zin staat onder de knoppen." },
       { key: "primaryCta", label: "Hoofdknop", type: "cta", help: "De knoppen App ons en Bel ons staan er vanzelf bij, met de nummers uit Instellingen." },
       { key: "trustPoints", label: "Korte zekerheden onder de knoppen", type: "stringList", itemLabel: "Punt", max: 4, help: "Bijv. ‘Geen cv nodig’. Haalt drempels weg vlak bij de knop." },
     ],
   },
   earnings: {
     label: "Zo verdien je",
-    description: "Een rekenvoorbeeld van een werkdag: vast uurloon, provisie als geturfde klanten en het bedrag dat eruit komt.",
+    description: "Een foto met een briefje erop waarop een werkdag is uitgerekend: vast uurloon, provisie als geturfde klanten en het bedrag.",
     category: "Inhoud",
     fields: [
       title,
+      highlight,
       intro,
       { key: "baseLabel", label: "Eerste regel van de som", type: "text", max: 30 },
       { key: "extraLabel", label: "Tweede regel van de som (na de +)", type: "text", max: 30 },
@@ -67,115 +70,68 @@ export const blockDefs = {
       { key: "note", label: "Toelichting", type: "textarea", max: 300 },
       { key: "chatLabel", label: "Tekst van de WhatsApp-link", type: "text", max: 60, help: "Leeg = geen link." },
       { key: "chatMessage", label: "Bericht dat dan klaarstaat", type: "text", max: 160 },
+      ...photo,
     ],
   },
   statement: {
     label: "Uitspraak",
-    description: "Een paar korte zinnen in het groot op zwart. Vetgedrukte woorden krijgen een gele markering.",
+    description: "Een paar korte zinnen in het groot op zwart, met een foto ernaast. Vetgedrukte woorden krijgen een gele markering.",
     category: "Tekst",
-    fields: [{ key: "text", label: "Tekst", type: "richtext", minimal: true }],
+    fields: [{ key: "text", label: "Tekst", type: "richtext", minimal: true }, ...photo],
   },
   pageHero: {
     label: "Paginakop",
-    description: "Zwarte kop bovenaan een pagina met label, titel en introductie.",
+    description: "Kop bovenaan een pagina met een korte introductie, en als je wilt een brede foto eronder.",
     category: "Kop",
-    fields: [eyebrow, title, highlight, intro, watermark],
-    defaults: { showWatermark: true },
-  },
-  marquee: {
-    label: "Lopende band",
-    description: "Een rustig bewegende band met korte trefwoorden.",
-    category: "Inhoud",
-    fields: [{ key: "items", label: "Trefwoorden", type: "stringList", itemLabel: "Trefwoord", max: 20 }],
-  },
-  introSplit: {
-    label: "Tekst met kaart",
-    description: "Kop en tekst links, zwarte kaart met opsomming rechts.",
-    category: "Tekst",
-    fields: [
-      eyebrow,
-      title,
-      { key: "body", label: "Tekst", type: "richtext" },
-      { key: "cta", label: "Knop", type: "cta" },
-      { key: "cardTitle", label: "Titel van de kaart", type: "text", max: 80 },
-      { key: "cardItems", label: "Punten in de kaart", type: "stringList", itemLabel: "Punt", max: 8 },
-    ],
+    fields: [title, highlight, intro, ...photo],
   },
   servicesOverview: {
     label: "Vacatures (overzicht)",
-    description: "Alle gepubliceerde vacatures met een foto of tekening. Een vacature zonder werkplaats staat eronder als volgende stap.",
+    description: "Alle gepubliceerde vacatures met hun foto. Een vacature zonder werkplaats staat eronder als volgende stap.",
     category: "Collecties",
     fields: [title, intro],
   },
   servicesDetailed: {
     label: "Vacatures (uitgebreid)",
-    description: "Alle gepubliceerde vacatures onder elkaar, afwisselend wit en zwart.",
+    description: "Alle gepubliceerde vacatures onder elkaar, met een grote foto en wat je er doet.",
     category: "Collecties",
-    fields: [{ key: "pointsTitle", label: "Titel boven de opsomming", type: "text", max: 60 }, detailLabel, mobileCarousel],
-    defaults: { pointsTitle: "Wat je krijgt", detailLabel: "Bekijk vacature", mobileCarousel: true },
-  },
-  comparison: {
-    label: "Vergelijking",
-    description: "Tabel die twee aanpakken naast elkaar zet.",
-    category: "Inhoud",
-    fields: [
-      eyebrow,
-      title,
-      intro,
-      { key: "layout", label: "Indeling van de kop", type: "select", options: [
-        { value: "split", label: "Kop links, tekst rechts" },
-        { value: "stacked", label: "Kop en tekst onder elkaar" },
-      ] },
-      { ...background, options: backgroundOptions.filter((o) => o.value !== "dark") },
-      { key: "selfLabel", label: "Kolomtitel links", type: "text", max: 40 },
-      { key: "usAccent", label: "Kolomtitel rechts – geel deel", type: "text", max: 30 },
-      { key: "usLabel", label: "Kolomtitel rechts – wit deel", type: "text", max: 30 },
-      { key: "rows", label: "Rijen", type: "repeater", itemLabel: "Rij", titleKey: "label", max: 10, fields: [
-        { key: "label", label: "Onderdeel", type: "text", max: 80 },
-        { key: "self", label: "Linkerkolom", type: "text", max: 120 },
-        { key: "us", label: "Rechterkolom (met vinkje)", type: "text", max: 120 },
-      ] },
-      mobileCarousel,
-    ],
-    defaults: { layout: "split", background: "light", selfLabel: "Zelf doen", usAccent: "True", usLabel: "Culture", mobileCarousel: true },
+    fields: [{ key: "pointsTitle", label: "Titel boven de opsomming", type: "text", max: 60 }, detailLabel],
+    defaults: { pointsTitle: "Wat je doet", detailLabel: "Bekijk vacature" },
   },
   steps: {
     label: "Stappen (overzicht)",
-    description: "Genummerde stappen in kaarten naast elkaar.",
+    description: "De stappen als haltes langs een route, met een foto ernaast.",
     category: "Inhoud",
     fields: [
-      eyebrow,
       title,
-      { key: "cta", label: "Knop naast de kop", type: "cta" },
+      { key: "cta", label: "Link onder de stappen", type: "cta" },
       { key: "items", label: "Stappen", type: "repeater", itemLabel: "Stap", titleKey: "title", max: 8, fields: [
         { key: "title", label: "Titel", type: "text", max: 60 },
         { key: "description", label: "Omschrijving", type: "textarea", max: 400 },
       ] },
-      mobileCarousel,
+      ...photo,
     ],
-    defaults: { mobileCarousel: true },
   },
   stepsDetailed: {
     label: "Stappen (uitgebreid)",
-    description: "Grote genummerde stappen onder elkaar, met een resultaat per stap.",
+    description: "De stappen als haltes langs een route, elk met een foto, uitleg en wat het oplevert.",
     category: "Inhoud",
     fields: [
-      { key: "resultLabel", label: "Label boven het resultaat", type: "text", max: 40 },
+      { key: "resultLabel", label: "Label voor het resultaat", type: "text", max: 40 },
       { key: "items", label: "Stappen", type: "repeater", itemLabel: "Stap", titleKey: "title", max: 10, fields: [
         { key: "title", label: "Titel", type: "text", max: 60 },
         { key: "detail", label: "Uitleg", type: "textarea", max: 800 },
         { key: "outcome", label: "Resultaat", type: "text", max: 120 },
+        ...photo,
       ] },
-      mobileCarousel,
     ],
-    defaults: { resultLabel: "Resultaat", mobileCarousel: true },
+    defaults: { resultLabel: "Resultaat" },
   },
   cases: {
     label: "Cases",
-    description: "Toont gepubliceerde cases. Zonder cases verschijnen nette ‘binnenkort’-kaarten.",
+    description: "Toont gepubliceerde cases. Wordt automatisch verborgen als er geen zijn.",
     category: "Collecties",
     fields: [
-      eyebrow,
       title,
       highlight,
       { key: "text", label: "Tekst", type: "textarea", max: 600 },
@@ -184,70 +140,71 @@ export const blockDefs = {
         { value: "featured", label: "Alleen cases die op de homepage mogen" },
         { value: "all", label: "Alle gepubliceerde cases" },
       ] },
-      { key: "placeholderTitle", label: "Tekst op lege kaarten", type: "text", max: 40 },
-      { key: "placeholderText", label: "Ondertitel op lege kaarten", type: "text", max: 60 },
-      mobileCarousel,
     ],
-    defaults: { show: "featured", placeholderTitle: "Binnenkort", placeholderText: "Case in voorbereiding", mobileCarousel: true },
   },
   faq: {
     label: "Veelgestelde vragen",
-    description: "Uitklapbare vragen en antwoorden (ook zichtbaar voor Google).",
+    description: "Uitklapbare vragen en antwoorden (ook zichtbaar voor Google), met een foto van wie je kunt appen of bellen.",
     category: "Inhoud",
     fields: [
-      eyebrow,
       title,
-      { key: "text", label: "Tekst onder de kop", type: "richtext", minimal: true },
-      { ...background, options: backgroundOptions.filter((o) => o.value !== "dark") },
+      { key: "text", label: "Tekst bij de foto", type: "richtext", minimal: true },
       { key: "items", label: "Vragen", type: "repeater", itemLabel: "Vraag", titleKey: "question", max: 20, fields: [
         { key: "question", label: "Vraag", type: "text", max: 200 },
         { key: "answer", label: "Antwoord", type: "textarea", max: 1500 },
       ] },
+      ...photo,
     ],
-    defaults: { background: "light" },
+    defaults: { place: "contact" },
   },
   closingCta: {
     label: "Afsluitende oproep",
-    description: "Zwarte sectie met grote kop en één duidelijke knop.",
+    description: "Geel vlak met een grote kop, de knoppen om te solliciteren, te appen en te bellen, en de gorilla.",
     category: "Oproep",
-    fields: [title, highlight, { key: "text", label: "Tekst", type: "textarea", max: 400 }, { key: "cta", label: "Knop", type: "cta" }, watermark],
-    defaults: { showWatermark: true },
+    fields: [title, highlight, { key: "text", label: "Tekst", type: "textarea", max: 400 }, { key: "cta", label: "Knop", type: "cta" }],
   },
   storySplit: {
-    label: "Verhaal met beeld",
-    description: "Tekst links en een foto rechts. Zonder foto verschijnt een plaatshouder of de gele gorilla.",
+    label: "Verhaal met foto",
+    description: "Een kop met tekst en een staande foto ernaast.",
     category: "Tekst",
-    fields: [
-      eyebrow,
-      title,
-      { key: "body", label: "Tekst", type: "richtext" },
-      { key: "image", label: "Foto (optioneel)", type: "image" },
-      { key: "placeholderText", label: "Tekst op de plaatshouder", type: "text", max: 100, help: "Zolang er nog geen foto is, staat hier een plaatshouder met deze tekst, bijv. ‘Het team na een werkdag’. Leeg = de gele gorilla." },
-    ],
+    fields: [title, { key: "body", label: "Tekst", type: "richtext" }, ...photo],
   },
   valuesGrid: {
-    label: "USP’s / principes",
-    description: "Genummerde kaarten in twee kolommen, met knoppen eronder.",
+    label: "Voordelen of principes",
+    description: "Een kop met korte teksten op zwart, met knoppen eronder.",
     category: "Inhoud",
     fields: [
-      eyebrow,
       title,
-      { key: "items", label: "Kaarten", type: "repeater", itemLabel: "Kaart", titleKey: "title", max: 12, fields: [
+      { key: "items", label: "Punten", type: "repeater", itemLabel: "Punt", titleKey: "title", max: 12, fields: [
         { key: "title", label: "Titel", type: "text", max: 60 },
         { key: "text", label: "Tekst", type: "textarea", max: 400 },
       ] },
-      { key: "secondaryCta", label: "Eerste knop (omlijnd)", type: "cta" },
-      { key: "primaryCta", label: "Tweede knop (zwart)", type: "cta" },
-      mobileCarousel,
+      { key: "secondaryCta", label: "Link naast de knop", type: "cta" },
+      { key: "primaryCta", label: "Gele knop", type: "cta" },
+      ...photo,
     ],
-    defaults: { mobileCarousel: true },
+  },
+  team: {
+    label: "Het team",
+    description: "Portretten van collega's met naam en functie. De laatste plek is van de gorilla en vraagt de bezoeker om erbij te komen.",
+    category: "Media",
+    fields: [
+      title,
+      intro,
+      { key: "people", label: "Collega's", type: "repeater", itemLabel: "Collega", titleKey: "name", max: 15, fields: [
+        { key: "name", label: "Naam", type: "text", max: 60 },
+        { key: "role", label: "Functie", type: "text", max: 80 },
+        ...photo,
+      ] },
+      { key: "openText", label: "Tekst bij de open plek", type: "text", max: 60 },
+      { key: "cta", label: "Link bij de open plek", type: "cta" },
+    ],
   },
   contactHero: {
     label: "Sollicitatieformulier",
-    description: "Zwarte kop met het sollicitatieformulier. Formulierteksten beheer je bij Formulieren.",
+    description: "Kop met het sollicitatieformulier en een foto van wie je belt. Formulierteksten beheer je bij Formulieren.",
     category: "Contact",
     fields: [
-      eyebrow,
       title,
       highlight,
       intro,
@@ -255,31 +212,30 @@ export const blockDefs = {
       { key: "whatsappLabel", label: "Tekst op de WhatsApp-knop", type: "text", max: 60, help: "De knop verschijnt alleen als bij Instellingen een WhatsApp-nummer staat." },
       { key: "formTitle", label: "Titel boven het formulier", type: "text", max: 80 },
       { key: "formIntro", label: "Tekst boven het formulier", type: "text", max: 200 },
+      ...photo,
     ],
-    defaults: { whatsappLabel: "Eerst een vraag? App ons" },
+    defaults: { whatsappLabel: "Eerst een vraag? App ons", place: "contact" },
   },
   numberedCards: {
-    label: "Genummerde kaarten",
-    description: "Kop met genummerde kaarten in drie kolommen.",
+    label: "Punten naast elkaar",
+    description: "Een kop met een paar punten naast elkaar, met of zonder foto's. Met foto's veeg je er op een telefoon doorheen.",
     category: "Inhoud",
     fields: [
-      eyebrow,
       title,
-      { ...background, options: backgroundOptions.filter((o) => o.value !== "dark") },
-      { key: "items", label: "Kaarten", type: "repeater", itemLabel: "Kaart", titleKey: "title", max: 9, fields: [
+      background,
+      { key: "items", label: "Punten", type: "repeater", itemLabel: "Punt", titleKey: "title", max: 9, fields: [
         { key: "title", label: "Titel", type: "text", max: 80 },
         { key: "text", label: "Tekst", type: "textarea", max: 400 },
+        ...photo,
       ] },
-      mobileCarousel,
     ],
-    defaults: { background: "light", mobileCarousel: true },
   },
   textCards: {
-    label: "Tekstkaarten",
-    description: "Witte kaarten met een tussenkop en tekst, zoals op de privacypagina.",
+    label: "Tekst met tussenkoppen",
+    description: "Stukken tekst met een tussenkop onder elkaar, zoals op de privacypagina.",
     category: "Tekst",
     fields: [
-      { key: "items", label: "Kaarten", type: "repeater", itemLabel: "Kaart", titleKey: "title", max: 30, fields: [
+      { key: "items", label: "Stukken", type: "repeater", itemLabel: "Stuk", titleKey: "title", max: 30, fields: [
         { key: "title", label: "Tussenkop", type: "text", max: 120 },
         { key: "body", label: "Tekst", type: "richtext" },
       ] },
@@ -289,26 +245,20 @@ export const blockDefs = {
     label: "Tekstblok",
     description: "Vrije tekst met tussenkoppen, vetgedrukte tekst en links.",
     category: "Tekst",
-    fields: [eyebrow, title, { key: "body", label: "Tekst", type: "richtext" }, background],
-    defaults: { background: "white" },
+    fields: [title, { key: "body", label: "Tekst", type: "richtext" }, background],
   },
   imageText: {
     label: "Foto of video met tekst",
-    description: "Foto of video naast kop, tekst en knop. Zonder beeld verschijnt een plaatshouder.",
+    description: "Foto of video naast kop, tekst en knop.",
     category: "Media",
     fields: [
-      eyebrow,
       title,
       { key: "body", label: "Tekst", type: "richtext" },
       { key: "image", label: "Foto", type: "image" },
       { key: "video", label: "Video (optioneel, in plaats van de foto)", type: "video", help: "Liefst korter dan een minuut, met ondertitels in de video zelf: de meeste mensen kijken zonder geluid." },
       { key: "poster", label: "Eigen beeld vóór het afspelen (optioneel)", type: "image", help: "Leeg = een beeld uit de video zelf." },
+      place({ ...photoPlaces, ...videoPlaces }),
       { key: "mediaAspect", label: "Verhouding van de foto of video", type: "select", options: mediaAspects },
-      { key: "placeholder", label: "Plaatshouder zolang er nog geen beeld is", type: "select", options: [
-        { value: "photo", label: "Foto volgt" },
-        { value: "video", label: "Video volgt" },
-      ] },
-      { key: "placeholderText", label: "Tekst op de plaatshouder", type: "text", max: 120, help: "Bijv. ‘Een werkdag van begin tot eind’." },
       { key: "imagePosition", label: "Positie van de afbeelding", type: "select", options: [
         { value: "right", label: "Rechts" },
         { value: "left", label: "Links" },
@@ -316,7 +266,6 @@ export const blockDefs = {
       { key: "cta", label: "Knop", type: "cta" },
       background,
     ],
-    defaults: { background: "white", mediaAspect: "4/3", placeholder: "photo" },
   },
   image: {
     label: "Afbeelding",
@@ -333,60 +282,56 @@ export const blockDefs = {
         { value: "21/9", label: "Panorama (21:9)" },
       ] },
       { key: "size", label: "Breedte", type: "select", options: [
-        { value: "contained", label: "Binnen de inhoudsbreedte" },
+        { value: "contained", label: "Zo breed als een lap tekst" },
         { value: "wide", label: "Breed" },
       ] },
       background,
     ],
-    defaults: { background: "white" },
   },
   photoStrip: {
     label: "Fotostrip",
-    description: "Een rij foto's van het werk; op mobiel swipe je erdoorheen. Lege plekken tonen een plaatshouder met de omschrijving.",
+    description: "Een rij foto's van het werk, van rand tot rand; op een telefoon veeg je erdoorheen.",
     category: "Media",
     fields: [
       title,
       intro,
       { key: "photos", label: "Foto's", type: "repeater", itemLabel: "Foto", titleKey: "caption", max: 8, fields: [
-        { key: "image", label: "Foto", type: "image" },
-        { key: "caption", label: "Omschrijving", type: "text", max: 100, help: "Bijv. ‘Op pad met je team’. Staat onder de foto, en op de plaatshouder zolang er nog geen foto is." },
+        ...photo,
+        { key: "caption", label: "Omschrijving", type: "text", max: 100, help: "Staat onder de foto. Bijv. ‘Op pad met je team’." },
       ] },
     ],
   },
   videoStories: {
     label: "Video's van collega's",
-    description: "Korte, staande video's waarin collega's vertellen hoe het werk is. Lege plekken tonen een plaatshouder.",
+    description: "Korte, staande video's waarin collega's vertellen hoe het werk is.",
     category: "Media",
     fields: [
-      eyebrow,
       title,
       intro,
       { key: "items", label: "Video's", type: "repeater", itemLabel: "Video", titleKey: "role", max: 6, fields: [
         { key: "video", label: "Video", type: "video", help: "Staand (9:16), liefst korter dan een minuut, met ondertitels in de video zelf: de meeste mensen kijken zonder geluid." },
         { key: "poster", label: "Eigen beeld vóór het afspelen (optioneel)", type: "image", help: "Leeg = een beeld uit de video zelf." },
+        place(videoPlaces),
         { key: "name", label: "Naam", type: "text", max: 60 },
-        { key: "role", label: "Functie en plaats", type: "text", max: 80, help: "Bijv. ‘Deur-aan-deur in Groningen’. Staat ook op de plaatshouder zolang er nog geen video is." },
+        { key: "role", label: "Functie en plaats", type: "text", max: 80, help: "Bijv. ‘Promotor in Groningen’." },
         { key: "quote", label: "Korte quote (optioneel)", type: "textarea", max: 200, rows: 2 },
         { key: "transcript", label: "Uitgeschreven tekst (optioneel)", type: "textarea", max: 3000, rows: 5, help: "Voor wie de video niet kan afspelen of horen. Staat onder ‘Lees wat er gezegd wordt’." },
       ] },
       background,
-      mobileCarousel,
     ],
-    defaults: { background: "dark", mobileCarousel: true },
+    defaults: { background: "dark" },
   },
   testimonials: {
     label: "Testimonials",
     description: "Toont gepubliceerde testimonials. Wordt automatisch verborgen als er geen zijn.",
     category: "Collecties",
-    fields: [eyebrow, title, intro, { ...background, options: backgroundOptions }, mobileCarousel],
-    defaults: { background: "white", mobileCarousel: true },
+    fields: [title, intro, background],
   },
   contactDetails: {
     label: "Contactgegevens",
     description: "Toont e-mail, telefoon en adres uit Instellingen.",
     category: "Contact",
-    fields: [eyebrow, title, intro, background],
-    defaults: { background: "light" },
+    fields: [title, intro, background],
   },
 } satisfies Record<string, BlockDef>;
 

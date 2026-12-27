@@ -28,7 +28,7 @@ export function vacanciesPage(bundle: Bundle) {
 
 export function vacancyMetadata(bundle: Bundle, service: BundleService): Metadata {
   const jobTitle = jobTitleOf(service);
-  // "Vacature promotor deur-aan-deur", keeping abbreviations such as "HR-medewerker" intact.
+  // "Vacature promotor straatwerving", keeping abbreviations such as "HR-medewerker" intact.
   const name = /^\p{Lu}\p{Ll}/u.test(jobTitle) ? jobTitle.charAt(0).toLowerCase() + jobTitle.slice(1) : jobTitle;
   return buildMetadata(bundle, {
     title: `Vacature ${name}`,

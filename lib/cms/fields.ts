@@ -4,7 +4,7 @@
 export type LinkValue =
   | { kind: "none" }
   | { kind: "page"; pageId: string; anchor?: string }
-  | { kind: "url"; href: string; newTab?: boolean };
+  | { kind: "url"; href: string };
 
 export type CtaValue = { label: string; link: LinkValue };
 
@@ -88,7 +88,6 @@ export const pageLink = (pageId: string, anchor?: string): LinkValue =>
 export const cta = (label: string, link: LinkValue): CtaValue => ({ label, link });
 
 export const backgroundOptions = [
-  { value: "white", label: "Wit" },
-  { value: "light", label: "Lichtgrijs" },
+  { value: "light", label: "Licht" },
   { value: "dark", label: "Zwart" },
 ];

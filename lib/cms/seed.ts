@@ -91,9 +91,9 @@ const faqItems = [
       "Ja, ook naast je studie of een andere baan. Geef in je sollicitatie aan hoeveel dagen per week je beschikbaar bent, dan kijken we samen wat past.",
   },
   {
-    question: "Wat als mensen nee zeggen?",
+    question: "Hoe word ik hier goed in?",
     answer:
-      "Dat hoort erbij, ook bij de besten. Je leert om een nee niet persoonlijk op te vatten en je team houdt je scherp en gemotiveerd. Elk gesprek maakt je beter.",
+      "Je krijgt gratis training en coaching van ervaren collega's. Je leert hoe je mensen enthousiast maakt en overtuigt, ook als ze eerst twijfelen. Je team houdt je scherp en gemotiveerd, en elk gesprek maakt je beter.",
   },
   {
     question: "Heb ik een cv nodig?",
@@ -320,7 +320,7 @@ export function seedPages(): SeedPage[] {
         background: "white",
         items: [
           { title: "Samen van start", text: "Je begint de dag met je team. Je hoort waar jullie naartoe gaan en wat het plan voor vandaag is." },
-          { title: "In gesprek", text: "Je voert gesprekken op locatie. Niet iedereen zegt ja, en dat is normaal." },
+          { title: "In gesprek", text: "Je voert gesprekken op locatie en maakt mensen enthousiast voor het aanbod van onze opdrachtgever." },
           { title: "Samen afsluiten", text: "Aan het eind van de dag kijk je met je team terug: wat ging goed, wat kan beter en wat heb je verdiend?" },
         ],
         mobileCarousel: true,
@@ -516,7 +516,7 @@ const roles: Role[] = [
     points: ["Voorbijgangers aanspreken en enthousiast maken", "Steeds wisselende locaties", "Mensen helpen om klant te worden"],
     requirements: [
       "Je durft voorbijgangers aan te spreken",
-      "Een nee neem je niet persoonlijk",
+      "Je bent gemotiveerd en gaat voor resultaat",
       "Energie, een open houding en zin om te leren",
       "Geen ervaring of cv nodig",
     ],

@@ -17,7 +17,7 @@
     "@tiptap/starter-kit": "^3.32.0",
     "@vercel/blob": "^2.8.2",
     "drizzle-orm": "^0.45.4",
-    "next": "16.4.2",
+    "next": "16.4.6",
     "postgres": "^3.4.9",
     "react": "19.3.0",
     "react-dom": "19.3.0",
@@ -36,7 +36,7 @@
     "@types/sanitize-html": "^2.16.2",
     "drizzle-kit": "^0.31.11",
     "eslint": "^9",
-    "eslint-config-next": "16.4.2",
+    "eslint-config-next": "16.4.6",
     "tailwindcss": "^4",
     "typescript": "^5"
   }

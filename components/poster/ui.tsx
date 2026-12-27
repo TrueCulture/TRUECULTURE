@@ -4,7 +4,10 @@ import type { RenderCtx } from "@/lib/cms/render";
 import { PhoneIcon, WhatsAppIcon } from "@/lib/icons";
 import { localPhone, telHref, whatsappChat } from "@/lib/whatsapp";
 
-export const wrap = "mx-auto w-full max-w-[90rem] px-5 lg:px-12";
+export const wrap = "mx-auto w-full max-w-[90rem] px-(--edge) lg:px-12";
+
+/** An icon next to text. Bigger on phones, where it is also what people aim for. */
+export const textIcon = "h-6 w-6 shrink-0 md:h-5 md:w-5";
 
 const button =
   "inline-flex h-14 items-center justify-center gap-2.5 rounded-sm px-6 text-[1.0625rem] font-bold whitespace-nowrap transition-colors duration-150";
@@ -16,7 +19,7 @@ export const buttons = {
 };
 
 export const textLink =
-  "inline-flex min-h-11 items-center gap-2.5 font-semibold underline decoration-accent decoration-[3px] underline-offset-[7px] transition-colors duration-150 hover:decoration-current";
+  "inline-flex min-h-11 items-center gap-2.5 font-semibold underline decoration-accent decoration-[3px] underline-offset-[7px] transition-colors duration-150 hover:decoration-current active:decoration-current";
 
 /** A link within the site or out of it: other sites, WhatsApp included, open in a new tab. */
 export function SmartLink({ href, ...props }: ComponentProps<"a"> & { href: string }) {
@@ -27,8 +30,8 @@ export function SmartLink({ href, ...props }: ComponentProps<"a"> & { href: stri
 
 type ContactWay = { verb: "App" | "Bel"; href: string; number: string; Icon: typeof PhoneIcon };
 
-// The receiver is drawn smaller than the WhatsApp logo; next to each other they should look the same size.
-const CallIcon: typeof PhoneIcon = ({ className }) => <PhoneIcon className={`scale-120 ${className}`} />;
+// Next to the WhatsApp logo, which is solid and drawn larger, the receiver should look just as big and heavy.
+export const CallIcon: typeof PhoneIcon = ({ className }) => <PhoneIcon className={`scale-110 fill-current ${className}`} />;
 
 /** The ways to get in touch besides the form. A number that is not filled in leaves its button out. */
 export function contactWays(ctx: RenderCtx): ContactWay[] {

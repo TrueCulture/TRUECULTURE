@@ -9,7 +9,8 @@ Alles moet vooral goed werken op een telefoon. De eigenaar leest Nederlands.
 
 **Werkwijze**
 - `main` staat direct live. Zet daar nooit iets op zonder akkoord van de eigenaar. Werk op een aparte branch.
-- Laat eerst screenshots van telefoon en computer zien. Pas na akkoord verder bouwen of live zetten.
+- Laat eerst screenshots zien. Pas na akkoord verder bouwen of live zetten.
+- Volgorde: eerst de homepage op de telefoon helemaal goed, dan pas de andere pagina's en live zetten.
 - Grote aanpassingen aan het ontwerp mogen.
 - Controleer aan het eind met de skill `ponytail-review` en werk dit bestand bij.
 - De repository is openbaar: geen wachtwoorden, sleutels of privégegevens.
@@ -26,6 +27,7 @@ sollicitatieformulier, de knoppen voor WhatsApp en bellen, en de privacytekst.
 - Vermijd: salesbureau, sales, deur-aan-deur, in-store. Schrijf liever "op verschillende locaties".
 - De promotor werkt op verschillende locaties (winkelcentrum, straat, event), niet bij mensen thuis. Dat geldt ook voor
   tekeningen en foto's. Schrijf over mensen enthousiast maken, niet over een "nee".
+- Geen "je zit nergens aan vast" of "zonder verplichtingen". Die zinnen zijn er bewust uit.
 - Verzin geen cijfers, reviews of klanten. Alleen feiten die al op de site staan of die de eigenaar geeft.
 
 **Niet meer terug laten komen:** ronde kaarten overal, gele labels in hoofdletters, nummers 01 t/m 04, vinkjes,
@@ -47,13 +49,26 @@ Karakter: brutaal, direct, nuchter. De code staat in `components/poster/`.
 - Zolang er geen echte foto's zijn, staan er tekeningen. Geen stockfoto's of gemaakte mensen alsof het het team is.
   Een vacature met een eigen foto toont vanzelf die foto.
 
+### Op de telefoon
+
+- Het eerste scherm telt: de kop, de gorilla en de drie knoppen passen samen in beeld, ook met de balken van de browser
+  erbij. Controleer dat op 375×553 (iPhone SE), 360×660 (Galaxy S24), 393×659 (iPhone 15), 412×785 (Pixel 8) en 440×763
+  (iPhone 16 Pro Max).
+- Elke tekening heeft een eigen telefoonversie in `components/poster/art/phone/`: weinig en grote vormen, van rand tot
+  rand, getekend op ware grootte (1 eenheid is 1 pixel). De versie voor grotere schermen staat een map hoger.
+- Icoontjes naast tekst zijn 24 pixels (`textIcon`), in de vaste balk en in de grote knoppen onderaan 28.
+- Wat je kunt aantikken is minstens 44 pixels hoog, een link midden in een zin ongeveer 40.
+- Van de intro bovenaan staan op een telefoon alleen de eerste zin (naast de gorilla) en de laatste (onder de knoppen).
+  Wat ertussen staat, het uurloon en de provisie, vertelt het blok eronder.
+- De ruimte naast de tekst is `--edge`. Die houdt ook de camera vrij als iemand de telefoon op zijn kant houdt.
+
 ## Stand van zaken
 
 **Af, nog niet live** (branch `claude/sharp-cori-aijadp`)
-- De homepage. De andere pagina's zijn precies zoals ze waren.
+- De homepage, met een eigen uitwerking voor de telefoon. De andere pagina's zijn precies zoals ze waren.
 
 **Nog te doen**
-1. Akkoord van de eigenaar op de homepage. Tot die tijd niets live en geen andere pagina's.
+1. Akkoord van de eigenaar op de telefoonversie van de homepage. Tot die tijd niets live en geen andere pagina's.
 2. Echte foto's: het team dat op pad gaat, een gesprek op straat, een stand op een event, het team na een werkdag.
    Staand (4:5) voor de rij op de homepage, liggend (ongeveer 2:1) per vacature.
 3. De andere pagina's in dezelfde stijl: `/vacatures` en de vacatures zelf, `/zo-werkt-het`, `/over-ons`,

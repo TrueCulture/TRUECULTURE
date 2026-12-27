@@ -72,6 +72,15 @@ export function ArrowRightIcon({ className = "h-4 w-4" }: IconProps) {
   );
 }
 
+export function MailIcon({ className = "h-5 w-5" }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} {...common} strokeWidth={2}>
+      <rect x="3" y="5" width="18" height="14" rx="2" />
+      <path d="m4 7.5 8 6 8-6" />
+    </svg>
+  );
+}
+
 // The WhatsApp logo (Simple Icons, CC0), so the chat buttons are recognisable at a glance.
 export function WhatsAppIcon({ className = "h-5 w-5" }: IconProps) {
   return (

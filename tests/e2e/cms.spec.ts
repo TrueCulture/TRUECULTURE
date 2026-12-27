@@ -598,25 +598,27 @@ test("phones get a fixed apply button after scrolling, except on the application
 });
 
 test("on the homepage, phones always have a way to apply, chat or call on screen", async ({ browser }) => {
-  const phone = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  // What is left of the screen of an iPhone between the bars of Safari: the gorilla and the buttons both fit.
+  const phone = await browser.newContext({ viewport: { width: 393, height: 659 }, isMobile: true, hasTouch: true });
   const visitor = await phone.newPage();
   await visitor.goto("/");
+  await expect(visitor.locator(".scene-gorilla")).toBeInViewport({ ratio: 0.9 });
   // The buttons at the top and the bottom of the page do the job while they are in view; in between there is a bar.
   const [opening, closing] = [visitor.locator("[data-actions]").first(), visitor.locator("[data-actions]").last()];
   const bar = visitor.locator("aside");
   await expect(opening.getByRole("link", { name: "Solliciteer in 2 minuten" })).toBeInViewport({ ratio: 1 });
   await expect(opening.getByRole("link", { name: "App ons" })).toBeInViewport({ ratio: 1 });
   await expect(opening.getByRole("link", { name: "Bel ons" })).toBeInViewport({ ratio: 1 });
-  await expect(bar).toHaveAttribute("inert", "");
-  await expect(bar).not.toBeInViewport();
+  await expect(bar).toBeHidden();
 
   await visitor.evaluate(() => window.scrollTo(0, 1600));
-  await expect(bar).not.toHaveAttribute("inert", "");
+  await expect(bar).toBeInViewport({ ratio: 1 });
   await expect(bar.getByRole("link", { name: "App ons" })).toHaveAttribute("href", /^https:\/\/wa\.me\/31642787443\?text=/);
   await expect(bar.getByRole("link", { name: "Bel ons" })).toHaveAttribute("href", "tel:+31642787443");
 
   await closing.scrollIntoViewIfNeeded();
-  await expect(bar).not.toBeInViewport();
+  await expect(bar).toBeHidden();
+  await expect(visitor.locator("main").getByRole("link", { name: "06 42787443" })).toHaveAttribute("href", "tel:+31642787443");
   await visitor.evaluate(() => window.scrollTo(0, 1600));
   await bar.getByRole("link", { name: "Solliciteer nu" }).click();
   await expect(visitor).toHaveURL(/\/solliciteren$/);

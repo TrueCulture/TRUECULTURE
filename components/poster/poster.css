@@ -4,7 +4,10 @@
 
 .poster {
   --ring: var(--tc-ink);
+  /* The room next to the text, which also keeps it clear of the camera when a phone is held sideways. */
+  --edge: max(1.25rem, env(safe-area-inset-left), env(safe-area-inset-right));
   font-family: var(--font-archivo), sans-serif;
+  -webkit-tap-highlight-color: color-mix(in srgb, var(--tc-accent) 40%, transparent);
 
   & :focus-visible {
     outline: 3px solid var(--ring);
@@ -75,58 +78,76 @@
   white-space: nowrap;
 }
 
-/* The gorilla behind the roofs of Groningen. Everything is measured in --u, so the scene scales as one picture. */
-.scene {
-  --u: min(100vw / 390, 1.4px);
-  position: relative;
-  height: calc(300 * var(--u));
+/* On phones the headline and the scene fill what the menu (4rem) and the buttons (9.25rem) leave of the first screen.
+   `svh` is the part of it between the bars of the browser. On a long phone the scene stops growing at 130vw. */
+@media (width < 48rem) {
+  .opening {
+    display: flex;
+    flex-direction: column;
+    min-height: min(100svh - env(safe-area-inset-top) - 4rem - 9.25rem, 130vw);
+  }
+}
 
-  & > * {
+/* The gorilla behind the roofs of Groningen. Everything is measured in --u, so the scene scales as one picture:
+   on phones to the space that is left for it, on wider screens to the width of the page. --x is the middle of the
+   scene. On a short, wide phone it moves to the right, which leaves room for the text on the left. */
+.scene {
+  --u: min(100cqh / 258, 100cqw / 360);
+  --x: max(50%, 100% - 200 * var(--u));
+  position: relative;
+  flex: 1 0 36vw;
+  margin: 0.75rem calc(-1 * var(--edge)) 0;
+  container-type: size;
+
+  & img,
+  & .scene-ground {
     position: absolute;
     max-width: none;
     height: auto;
   }
 }
 
-.scene-gorilla {
-  bottom: calc(24 * var(--u));
-  left: calc(50% - 161 * var(--u));
+.scene .scene-gorilla {
+  bottom: calc(-8 * var(--u));
+  left: calc(var(--x) - 176 * var(--u));
   width: calc(346 * var(--u));
 }
 
-.scene > .scene-ground {
+.scene .scene-ground {
   inset: auto 0 0;
-  height: calc(36 * var(--u));
+  height: calc(20 * var(--u));
   background: var(--tc-ink);
 }
 
-.scene-skyline {
-  bottom: calc(3 * var(--u));
-  left: calc(50% - 715 * var(--u));
-  width: calc(1178 * var(--u));
+.scene .scene-skyline {
+  bottom: 0;
+  left: calc(var(--x) - 520 * var(--u));
+  width: calc(730 * var(--u));
 }
 
 @media (width >= 48rem) {
   .scene {
     --u: min(100vw / 1440, 1px);
+    --x: 50%;
     position: absolute;
+    z-index: -1;
     inset: 0;
-    height: auto;
+    margin: 0;
+    container-type: normal;
   }
 
-  .scene-gorilla {
+  .scene .scene-gorilla {
     bottom: calc(40 * var(--u));
-    left: calc(50% - 104 * var(--u));
+    left: calc(var(--x) - 104 * var(--u));
     width: calc(812 * var(--u));
   }
 
-  .scene > .scene-ground {
+  .scene .scene-ground {
     height: calc(56 * var(--u));
   }
 
-  .scene-skyline {
-    bottom: 0;
-    left: calc(50% - 896 * var(--u));
+  .scene .scene-skyline {
+    left: calc(var(--x) - 896 * var(--u));
     width: calc(2048 * var(--u));
   }
 }

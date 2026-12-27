@@ -19,12 +19,21 @@ async function getHome() {
 
 export async function generateMetadata(): Promise<Metadata> {
   const { bundle, page } = await getHome();
-  return buildMetadata(bundle, { title: page.title, seo: page.seo, path: "/", isHome: true });
+  return {
+    ...buildMetadata(bundle, { title: page.title, seo: page.seo, path: "/", isHome: true }),
+    // iPhones turn numbers in the text into links of their own, which breaks what React expects to find.
+    formatDetection: { telephone: false, date: false, address: false, email: false },
+  };
 }
 
 export async function generateViewport(): Promise<Viewport> {
   const { bundle } = await getHome();
-  return { themeColor: browserBarColor(bundle.theme) };
+  return {
+    themeColor: browserBarColor(bundle.theme),
+    // Edge to edge on phones with a notch, and no automatic dark version of the yellow and white.
+    viewportFit: "cover",
+    colorScheme: "only light",
+  };
 }
 
 export default async function HomePage() {

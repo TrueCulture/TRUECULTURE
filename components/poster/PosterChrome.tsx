@@ -5,11 +5,11 @@ import Logo from "@/components/Logo";
 import { chatLinks, footerData, navItems, ThemeStyle } from "@/components/site/chrome-data";
 import VisitSourceTracker from "@/components/site/VisitSourceTracker";
 import type { RenderCtx } from "@/lib/cms/render";
-import { WhatsAppIcon } from "@/lib/icons";
+import { MailIcon, WhatsAppIcon } from "@/lib/icons";
 import { localPhone, telHref } from "@/lib/whatsapp";
 import Dock from "./Dock";
 import Menu from "./Menu";
-import { buttons, contactWays, SmartLink, wrap } from "./ui";
+import { buttons, CallIcon, contactWays, SmartLink, textIcon, wrap } from "./ui";
 
 /** Menu, footer and phone buttons in the new look. Takes over from SiteChrome once every page has it. */
 export default function PosterChrome({ ctx, children, banner }: { ctx: RenderCtx; children: ReactNode; banner?: ReactNode }) {
@@ -33,8 +33,8 @@ export default function PosterChrome({ ctx, children, banner }: { ctx: RenderCtx
             {cta.mobileLabel || cta.label}
           </SmartLink>
           {contactWays(ctx).map(({ verb, href, Icon }) => (
-            <SmartLink key={verb} href={href} aria-label={`${verb} ons`} className="flex w-15 flex-col items-center justify-center gap-0.5 text-xs/4 font-semibold active:text-accent">
-              <Icon className="h-6 w-6" />
+            <SmartLink key={verb} href={href} aria-label={`${verb} ons`} className="flex w-15 flex-col items-center justify-center gap-0.5 text-[0.8125rem]/4 font-semibold active:text-accent">
+              <Icon className="h-7 w-7" />
               {verb}
             </SmartLink>
           ))}
@@ -50,7 +50,7 @@ function Header({ ctx, logo, applyHref, offsetTop }: { ctx: RenderCtx; logo: Rea
   const links = navItems(ctx).flatMap((item) => [item, ...item.children]);
   const ways = contactWays(ctx);
   return (
-    <header className={`on-ink relative z-50 lg:sticky ${offsetTop ? "lg:top-10" : "lg:top-0"}`}>
+    <header className={`on-ink relative z-50 pt-[env(safe-area-inset-top)] lg:sticky ${offsetTop ? "lg:top-10" : "lg:top-0"}`}>
       <nav aria-label="Hoofdmenu" className={`${wrap} flex h-16 items-center lg:h-20`}>
         <Link href="/" aria-label="Naar de homepage" className="flex min-h-11 shrink-0 items-center">
           {logo}
@@ -81,7 +81,7 @@ function Header({ ctx, logo, applyHref, offsetTop }: { ctx: RenderCtx; logo: Rea
           <ul>
             {links.map((link) => (
               <li key={link.label + link.href} className="border-b border-stone-800">
-                <SmartLink href={link.href} className="head-3 flex min-h-15 items-center">
+                <SmartLink href={link.href} className="head-3 flex min-h-15 items-center active:text-accent">
                   {link.label}
                 </SmartLink>
               </li>
@@ -94,8 +94,8 @@ function Header({ ctx, logo, applyHref, offsetTop }: { ctx: RenderCtx; logo: Rea
               </SmartLink>
             )}
             {ways.map(({ verb, href, Icon }) => (
-              <SmartLink key={verb} href={href} className="flex h-14 items-center justify-center gap-2.5 rounded-sm border-2 border-stone-600 font-bold">
-                <Icon className="h-5 w-5" />
+              <SmartLink key={verb} href={href} className="flex h-14 items-center justify-center gap-2.5 rounded-sm border-2 border-stone-600 font-bold active:bg-paper active:text-ink">
+                <Icon className={textIcon} />
                 {verb} ons
               </SmartLink>
             ))}
@@ -106,7 +106,7 @@ function Header({ ctx, logo, applyHref, offsetTop }: { ctx: RenderCtx; logo: Rea
   );
 }
 
-const footerLink = "inline-flex min-h-11 items-center gap-2 decoration-accent decoration-2 underline-offset-4 hover:underline";
+const footerLink = "inline-flex min-h-11 items-center gap-2.5 decoration-accent decoration-2 underline-offset-4 hover:underline";
 
 function Footer({ data }: { data: FooterData }) {
   const { contact } = data;
@@ -136,6 +136,7 @@ function Footer({ data }: { data: FooterData }) {
             {call && (
               <li>
                 <a href={call} className={footerLink}>
+                  <CallIcon className={textIcon} />
                   {localPhone(contact?.phone)}
                 </a>
               </li>
@@ -143,7 +144,7 @@ function Footer({ data }: { data: FooterData }) {
             {contact?.whatsapp && (
               <li>
                 <SmartLink href={contact.whatsapp.href} className={footerLink}>
-                  <WhatsAppIcon className="h-5 w-5" />
+                  <WhatsAppIcon className={textIcon} />
                   {contact.whatsapp.label}
                 </SmartLink>
               </li>
@@ -151,6 +152,7 @@ function Footer({ data }: { data: FooterData }) {
             {contact?.email && (
               <li>
                 <a href={`mailto:${contact.email}`} className={footerLink}>
+                  <MailIcon className={textIcon} />
                   {contact.email}
                 </a>
               </li>

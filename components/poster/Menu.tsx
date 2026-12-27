@@ -40,7 +40,7 @@ export default function Menu({ children }: { children: ReactNode }) {
         <div
           id="mobiel-menu"
           onClick={() => setOpen(false)}
-          className="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-stone-800 bg-ink px-5 pt-3 pb-6 before:fixed before:inset-0 before:-z-10 before:bg-ink/75"
+          className="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-stone-800 bg-ink px-(--edge) pt-3 pb-6 before:fixed before:inset-0 before:-z-10 before:bg-ink/75"
         >
           {children}
         </div>

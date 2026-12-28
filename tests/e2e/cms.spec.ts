@@ -577,11 +577,11 @@ test("phones have a bar with an apply button on every page, except where it woul
 });
 
 test("on the homepage, phones always have a way to apply, chat or call on screen", async ({ browser }) => {
-  // What is left of the screen of an iPhone between the bars of Safari: the gorilla and the buttons both fit.
+  // What is left of the screen of an iPhone between the bars of Safari: the team and the buttons both fit.
   const phone = await browser.newContext({ viewport: { width: 393, height: 659 }, isMobile: true, hasTouch: true });
   const visitor = await phone.newPage();
   await visitor.goto("/");
-  await expect(visitor.locator(".line-up .gorilla")).toBeInViewport({ ratio: 0.9 });
+  await expect(visitor.locator(".line-up")).toBeInViewport({ ratio: 0.9 });
   // The buttons at the top and the bottom of the page do the job while they are in view; in between there is a bar.
   const [opening, closing] = [visitor.locator("[data-actions]").first(), visitor.locator("[data-actions]").last()];
   const bar = visitor.locator("aside");

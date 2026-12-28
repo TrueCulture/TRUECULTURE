@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { Fragment, type CSSProperties } from "react";
 import type { CtaValue } from "@/lib/cms/fields";
 import { serviceSlug, type RenderCtx } from "@/lib/cms/render";
@@ -7,41 +6,39 @@ import { PlusIcon, WhatsAppIcon } from "@/lib/icons";
 import { vacancyPlaces } from "@/lib/photo-places";
 import { whatsappHref } from "@/lib/whatsapp";
 import { textIcon } from "./buttons";
-import gorilla from "./art/gorilla.svg";
 import Clip, { hasVideo } from "./Clip";
 import JsonLd from "./JsonLd";
 import Photo, { hasPhoto } from "./Photo";
 import { ground, hasFrame, list, RichText, room, str, type BlockProps } from "./shared";
-import { Actions, Arrow, contactWays, Heading, Lookout, SmartLink, Tally, textLink, wrap } from "./ui";
+import { Actions, Arrow, contactWays, Heading, Mural, MuralSection, SmartLink, Tally, textLink, wrap } from "./ui";
 
-// Who stands where, and how tall: the share of the row a photo fills. Phones have room for the two next to the
-// gorilla and a bit of the next one.
-const left = [
-  { place: "portret-7", tall: 60 },
-  { place: "portret-3", tall: 76 },
-  { place: "portret-4", tall: 66 },
-  { place: "portret-2", tall: 86 },
-];
-const right = [
-  { place: "portret-5", tall: 82 },
-  { place: "portret-6", tall: 68 },
-  { place: "portret-1", tall: 78 },
-  { place: "portret-8", tall: 62 },
+// Who stands where, and how tall: the share of the row a photo fills. Phones show the four in the middle, and there the
+// gorilla looks over the heads of the two short ones.
+const team = [
+  { place: "portret-7", tall: 66 },
+  { place: "portret-3", tall: 80 },
+  { place: "portret-4", tall: 96 },
+  { place: "portret-2", tall: 64 },
+  { place: "portret-5", tall: 60 },
+  { place: "portret-6", tall: 92 },
+  { place: "portret-1", tall: 70 },
+  { place: "portret-8", tall: 60 },
 ];
 
 function LineUp({ ctx }: { ctx: RenderCtx }) {
-  const person = ({ place, tall }: (typeof left)[number], away: number) => (
-    <div key={place} className={away > 1 ? "max-md:hidden" : ""} style={{ height: `${tall}%`, "--wait": `${away * 70}ms` } as CSSProperties}>
-      <Photo ctx={ctx} place={place} sizes="(min-width: 768px) 18vw, 33vw" className="h-full rounded-[inherit]" note="icon" eager={away < 2} decorative />
-    </div>
-  );
   return (
-    <div aria-hidden="true" className="line-up md:order-last">
-      {left.map((who, i) => person(who, left.length - 1 - i))}
-      <div className="gorilla">
-        <Image src={gorilla} alt="" loading="eager" style={{ "--wait": "220ms" } as CSSProperties} />
+    <div aria-hidden="true" className="relative md:static md:order-last">
+      <Mural eager />
+      <div className="line-up">
+        {team.map(({ place, tall }, i) => {
+          const away = Math.floor(Math.abs(i - (team.length - 1) / 2));
+          return (
+            <div key={place} className={away > 1 ? "max-md:hidden" : ""} style={{ height: `${tall}%`, "--wait": `${away * 70}ms` } as CSSProperties}>
+              <Photo ctx={ctx} place={place} sizes="(min-width: 768px) 20vw, 33vw" className="h-full rounded-[inherit]" note="icon" eager={away < 2} decorative />
+            </div>
+          );
+        })}
       </div>
-      {right.map((who, i) => person(who, i))}
     </div>
   );
 }
@@ -54,7 +51,7 @@ export function Hero({ data, ctx }: BlockProps) {
   // hourly wage and the commission, is what the next section is about.
   const sentences = str(data.intro).split(/(?<=[.!?])\s+/).filter(Boolean);
   return (
-    <section className="opening on-accent flex flex-col text-center" style={{ "--letters": Math.max(title.length, highlight.length, 1) } as CSSProperties}>
+    <section className="opening on-accent on-mural flex flex-col text-center" style={{ "--letters": Math.max(title.length, highlight.length, 1) } as CSSProperties}>
       <div className="px-(--edge) pt-3 pb-2 md:pt-10 md:pb-0">
         {str(data.eyebrow) && <p className="text-[0.9375rem]/5 font-semibold md:text-lg/7">{str(data.eyebrow)}</p>}
         <h1 className="mt-1.5 text-[length:var(--size)]/[0.86] font-extrabold tracking-[-0.045em] text-balance md:mt-3">
@@ -354,26 +351,24 @@ export function Closing({ data, ctx }: BlockProps) {
   const call = contactWays(ctx).find(({ verb }) => verb === "Bel");
   const text = call ? str(data.text).split(call.number) : [str(data.text)];
   return (
-    <section className="on-accent pt-18 text-center lg:pt-32">
-      <div className={wrap}>
-        <Heading title={str(data.title)} highlight={str(data.highlight)} className="text-[min(3.25rem,14vw)]/[1.02] font-extrabold tracking-[-0.04em] text-balance md:text-7xl/[1] lg:text-8xl/[1]" />
-        {str(data.text) && (
-          <p className="lead mx-auto mt-5 max-w-[34rem] lg:mt-8">
-            {text.map((part, i) => (
-              <Fragment key={i}>
-                {call && i > 0 && (
-                  <a href={call.href} className="py-2.5 font-semibold whitespace-nowrap underline decoration-2 underline-offset-4">
-                    {call.number}
-                  </a>
-                )}
-                {part}
-              </Fragment>
-            ))}
-          </p>
-        )}
-        <Actions ctx={ctx} label={apply?.label} href={ctx.href(apply?.link)} className="mt-7 lg:mt-10" />
-      </div>
-      <Lookout />
-    </section>
+    <MuralSection
+      heading={<Heading title={str(data.title)} highlight={str(data.highlight)} className="text-[min(3.25rem,14vw)]/[1.02] font-extrabold tracking-[-0.04em] text-balance md:text-7xl/[1] lg:text-8xl/[1]" />}
+    >
+      {str(data.text) && (
+        <p className="lead mx-auto mt-5 max-w-[34rem] lg:mt-8">
+          {text.map((part, i) => (
+            <Fragment key={i}>
+              {call && i > 0 && (
+                <a href={call.href} className="py-2.5 font-semibold whitespace-nowrap underline decoration-2 underline-offset-4">
+                  {call.number}
+                </a>
+              )}
+              {part}
+            </Fragment>
+          ))}
+        </p>
+      )}
+      <Actions ctx={ctx} label={apply?.label} href={ctx.href(apply?.link)} className="mt-7 lg:mt-10" />
+    </MuralSection>
   );
 }

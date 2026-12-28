@@ -44,7 +44,7 @@ export type BlockDef = {
 export const blockDefs = {
   hero: {
     label: "Grote openingskop",
-    description: "De gele opening van de homepage: kop, het team op een rij met de gorilla, en knoppen om te solliciteren, te appen en te bellen.",
+    description: "De gele opening van de homepage: kop, het team op een rij en knoppen om te solliciteren, te appen en te bellen. Op de achtergrond staat groot de gorilla.",
     category: "Kop",
     fields: [
       { key: "eyebrow", label: "Regel boven de kop", type: "text", max: 60 },
@@ -159,7 +159,7 @@ export const blockDefs = {
   },
   closingCta: {
     label: "Afsluitende oproep",
-    description: "Geel vlak met een grote kop, de knoppen om te solliciteren, te appen en te bellen, en de gorilla.",
+    description: "Geel vlak met een grote kop en de knoppen om te solliciteren, te appen en te bellen. Op de achtergrond staat groot de gorilla.",
     category: "Oproep",
     fields: [title, highlight, { key: "text", label: "Tekst", type: "textarea", max: 400 }, { key: "cta", label: "Knop", type: "cta" }],
   },

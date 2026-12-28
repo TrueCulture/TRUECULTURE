@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { ComponentProps, CSSProperties } from "react";
+import type { ComponentProps, CSSProperties, ReactNode } from "react";
 import type { CtaValue } from "@/lib/cms/fields";
 import type { RenderCtx } from "@/lib/cms/render";
 import { ArrowRightIcon, PhoneIcon, WhatsAppIcon } from "@/lib/icons";
@@ -83,11 +83,20 @@ export function Heading({ title, highlight = "", as: Tag = "h2", className = "he
   );
 }
 
-/** The gorilla looks over the edge of the footer. On phones it ends just below the eyes. */
-export const Lookout = () => (
-  <div className="relative mt-10 h-[41vw] overflow-hidden md:h-56 lg:mt-20 lg:h-64">
-    <Image src={gorilla} alt="" className="absolute top-0 -left-[7vw] w-[104vw] max-w-none md:left-1/2 md:w-140 md:-translate-x-[58%] lg:w-160" />
-  </div>
+/** The gorilla, painted on the yellow of a section with `on-mural`. */
+export const Mural = ({ eager = false }: { eager?: boolean }) => <Image src={gorilla} alt="" loading={eager ? "eager" : "lazy"} className="mural" />;
+
+/** The yellow section at the end of a page. On phones the gorilla looks out from between the heading and the rest. */
+export const MuralSection = ({ heading, children }: { heading: ReactNode; children: ReactNode }) => (
+  <section className="on-accent on-mural pt-18 pb-16 text-center lg:pt-32 lg:pb-40">
+    <div className={wrap}>
+      {heading}
+      <div className="relative h-28 md:static md:h-auto">
+        <Mural />
+      </div>
+      {children}
+    </div>
+  </section>
 );
 
 // Four strokes of a pen, each drawn a little differently.

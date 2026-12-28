@@ -127,6 +127,33 @@
   }
 }
 
+/* The gorilla as a mural on a yellow ground, far larger than what stands in front of him. The filter turns the black and
+   white of the drawing into a deeper and a lighter yellow. On phones his eyes are in the middle of the element he is in,
+   which is a strip that is kept free for them. On wider screens his face is to the right of the words. */
+@utility on-mural {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+
+.mural {
+  --wide: 58rem;
+  position: absolute;
+  z-index: -1;
+  top: calc(50% - 0.3 * var(--wide));
+  left: calc(50% - 0.795 * var(--wide));
+  width: var(--wide);
+  max-width: none;
+  filter: contrast(0.5) brightness(1.34) sepia(1) saturate(6);
+  opacity: 0.2;
+  pointer-events: none;
+  @media (width >= 48rem) {
+    --wide: min(100vw, 90rem);
+    top: -4rem;
+    left: calc(50% - 0.5 * var(--wide));
+  }
+}
+
 @utility rounded-photo {
   border-radius: 1rem;
   @media (width >= 64rem) {
@@ -139,8 +166,8 @@
    phone the opening stops growing at 128vw. A longer headline gets smaller, so that it stays two lines. */
 .opening {
   --size: min(12.5svh, 175vw / var(--letters));
-  --row: clamp(7rem, 100svh - 26.5rem, 48vw);
-  --person: 21vw;
+  --row: clamp(6.5rem, 100svh - 26.5rem, 44vw);
+  --person: 24vw;
   --floor: 24%;
 
   & > :first-child {
@@ -154,8 +181,8 @@
 @media (width >= 48rem) {
   .opening {
     --size: min(11vw, 22svh, 11rem);
-    --row: min(26vw, 25rem);
-    --person: 10vw;
+    --row: min(26vw, max(25rem, 100svh - 35rem));
+    --person: 11.7vw;
     --floor: 34%;
 
     & > :first-child {
@@ -164,13 +191,15 @@
   }
 }
 
-/* The team lined up from edge to edge on a black floor, the gorilla in the middle. */
+/* The team lined up from edge to edge on a black floor. What comes below starts a pixel early: where a pixel is 1.25 or
+   1.5 dots of the screen, a thin yellow line would show. */
 .line-up {
   display: flex;
   justify-content: center;
   align-items: flex-end;
-  gap: clamp(0.5rem, 1vw, 0.875rem);
+  gap: max(0.5rem, 1vw);
   height: var(--row);
+  margin-bottom: -1px;
   overflow: clip;
   background: linear-gradient(to top, var(--tc-ink) var(--floor), transparent 0);
 
@@ -182,27 +211,19 @@
   }
 }
 
-/* His head sticks out above the tile: only the sides and the bottom of the frame cut him off. */
-.line-up .gorilla {
-  width: calc(0.87 * var(--row));
-  height: 100%;
-  clip-path: inset(0 0 0 0 round 0 0 0.75rem 0.75rem);
+.opening + * {
+  position: relative;
+  margin-top: -1px;
+}
 
-  &::before {
-    content: "";
-    position: absolute;
-    inset: 30% 0 0;
-    border-radius: 0.75rem;
-    background: var(--tc-paper);
-  }
-
-  & img {
-    position: absolute;
-    right: -1%;
-    bottom: 0;
-    width: auto;
-    max-width: none;
-    height: 98%;
+/* On phones his eyes are right above the two short photos in the middle. On wider screens he is as tall as the opening. */
+.opening .mural {
+  --wide: 200vw;
+  top: calc(38% - 0.37 * var(--wide));
+  @media (width >= 48rem) {
+    --wide: min(100vw, 47rem + 1.6 * var(--row));
+    top: auto;
+    bottom: calc(-0.11 * var(--wide));
   }
 }
 
@@ -271,8 +292,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .line-up > :not(.gorilla),
-  .line-up .gorilla img {
+  .line-up > * {
     animation: step-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--wait, 0s) both;
   }
 

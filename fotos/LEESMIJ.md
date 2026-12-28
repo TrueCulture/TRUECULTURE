@@ -7,7 +7,7 @@ naam uit de lijst, dan verdwijnt de tekening op elke pagina waar die staat. Je k
 
 | Naam | Wat staat erop | Stand | Waar op de site |
 | --- | --- | --- | --- |
-| `portret-2.jpg` en `portret-5.jpg` | Een collega: hoofd en schouders | staand | Bovenaan de homepage, direct naast de gorilla. Ook bij het team op Over ons |
+| `portret-2.jpg`, `-4`, `-5` en `-6` | Vier collega's: hoofd en schouders | staand | Bovenaan de homepage, het eerste wat iemand ziet. Ook bij het team op Over ons |
 | `contact.jpg` | De collega die sollicitanten belt | staand | Naast het formulier en bij de vragen |
 | `gesprek.jpg` | Een gesprek op straat | liggend | Homepage, bij het rekenvoorbeeld |
 | `promotor.jpg` | Een gesprek op locatie, met het team erbij | liggend | De vacature Promotor op locatie |
@@ -29,7 +29,7 @@ De foto van een vacature staat op de homepage, op Vacatures en op de pagina van 
 | `training.jpg` | Een training | staand | Homepage en Zo werkt het |
 | `kennismaken.jpg` | Een gesprek met koffie | liggend | Homepage en Zo werkt het |
 | `solliciteren.jpg` | Iemand die op de telefoon solliciteert | liggend | Zo werkt het |
-| `portret-1.jpg`, `-3`, `-4`, `-6`, `-7` en `-8` | Meer collega's | staand | Naast de gorilla op een computer. 1 tot en met 7 ook bij het team op Over ons |
+| `portret-1.jpg`, `-3`, `-7` en `-8` | Meer collega's | staand | Bovenaan de homepage op een computer. 1, 3 en 7 ook bij het team op Over ons |
 
 ## Zo wordt het een goede foto
 

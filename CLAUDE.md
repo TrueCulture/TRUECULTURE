@@ -43,6 +43,10 @@ Het is inspiratie, geen kopie. Hun foto's, teksten en lettertype gebruiken we ni
   van een marker: geel op licht en op zwart, zwart op geel.
 - De pagina is gebroken wit, met zwarte vlakken van rand tot rand. Geel is voor de opening van de homepage, de oproep
   onderaan, de knoppen en de marker. Geen schaduw, gloed of verloop.
+- De gorilla hoort bij de achtergrond. Hij staat als een muurschildering in het geel van de opening, de oproep onderaan en
+  de pagina "bestaat niet": veel groter dan alles ervoor, in een donkerder en een lichter geel. Zet hem daar niet meer in
+  zwart-wit tussen de mensen. Zijn ogen blijven vrij: op een telefoon in een strook onder de kop, op een computer rechts
+  van de tekst. Het onderdeel heet `Mural`, de maten staan in `site.css`.
 - Wissel de breedtes af: tekst ongeveer 540 pixels, foto's tot 1200, een rij foto's van rand tot rand.
 - Een blok met een foto ernaast begint links, een blok over de hele breedte staat in het midden.
 - Alleen foto's, knoppen, invoervelden en het vlak van het formulier en de vragen hebben ronde hoeken. Tekst staat los op
@@ -54,9 +58,9 @@ Het is inspiratie, geen kopie. Hun foto's, teksten en lettertype gebruiken we ni
 
 ### Op de telefoon
 
-- Het eerste scherm telt: de kop, het team met de gorilla en de drie knoppen passen samen in beeld, ook met de balken van
-  de browser erbij. Controleer dat op 375×553 (iPhone SE), 360×660 (Galaxy S24), 393×659 (iPhone 15), 412×785 (Pixel 8)
-  en 440×763 (iPhone 16 Pro Max).
+- Het eerste scherm telt: de kop, de ogen van de gorilla, het team en de drie knoppen passen samen in beeld, ook met de
+  balken van de browser erbij. Controleer dat op 375×553 (iPhone SE), 360×660 (Galaxy S24), 393×659 (iPhone 15), 412×785
+  (Pixel 8) en 440×763 (iPhone 16 Pro Max).
 - Icoontjes naast tekst zijn 24 pixels (`textIcon`), in de vaste balk 28.
 - Wat je kunt aantikken is minstens 44 pixels hoog, een link midden in een zin ongeveer 40.
 - Van de intro bovenaan de homepage staan alleen de eerste zin (onder de kop) en de laatste (onder de knoppen) er. Het
@@ -82,13 +86,13 @@ Het is inspiratie, geen kopie. Hun foto's, teksten en lettertype gebruiken we ni
 ## Stand van zaken
 
 **Af, nog niet live** (branch `claude/sharp-cori-aijadp`)
-- Alle pagina's in het nieuwe ontwerp, met tekeningen op de plekken van de foto's. Het oude ontwerp en de eerste versie
-  met de gorilla boven de daken zijn opgeruimd.
+- Alle pagina's in het nieuwe ontwerp, met tekeningen op de plekken van de foto's. De eigenaar vindt deze richting goed.
+- Op verzoek van de eigenaar staat de gorilla nu groot in de gele achtergrond, in plaats van tussen de collega's.
 - Let op: in een andere sessie is ook een ontwerp voor de homepage gemaakt (branch `claude/wonderful-gates-c8kp5t`).
   De eigenaar kiest er één. De twee gaan niet samen.
 
 **Nog te doen**
-1. Akkoord van de eigenaar op dit ontwerp. Tot die tijd gaat er niets live.
+1. Akkoord van de eigenaar op de grote gorilla. Er gaat niets live zonder apart akkoord.
 2. Foto's van de eigenaar, en namen en functies voor het team op Over ons (`people` in `lib/cms/seed.ts`).
 3. `showMediaPlaceholders` op `false`, alles nog een keer bekijken op telefoon en computer, en dan pas live.
 4. Daarna: de foto's uit `fotos/` ook gebruiken in het plaatje bij een gedeelde vacature.

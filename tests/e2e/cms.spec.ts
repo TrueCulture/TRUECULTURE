@@ -1,4 +1,5 @@
 import { readdir, readFile } from "node:fs/promises";
+import { createServer } from "node:http";
 import path from "node:path";
 import { expect, test, type BrowserContext, type Page } from "@playwright/test";
 
@@ -332,6 +333,35 @@ test("every vacancy has its own page with Google job data and a share image, and
   await expect(application).toContainText("Promotor op locatie");
   await application.click();
   await expect(page.locator("dt", { hasText: "Vacature" }).locator("xpath=following-sibling::dd")).toHaveText("Promotor op locatie");
+});
+
+test("an application is mailed to the team, with the subject and source line the recruitment agent counts them by", async ({ baseURL }) => {
+  // On the live site this e-mail is the only way an application gets in: there is no database.
+  const mails: { text: string }[] = [];
+  const mailService = createServer(async (req, res) => {
+    mails.push(JSON.parse((await req.toArray()).join("")));
+    res.writeHead(200, { "content-type": "application/json" }).end('{"id":"test"}');
+  }).listen(Number(new URL(baseURL!).port) + 1, "127.0.0.1");
+
+  const { visitor, close } = await publicPage(page, "/solliciteren?vacature=promotor&utm_source=instagram");
+  await visitor.getByLabel("Naam", { exact: true }).fill("Noor Post");
+  await visitor.getByLabel("Telefoonnummer").fill("06 11223344");
+  await visitor.getByLabel("E-mailadres").fill("noor@example.nl");
+  await visitor.getByLabel("Woonplaats").fill("Leeuwarden");
+  await visitor.locator("label").filter({ hasText: "Fulltime" }).click();
+  await visitor.getByRole("button", { name: "Verstuur sollicitatie" }).click();
+  await expect(visitor.getByText("Gelukt!")).toBeVisible();
+  await close();
+  mailService.close();
+
+  expect(mails).toHaveLength(1);
+  expect(mails[0]).toMatchObject({
+    to: "sollicitaties@trueculture.test",
+    reply_to: "noor@example.nl",
+    subject: "Nieuwe sollicitatie: Noor Post (Leeuwarden), Promotor op locatie",
+  });
+  expect(mails[0].text).toContain("Telefoon: 06 11223344");
+  expect(mails[0].text).toContain("Herkomst: source=instagram");
 });
 
 test("a vacancy's address can change, the old address forwards, and two vacancies cannot share one", async ({ request }) => {

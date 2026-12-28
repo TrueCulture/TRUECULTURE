@@ -118,14 +118,23 @@ Het is inspiratie, geen kopie. Hun foto's, teksten en lettertype gebruiken we ni
 
 **Nog te doen**
 1. Foto's van de eigenaar, en namen en functies voor het team op Over ons (`people` in `lib/cms/seed.ts`).
-2. Sollicitaties vanzelf per mail ontvangen. Nu verstuurt de sollicitant zijn gegevens in de laatste stap zelf via WhatsApp
-   of mail ("Nog één tik"). Nodig in het Vercel-project `trueculture`: `RESEND_API_KEY` en `CONTACT_TO_EMAIL`.
+2. Sollicitaties vanzelf per mail ontvangen. De eigenaar gaf daar op 28 december 2026 akkoord voor. De code en
+   `CONTACT_TO_EMAIL` staan klaar, alleen `RESEND_API_KEY` ontbreekt nog in het Vercel-project `trueculture`. Die sleutel
+   maakt de eigenaar zelf. Tot dan verstuurt de sollicitant zijn gegevens in de laatste stap zelf ("Nog één tik"). Staat de
+   sleutel erin:
+   - Zet een nieuwe commit op `main`, want de sleutel werkt pas in een nieuwe versie.
+   - Verstuur op de live site een sollicitatie met een naam die met "Proef" begint en kijk of de mail binnenkomt. De
+     recruitment agent telt zo'n proef niet mee.
+   - Geen mail? Zonder eigen domein mailt Resend alleen naar het adres van het Resend-account zelf. Dat moet dus hetzelfde
+     adres zijn als `CONTACT_TO_EMAIL`.
 3. Als er video's van collega's zijn: eerst een database koppelen. Geschreven ervaringen kunnen ook zonder, in
    `seedTestimonials` in `lib/cms/seed.ts`.
 
 ## Techniek
 
 - De teksten staan in `lib/cms/seed.ts`. Er is geen database gekoppeld, dus het beheer (`/admin`) werkt nu niet.
+- De recruitment agent telt sollicitaties in het postvak. Laat in `app/actions/contact.ts` daarom het onderwerp "Nieuwe
+  sollicitatie: …" en de regel "Herkomst: …" zoals ze zijn.
 - Een pagina is een lijst blokken: velden in `lib/cms/blocks.ts`, weergave via `components/site/Sections.tsx`. De blokken
   staan in `home-blocks.tsx` en `page-blocks.tsx`, een vacature heeft een eigen opbouw in `VacancyView.tsx`.
 - De pagina's staan in `app/(site)`. Kleuren, koppen en de marker staan in `components/site/site.css`. Gewone regels

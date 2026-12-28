@@ -13,13 +13,17 @@ export async function sendEmail(input: { to: string; subject: string; text: stri
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) return { ok: false as const, error: "not-configured" };
   try {
-    const { error } = await new Resend(apiKey).emails.send({
-      from: emailFrom(),
-      to: input.to,
-      subject: input.subject,
-      text: input.text,
-      replyTo: input.replyTo,
-    });
+    const { error } = await new Resend(apiKey).emails.send(
+      {
+        from: emailFrom(),
+        to: input.to,
+        subject: input.subject,
+        text: input.text,
+        replyTo: input.replyTo,
+      },
+      // An applicant is waiting: without an answer in time the form offers to send the details by WhatsApp.
+      { signal: AbortSignal.timeout(8_000) },
+    );
     if (error) {
       console.error("[email] Resend error:", error);
       return { ok: false as const, error: "send-failed" };

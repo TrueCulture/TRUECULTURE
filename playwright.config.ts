@@ -25,7 +25,10 @@ export default defineConfig({
       DATABASE_URL: TEST_DB,
       ADMIN_SETUP_TOKEN: E2E_SETUP_TOKEN,
       SITE_URL: `http://localhost:${PORT}`,
-      RESEND_API_KEY: "",
+      // The application test plays the mail service, on the next port.
+      RESEND_API_KEY: "re_e2e",
+      RESEND_BASE_URL: `http://127.0.0.1:${PORT + 1}`,
+      CONTACT_TO_EMAIL: "sollicitaties@trueculture.test",
       BLOB_READ_WRITE_TOKEN: "",
     },
   },

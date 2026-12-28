@@ -20,18 +20,39 @@ Alles moet vooral goed werken op een telefoon. De eigenaar leest Nederlands.
 **Niet stukmaken:** alle bestaande adressen (vooral `/solliciteren` en `/vacatures/promotor`), het
 sollicitatieformulier, de knoppen voor WhatsApp en bellen, en de privacytekst.
 
-**Tekst**
-- Loondienst: vast uurloon plus provisie. Noem nooit een bedrag voor het uurloon.
-- Schrijf "€300+ per dag", zonder "is mogelijk".
-- Vermijd: salesbureau, sales, deur-aan-deur, in-store. Schrijf liever "op verschillende locaties".
-- De promotor werkt op verschillende locaties (winkelcentrum, straat, event), niet bij mensen thuis. Dat geldt ook voor
-  tekeningen en foto's. Schrijf over mensen enthousiast maken, niet over een "nee".
-- Geen "je zit nergens aan vast" of "zonder verplichtingen". Die zinnen zijn er bewust uit.
-- Verzin geen cijfers, reviews of klanten. Alleen feiten die al op de site staan of die de eigenaar geeft.
-
 **Niet meer terug laten komen:** kaarten om elke tekst, gele labels in hoofdletters, nummers 01 t/m 04, vinkjes,
 de vier functies dubbel, woorden die aan elkaar plakken in koppen, een lopende tekstband, een zwevende menubalk en
 een WhatsApp-knop die over tekst valt.
+
+## Tekst: de schrijfstijl van de nieuwe vacatures
+
+De eigenaar wil op de website dezelfde stijl en mindset als in de nieuwe vacatureteksten van de recruitment agent. Zijn
+feitenlijst (`content/feiten.md` in zijn repository) mag je lezen, niet veranderen.
+
+- Schrijf vanuit zin in het werk: mensen enthousiast maken, ze overtuigen en voor resultaat gaan. Nooit vanuit afwijzing,
+  dus niets over een "nee". Hoe je iemand overtuigt die eerst twijfelt, leer je in de training.
+- Kort en actief, in de je-vorm en in gewoon Nederlands. Doe geen beloftes en dring niet aan.
+- Wees eerlijk over het werk. Bij elke vacature staat dat je mensen aanspreekt en helpt om klant te worden.
+- Loondienst: "Je krijgt een vast uurloon, met provisie erbovenop. Wat je op een dag verdient, hangt af van je resultaat."
+  Noem provisie altijd samen met het vaste uurloon. Noem nooit een bedrag voor het uurloon, dat hangt af van je leeftijd.
+- Er zijn maar twee bedragen: "€300+ per dag", zonder "is mogelijk", en "bij 4 nieuwe klanten op een dag is dat
+  bijvoorbeeld €320". Of het uurloon in die €320 zit, is niet bekend. Zeg daar dus niets over.
+- Noem "vanaf 16 jaar" alleen met de reden erbij: jonger mag je volgens de wet maar beperkt werken.
+- Geen "je zit nergens aan vast" of "zonder verplichtingen". Die zinnen zijn er bewust uit.
+- Verzin geen cijfers, reviews of klanten. Alleen feiten die al op de site staan of die de eigenaar geeft. Schrijf dus
+  niets over reiskosten, het soort contract, de dag van uitbetaling, de grootte van het team of namen van opdrachtgevers.
+- De functies heten Promotor op locatie, Promotor in de stad, Promotor bij een stand en Teamleider. De adressen zijn
+  gebleven: `promotor`, `straatwerving`, `events-en-in-store` en `teamleider`.
+- De promotor werkt niet bij mensen thuis of aan de deur. Dat geldt ook voor tekeningen en foto's.
+
+| Niet | Liever |
+| --- | --- |
+| salesbureau, sales, verkoop, verkoper | marketingbureau, promotor |
+| field marketing, face-to-face, het veld in | gesprekken op locatie, met je team op pad |
+| deur-aan-deur, in-store, events, een rij plekken | op verschillende locaties, hooguit "bijvoorbeeld in een winkelcentrum" |
+| straatwerving, werven | mensen aanspreken en helpen om klant te worden |
+| targets | je doel |
+| (m/v/x) | Iedereen is welkom: vrouw, man of x. |
 
 ## Ontwerp: mensen eerst
 
@@ -63,8 +84,7 @@ Het is inspiratie, geen kopie. Hun foto's, teksten en lettertype gebruiken we ni
   (Pixel 8) en 440×763 (iPhone 16 Pro Max).
 - Icoontjes naast tekst zijn 24 pixels (`textIcon`), in de vaste balk 28.
 - Wat je kunt aantikken is minstens 44 pixels hoog, een link midden in een zin ongeveer 40.
-- Van de intro bovenaan de homepage staan alleen de eerste zin (onder de kop) en de laatste (onder de knoppen) er. Het
-  uurloon en de provisie staan in het blok daaronder.
+- Van de intro bovenaan de homepage staat de eerste zin onder de kop en de rest onder de knoppen.
 - De ruimte naast de tekst is `--edge`. Die houdt ook de camera vrij als iemand de telefoon op zijn kant houdt.
 
 ## Foto's en video's
@@ -76,27 +96,29 @@ Het is inspiratie, geen kopie. Hun foto's, teksten en lettertype gebruiken we ni
   `node -e "require('sharp')('in.jpg').rotate().resize({width:2400,withoutEnlargement:true}).jpeg({quality:82}).toFile('fotos/naam.jpg')"`.
   Kijk daarna op telefoon en computer of niemand half buiten beeld valt.
 - Geen stockfoto's of gemaakte mensen alsof het het team is. Wie herkenbaar op een foto staat, moet dat goed vinden.
-- Op de tekeningen staat nu "Foto volgt" en "Video volgt". **Voor het live gaat** moet `showMediaPlaceholders` in
-  `lib/cms/seed.ts` op `false`. Dan verdwijnen die meldingen, en ook wat alleen uit tekeningen bestaat: de werkfoto's en
-  de video's op de homepage, het team op Over ons en de video op Zo werkt het. De andere tekeningen blijven staan.
+- `showMediaPlaceholders` in `lib/cms/seed.ts` staat uit. Er staat dus nergens "Foto volgt", en blokken die alleen uit
+  tekeningen bestaan, zijn verborgen: de werkfoto's en de video's op de homepage, het team op Over ons en de video op Zo
+  werkt het. Ze verschijnen vanzelf bij de eerste echte foto of video.
 - Een video toevoegen kan alleen in het beheer, en dat heeft een database nodig.
-- Het plaatje bij een gedeelde vacature (`lib/og/vacancy-image.tsx`) toont de gorilla, of een foto uit het beheer. De
-  foto's uit `fotos/` gebruikt het nog niet.
+- Bij het delen in WhatsApp krijgt elke vacature een eigen plaatje (`lib/og/vacancy-image.tsx`), met de foto uit `fotos/`
+  of uit het beheer als die er is. De andere pagina's delen `public/brand/og-default.jpg`. Dat is een vast plaatje met de
+  kop van de homepage: verandert die kop, maak het dan opnieuw. Houd alles in het midden, want WhatsApp maakt het vierkant.
 
 ## Stand van zaken
 
 **Af, nog niet live** (branch `claude/sharp-cori-aijadp`)
-- Alle pagina's in het nieuwe ontwerp, met tekeningen op de plekken van de foto's. De eigenaar vindt deze richting goed.
-- Op verzoek van de eigenaar staat de gorilla nu groot in de gele achtergrond, in plaats van tussen de collega's.
-- Let op: in een andere sessie is ook een ontwerp voor de homepage gemaakt (branch `claude/wonderful-gates-c8kp5t`).
-  De eigenaar kiest er één. De twee gaan niet samen.
+- De hele site in het nieuwe ontwerp, voor telefoon en computer, met tekeningen op de plekken van de foto's. De eigenaar
+  heeft het ontwerp goedgekeurd, ook de grote gorilla in de gele achtergrond.
+- Alle teksten in de nieuwe schrijfstijl, behalve de privacytekst. Die is woord voor woord gelijk gebleven.
+- Let op: in een andere sessie is ook een ontwerp voor de homepage gemaakt (branch `claude/wonderful-gates-c8kp5t`). De
+  twee gaan niet samen. De eigenaar gaat verder met het ontwerp op deze branch.
 
 **Nog te doen**
-1. Akkoord van de eigenaar op de grote gorilla. Er gaat niets live zonder apart akkoord.
+1. Akkoord van de eigenaar om live te gaan. Er gaat niets live zonder apart akkoord.
 2. Foto's van de eigenaar, en namen en functies voor het team op Over ons (`people` in `lib/cms/seed.ts`).
-3. `showMediaPlaceholders` op `false`, alles nog een keer bekijken op telefoon en computer, en dan pas live.
-4. Daarna: de foto's uit `fotos/` ook gebruiken in het plaatje bij een gedeelde vacature.
-5. Als er video's van collega's zijn: eerst een database koppelen. Geschreven ervaringen kunnen ook zonder, in
+3. Sollicitaties vanzelf per mail ontvangen. Nu verstuurt de sollicitant zijn gegevens in de laatste stap zelf via WhatsApp
+   of mail ("Nog één tik"). Nodig in het Vercel-project `trueculture`: `RESEND_API_KEY` en `CONTACT_TO_EMAIL`.
+4. Als er video's van collega's zijn: eerst een database koppelen. Geschreven ervaringen kunnen ook zonder, in
    `seedTestimonials` in `lib/cms/seed.ts`.
 
 ## Techniek

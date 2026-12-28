@@ -1,11 +1,13 @@
 import "server-only";
-import { readFile } from "node:fs/promises";
+import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { ImageResponse } from "next/og";
 import sharp from "sharp";
 import { readMediaFile } from "@/lib/cms/media";
+import { serviceSlug } from "@/lib/cms/render";
 import type { Bundle, BundleService } from "@/lib/cms/types";
 import { employmentLabel, regionsText } from "@/lib/cms/vacancy";
+import { vacancyPlaces } from "@/lib/photo-places";
 
 export const shareImageSize = { width: 1200, height: 630 };
 
@@ -34,7 +36,8 @@ function loadAssets() {
       extrabold,
       narrow,
       wordmark: dataUri("image/png", wordmark),
-      gorilla: dataUri("image/svg+xml", gorilla),
+      // In the tints of the mural on the site: a deeper and a lighter yellow.
+      gorilla: dataUri("image/svg+xml", Buffer.from(gorilla.toString().replace('"#050505"', '"#ae5b00"').replace('"#fff"', '"#fffbaa"'))),
     }))
     .catch((error) => {
       assets = null;
@@ -43,12 +46,20 @@ function loadAssets() {
   return assets;
 }
 
+/** The photo in fotos/ that the vacancy's page shows. The path is written out here, so Next.js bundles the folder with the server code. */
+async function sitePhoto(service: BundleService) {
+  const folder = path.join(process.cwd(), "fotos");
+  const files = await readdir(folder).catch(() => []);
+  const file = files.find((name) => /\.(jpe?g|png|webp)$/.test(name) && path.parse(name).name === vacancyPlaces(serviceSlug(service)).photo);
+  return file ? readFile(path.join(folder, file)) : null;
+}
+
 /** The vacancy's photo, cut to the frame around its focal point. */
 async function photoOf(bundle: Bundle, service: BundleService) {
   const media = [service.seo.ogImage, service.image].map((id) => (id ? bundle.media[id] : null)).find((m) => m?.kind === "image");
-  if (!media) return null;
-  const source = await readMediaFile(media.url);
+  const source = media ? await readMediaFile(media.url) : await sitePhoto(service);
   if (!source) return null;
+  const { focalX, focalY } = media ?? { focalX: 50, focalY: 50 };
   try {
     const meta = await sharp(source).metadata();
     if (!meta.width || !meta.height) return null;
@@ -56,8 +67,8 @@ async function photoOf(bundle: Bundle, service: BundleService) {
     const width = Math.ceil(meta.width * scale);
     const height = Math.ceil(meta.height * scale);
     const clamp = (v: number, max: number) => Math.min(Math.max(Math.round(v), 0), max);
-    const left = clamp((width * media.focalX) / 100 - PHOTO.width / 2, width - PHOTO.width);
-    const top = clamp((height * media.focalY) / 100 - PHOTO.height / 2, height - PHOTO.height);
+    const left = clamp((width * focalX) / 100 - PHOTO.width / 2, width - PHOTO.width);
+    const top = clamp((height * focalY) / 100 - PHOTO.height / 2, height - PHOTO.height);
     const jpeg = await sharp(source)
       .rotate()
       .resize(width, height)
@@ -87,12 +98,11 @@ export async function vacancyShareImage(bundle: Bundle, service: BundleService) 
   return new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", position: "relative", backgroundColor: accent, color: onAccent, fontFamily: "Archivo", fontWeight: 600 }}>
-        {photo ? (
+        {/* eslint-disable-next-line @next/next/no-img-element -- drawn by the image generator, not shown in a page */}
+        <img src={gorilla} width={1130} height={865} alt="" style={{ position: "absolute", top: 40, right: -90, opacity: 0.2 }} />
+        {photo && (
           // eslint-disable-next-line @next/next/no-img-element -- drawn by the image generator, not shown in a page
           <img src={photo} {...PHOTO} alt="" style={{ position: "absolute", top: BAR + 34, right: EDGE, borderRadius: 24, transform: "rotate(2deg)" }} />
-        ) : (
-          // eslint-disable-next-line @next/next/no-img-element -- drawn by the image generator, not shown in a page
-          <img src={gorilla} width={720} height={551} alt="" style={{ position: "absolute", right: -10, bottom: -96 }} />
         )}
         <div style={{ position: "absolute", top: 0, left: 0, width: "100%", height: BAR, display: "flex", alignItems: "center", padding: `0 ${EDGE}px`, backgroundColor: ink }}>
           {/* eslint-disable-next-line @next/next/no-img-element -- drawn by the image generator, not shown in a page */}

@@ -1,4 +1,5 @@
-// The built-in website content in the CMS format: a recruitment funnel for new field marketers.
+// The built-in website content in the CMS format: a recruitment funnel for new promotors. How to write, and which words
+// to leave out, is in CLAUDE.md.
 // Used to fill an empty database and as a fallback while no database is configured. Databases filled
 // with an older version are brought up to date by a content migration (see drizzle/content).
 import { cta, pageLink } from "./fields";
@@ -54,60 +55,66 @@ const closing = (id: string) =>
   section(id, "closingCta", {
     title: "Zin om te",
     highlight: "beginnen?",
-    text: "Laat je nummer achter en we bellen je binnen 24 uur. Of bel of app ons direct op 06 42787443. Een cv is niet nodig.",
+    text: "Solliciteer in 2 minuten, zonder cv of motivatiebrief: dan bellen we je binnen 24 uur. Liever eerst een vraag stellen? App of bel ons op 06 42787443.",
     cta: applyFast,
   });
 
 // The questions candidates ask before they dare to apply, answered honestly.
 const faqItems = [
   {
-    question: "Heb ik ervaring nodig?",
+    question: "Wat voor werk is het precies?",
     answer:
-      "Nee. Je krijgt een training en je team helpt je op weg. Wat je wel meeneemt: energie, een open houding en zin om te leren.",
+      "Je werkt als promotor op locatie, dus niet in de online marketing. Je spreekt mensen aan, maakt ze enthousiast voor een product of dienst van een van onze opdrachtgevers en helpt ze om klant te worden. Je gaat altijd met je team op pad.",
   },
   {
     question: "Hoeveel kan ik verdienen?",
     answer:
-      "Je bent in loondienst en krijgt een vast uurloon, met daarbovenop provisie. Wat je verdient, hangt af van je resultaat. Bijvoorbeeld: bij 4 klanten op een dag zit je op €320. De hoogte van je uurloon hangt af van je leeftijd. Bel of app ons, dan vertellen we wat het voor jou is.",
+      "Je krijgt een vast uurloon, met provisie erbovenop. Wat je verdient, hangt af van je resultaat: bij 4 nieuwe klanten op een dag is dat bijvoorbeeld €320. Je vaste uurloon krijg je ook op een dag waarop je niks verkoopt. Hoe hoog het is, hangt af van je leeftijd. App of bel ons, dan vertellen we wat het voor jou is.",
   },
   {
-    question: "Wat voor werk is het precies?",
+    question: "Waar ga ik werken?",
     answer:
-      "Je bent promotor op locatie, dus geen online marketing. Je gaat met je team op pad, voert gesprekken met mensen, vertelt over een product of dienst van een van onze opdrachtgevers en helpt ze om klant te worden. Je werkt op steeds andere locaties, bijvoorbeeld in een winkelcentrum, op straat of op een event.",
+      "Op verschillende locaties in Groningen, Friesland en Drenthe, bijvoorbeeld in een winkelcentrum, en altijd met je team. We zijn gevestigd in Groningen. Op wat voor plekken je nog meer komt en waar je team verzamelt, vertellen we je in het eerste gesprek. Wil je het nu al weten? App of bel ons.",
+  },
+  {
+    question: "Wanneer werk ik?",
+    answer:
+      "In principe kun je elke dag werken, dus ook in het weekend, van 9.00 tot 15.00 uur. Avonddiensten zijn eventueel ook mogelijk. Laat ons weten hoeveel dagen per week je beschikbaar bent, dan kijken we samen wat past.",
+  },
+  {
+    question: "Kan ik dit als bijbaan doen?",
+    answer: "Ja, ook naast je studie of een andere baan. Het kan vanaf 1 à 2 dagen per week.",
+  },
+  {
+    question: "Heb ik ervaring nodig?",
+    answer:
+      "Nee. Je krijgt gratis training over gesprekken voeren en over het project waar je aan werkt. Wat je wel nodig hebt: energie, een open houding en zin om te leren.",
+  },
+  {
+    question: "Hoe word ik hier goed in?",
+    answer:
+      "Je krijgt gratis training en coaching van ervaren collega's. Je leert hoe je mensen enthousiast maakt en overtuigt, ook als ze eerst twijfelen. En je team houdt je scherp en gemotiveerd.",
+  },
+  {
+    question: "Hoe oud moet ik zijn?",
+    answer:
+      "In principe kun je vanaf 16 jaar bij ons beginnen. Jonger mag je volgens de wet maar beperkt werken. Tot je 18 bent, gelden er extra regels, vooral voor werktijden. Wat er voor jou kan, vertellen we je in het eerste gesprek.",
   },
   {
     question: "Voor welke opdrachtgevers werk ik?",
     answer: "We werken voor verschillende opdrachtgevers. Welke projecten er nu lopen, hoor je in het eerste gesprek.",
   },
   {
-    question: "Waar ga ik werken?",
-    answer:
-      "Op verschillende locaties in Groningen, Friesland en Drenthe, altijd samen met je team. We zijn gevestigd in Groningen.",
-  },
-  {
-    question: "Kan ik dit als bijbaan doen?",
-    answer:
-      "Ja, ook naast je studie of een andere baan. Geef in je sollicitatie aan hoeveel dagen per week je beschikbaar bent, dan kijken we samen wat past.",
-  },
-  {
-    question: "Hoe word ik hier goed in?",
-    answer:
-      "Je krijgt gratis training en coaching van ervaren collega's. Je leert hoe je mensen enthousiast maakt en overtuigt, ook als ze eerst twijfelen. Je team houdt je scherp en gemotiveerd, en elk gesprek maakt je beter.",
-  },
-  {
-    question: "Heb ik een cv nodig?",
-    answer: "Nee. Je naam, telefoonnummer, mailadres en woonplaats zijn genoeg. De rest bespreken we in het eerste gesprek.",
-  },
-  {
     question: "Hoe snel hoor ik iets?",
-    answer: "Binnen 24 uur bellen we je op het nummer dat je hebt opgegeven.",
+    answer:
+      "Zodra we je gegevens hebben, bellen we je binnen 24 uur, ook in het weekend. Dat geldt ook als je ze appt: je naam, je woonplaats en hoeveel dagen per week je kunt werken.",
   },
 ];
 
 const faq = (id: string, place = "contact") =>
   section(id, "faq", {
     title: "Goed om te weten",
-    text: `<p>Staat je vraag er niet tussen? Stel hem gerust in het eerste belletje. <a href="/solliciteren">Solliciteer direct</a>.</p>`,
+    text: `<p>Staat je vraag er niet tussen? App of bel ons gerust. Of <a href="/solliciteren">solliciteer direct</a> en stel hem in het eerste gesprek.</p>`,
     items: faqItems,
     place,
   });
@@ -120,26 +127,24 @@ export function seedPages(): SeedPage[] {
     slug: "",
     seo: seo(
       "Bijbaan of fulltime als promotor in Noord-Nederland | True Culture",
-      "Bijbaan of fulltime als promotor in Groningen, Friesland of Drenthe. €300+ per dag met vast uurloon en provisie, afhankelijk van je resultaat. Geen cv nodig.",
+      "€300+ per dag als promotor in Groningen, Friesland of Drenthe: een vast uurloon, met provisie erbovenop. Wat je verdient, hangt af van je resultaat.",
     ),
     sections: [
       section("home-hero", "hero", {
         eyebrow: "Vacatures in Groningen, Friesland en Drenthe",
         title: "€300+",
         highlight: "per dag",
-        intro: "Bijbaan of fulltime als promotor. Je krijgt een vast uurloon met daarbovenop provisie. Wat je verdient, hangt af van je resultaat.",
+        intro: "Bijbaan of fulltime als promotor. Je krijgt een vast uurloon, met provisie erbovenop. Wat je op een dag verdient, hangt af van je resultaat.",
         primaryCta: applyFast,
-        trustPoints: ["Geen cv of ervaring nodig", "We bellen binnen 24 uur"],
+        trustPoints: ["Geen cv of ervaring nodig", "We bellen je binnen 24 uur"],
       }),
       section("home-earnings", "earnings", {
         title: "Zo kom je aan",
         highlight: "€300+ per dag",
-        intro: "Je bent in loondienst. Je krijgt een vast uurloon en daarbovenop provisie. Haal je je targets, dan komen er bonussen bij.",
-        baseLabel: "Vast uurloon",
-        extraLabel: "provisie",
+        intro: "Worden er via jou mensen klant, dan krijg je daar provisie voor, boven op je vaste uurloon. Haal je je doel, dan komt er een bonus bij.",
         customers: 4,
         total: "€320",
-        note: "Dit is een voorbeeld. Wat je verdient, hangt af van je resultaat, en je uurloon hangt af van je leeftijd.",
+        note: "Wat je verdient, hangt af van je resultaat. Je vaste uurloon krijg je ook op een dag waarop je niks verkoopt. Hoe hoog het is, hangt af van je leeftijd.",
         chatLabel: "App je leeftijd, dan hoor je jouw uurloon",
         chatMessage: "Hoi! Ik ben … jaar. Wat wordt mijn uurloon?",
         place: "gesprek",
@@ -147,46 +152,46 @@ export function seedPages(): SeedPage[] {
       section("home-services", "servicesOverview", {
         title: "Met je team op pad",
         intro:
-          "Als promotor ga je in gesprek met mensen. Je vertelt over een product, dienst of organisatie van een van onze opdrachtgevers en helpt ze om klant te worden. Je werkt nooit alleen.",
+          "Je spreekt mensen aan, maakt ze enthousiast voor een product of dienst van een van onze opdrachtgevers en helpt ze om klant te worden. Je werkt nooit alleen.",
       }),
       section("home-photos", "photoStrip", {
         title: "Zo ziet het werk eruit",
-        intro: "Op verschillende locaties in Noord-Nederland, altijd samen met je team.",
+        intro: "Op verschillende locaties, altijd met je team.",
         photos: [
           { image: null, place: "werk-1", caption: "Op pad met je team" },
           { image: null, place: "werk-2", caption: "In gesprek op locatie" },
-          { image: null, place: "werk-3", caption: "Met een stand op een event" },
-          { image: null, place: "werk-4", caption: "Samen met het team na een werkdag" },
+          { image: null, place: "werk-3", caption: "Uitleg bij een stand" },
+          { image: null, place: "werk-4", caption: "Samen na een werkdag" },
         ],
       }),
       section("home-statement", "statement", {
-        text: "<p>Ervaring heb je niet nodig. Je krijgt <strong>veel gratis trainingen</strong>, vanaf je eerste dag. Je werkt in <strong>een gezellig team</strong>, met borrels en bedrijfsuitjes.</p>",
+        text: "<p>Vind je het leuk om <strong>mensen te overtuigen</strong> en ga je <strong>voor resultaat</strong>? Dan zit je hier goed. Je krijgt gratis training en een gezellig team, met borrels en bedrijfsuitjes.</p>",
         place: "training",
       }),
       section("home-steps", "steps", {
         title: "Zo ga je aan de slag",
         cta: cta("Zo werkt het", pageLink(P.zoWerktHet)),
         items: [
-          { title: "Solliciteer in 2 minuten", description: "Laat je naam, telefoonnummer en woonplaats achter. Een cv of motivatiebrief is niet nodig." },
-          { title: "We bellen je binnen 24 uur", description: "We vertellen hoe het werk eruitziet en wat je kunt verdienen, en beantwoorden al je vragen." },
-          { title: "Kennismaken", description: "We spreken af en kijken samen of het werk bij je past." },
-          { title: "Training en je eerste dag", description: "Je krijgt een training en gaat daarna samen met je team het veld in." },
+          { title: "Solliciteer, app of bel", description: "Solliciteren duurt 2 minuten en kan zonder cv. App of bel je ons? Noem dan je naam, je woonplaats en hoeveel dagen per week je kunt werken." },
+          { title: "Het eerste gesprek", description: "Zodra we je gegevens hebben, bellen we je binnen 24 uur, ook in het weekend. Je hoort hoe het werk eruitziet, op wat voor plekken je komt en wat je uurloon is." },
+          { title: "Kennismaken", description: "We spreken af en kijken samen of het werk en het team bij je passen." },
+          { title: "Je eerste dag", description: "Je begint met een training. Daarna ga je met je team op pad." },
         ],
         place: "kennismaken",
       }),
       section("home-videos", "videoStories", {
         title: "Hoor het van je collega's",
-        intro: "Collega's vertellen in een minuut hoe het werk echt is: wat ze doen, wat het oplevert en hoe het team is.",
+        intro: "Collega's vertellen in een minuut wat ze doen, wat het oplevert en hoe het team is.",
         items: [
           { video: null, poster: null, place: "video-1", name: "", role: "Promotor op locatie", quote: "", transcript: "" },
-          { video: null, poster: null, place: "video-2", name: "", role: "Straatwerving", quote: "", transcript: "" },
+          { video: null, poster: null, place: "video-2", name: "", role: "Promotor in de stad", quote: "", transcript: "" },
           { video: null, poster: null, place: "video-3", name: "", role: "Teamleider", quote: "", transcript: "" },
         ],
         background: "dark",
       }),
       section("home-testimonials", "testimonials", {
         title: "Dit zegt ons team",
-        intro: "Echte verhalen van collega's die je voorgingen.",
+        intro: "Collega's vertellen hoe het is om hier te werken.",
       }),
       faq("home-faq"),
       closing("home-closing"),
@@ -197,24 +202,24 @@ export function seedPages(): SeedPage[] {
     title: "Vacatures",
     slug: "vacatures",
     seo: seo(
-      "Vacatures promotor en field marketeer in Noord-Nederland",
-      "Bijbaan of fulltime als promotor op verschillende locaties in Groningen, Friesland en Drenthe. Vast uurloon plus provisie, geen ervaring nodig.",
+      "Vacatures promotor in Noord-Nederland",
+      "Bijbaan of fulltime als promotor op verschillende locaties in Groningen, Friesland en Drenthe. Vast uurloon met provisie erbovenop. Geen ervaring nodig.",
     ),
     sections: [
       section("vacatures-hero", "pageHero", {
-        title: "Kies jouw plek",
-        highlight: "in het veld",
+        title: "Kies wat",
+        highlight: "bij je past",
         intro:
-          "Op verschillende locaties in Groningen, Friesland en Drenthe. Overal werk je in een team, leer je mensen enthousiast maken en krijg je een vast uurloon met provisie.",
+          "Je gaat altijd met je team op pad, naar verschillende locaties in Groningen, Friesland en Drenthe. Je krijgt gratis training en een vast uurloon, met provisie erbovenop.",
       }),
       section("vacatures-list", "servicesDetailed", { pointsTitle: "Wat je doet", detailLabel: "Bekijk vacature" }),
       section("vacatures-usps", "valuesGrid", {
         title: "Waarom bij ons werken?",
         items: [
-          { title: "Vast uurloon plus provisie", text: "Je bent in loondienst. Boven op je uurloon krijg je provisie, en bonussen als je targets haalt. Wat je verdient, hangt af van je resultaat." },
-          { title: "Veel gratis trainingen", text: "Je leert alles over verkoop en gesprekken voeren, en krijgt onderweg tips van ervaren collega's." },
-          { title: "Een gezellig team", text: "Je gaat samen op pad, helpt elkaar en viert samen de successen, ook tijdens borrels en bedrijfsuitjes." },
-          { title: "Doorgroeien", text: "Haal je goede resultaten en help je graag anderen? Dan kun je doorgroeien naar teamleider." },
+          { title: "Een vast uurloon, met provisie erbovenop", text: "Je bent in loondienst. Je vaste uurloon krijg je ook op een dag waarop je niks verkoopt. Wat je daarbovenop verdient, hangt af van je resultaat. Haal je je doel, dan komt er een bonus bij." },
+          { title: "Gratis training en coaching", text: "Je leert hoe je een goed gesprek voert en mensen overtuigt, ook als ze eerst twijfelen. Onderweg krijg je tips van ervaren collega's." },
+          { title: "Een gezellig team", text: "Je gaat samen op pad, helpt elkaar en viert samen de successen. Ook met bedrijfsuitjes en borrels." },
+          { title: "Doorgroeimogelijkheden", text: "Haal je goede resultaten en help je graag anderen? Dan kun je doorgroeien naar teamleider." },
         ],
         secondaryCta: cta("Zo werkt het", pageLink(P.zoWerktHet)),
         primaryCta: applyNow,
@@ -229,43 +234,43 @@ export function seedPages(): SeedPage[] {
     slug: "zo-werkt-het",
     seo: seo(
       "Zo werkt solliciteren",
-      "Van sollicitatie tot eerste werkdag: zo werkt solliciteren bij True Culture Marketing. Geen cv nodig en binnen 24 uur een belletje.",
+      "Van sollicitatie tot eerste werkdag bij True Culture Marketing. Solliciteren duurt 2 minuten en kan zonder cv. Daarna bellen we je binnen 24 uur.",
     ),
     sections: [
       section("zo-werkt-het-hero", "pageHero", {
         title: "Van sollicitatie",
         highlight: "tot eerste werkdag",
         intro:
-          "Solliciteren bij True Culture is simpel. Geen cv en geen lange formulieren: binnen 24 uur heb je ons aan de lijn.",
+          "Solliciteren duurt 2 minuten en kan zonder cv. App of bel je ons liever? Dat kan ook.",
       }),
       section("zo-werkt-het-steps", "stepsDetailed", {
         resultLabel: "Voor jou",
         items: [
           {
-            title: "Solliciteer in 2 minuten",
+            title: "Solliciteer, app of bel",
             detail:
-              "Vul het korte formulier in met je naam, telefoonnummer, mailadres, woonplaats en beschikbaarheid. Een cv of motivatiebrief is niet nodig.",
-            outcome: "Je sollicitatie is binnen, zonder gedoe",
+              "Vul het korte formulier in. Een cv of motivatiebrief is niet nodig. App of bel je ons? Noem dan je naam, je woonplaats en hoeveel dagen per week je kunt werken.",
+            outcome: "In 2 minuten geregeld",
             place: "solliciteren",
           },
           {
-            title: "We bellen je binnen 24 uur",
+            title: "Het eerste gesprek",
             detail:
-              "We vertellen je hoe het werk eruitziet, hoe je verdient en welke projecten er lopen. Je kunt al je vragen stellen.",
+              "Zodra we je gegevens hebben, bellen we je binnen 24 uur, ook in het weekend. Je hoort hoe het werk eruitziet, op wat voor plekken je komt, wat je uurloon is en welke projecten er lopen.",
             outcome: "Je weet precies waar je aan begint",
             place: "contact",
           },
           {
-            title: "Kennismaking",
-            detail: "We spreken af om kennis te maken en kijken samen of het werk en het team bij je passen.",
-            outcome: "Een eerlijke keuze van twee kanten",
+            title: "Kennismaken",
+            detail: "We spreken af en kijken samen of het werk en het team bij je passen.",
+            outcome: "Je merkt of het klikt",
             place: "kennismaken",
           },
           {
-            title: "Training en je eerste dag",
+            title: "Je eerste dag",
             detail:
-              "Je krijgt een training over gesprekken voeren en over het project waar je aan werkt. Daarna ga je met je team het veld in.",
-            outcome: "Je eerste dag in het veld",
+              "Je begint met een training over gesprekken voeren en over het project waar je aan werkt. Daarna ga je met je team op pad.",
+            outcome: "Je begint goed voorbereid",
             place: "training",
           },
         ],
@@ -274,14 +279,14 @@ export function seedPages(): SeedPage[] {
         title: "Zo ziet je werkdag eruit",
         background: "dark",
         items: [
-          { title: "Samen van start", place: "werk-1", text: "Je begint de dag met je team. Je hoort waar jullie naartoe gaan en wat het plan voor vandaag is." },
-          { title: "In gesprek", place: "werk-2", text: "Je voert gesprekken op locatie en maakt mensen enthousiast voor het aanbod van onze opdrachtgever." },
-          { title: "Samen afsluiten", place: "werk-4", text: "Aan het eind van de dag kijk je met je team terug: wat ging goed, wat kan beter en wat heb je verdiend?" },
+          { title: "Samen van start", place: "werk-1", text: "Je begint de dag met je team. Je hoort waar jullie naartoe gaan en wat het plan is." },
+          { title: "In gesprek", place: "werk-2", text: "Je spreekt mensen aan en maakt een praatje. Je vertelt over het aanbod, maakt ze enthousiast en helpt ze om klant te worden." },
+          { title: "Samen afsluiten", place: "werk-4", text: "Aan het eind kijk je met je team terug: wat ging goed, wat kan beter en wat heb je verdiend? En natuurlijk een lekker drankje!" },
         ],
       }),
       section("zo-werkt-het-video", "imageText", {
-        title: "Een werkdag in het veld",
-        body: "<p>Hoe ziet een dag in het veld er echt uit? In deze video neemt een collega je mee: van de start met het team tot het afsluiten aan het eind van de dag.</p>",
+        title: "Een dag mee met het team",
+        body: "<p>Hoe ziet een werkdag eruit? In deze video neemt een collega je mee: van de start met het team tot het drankje aan het eind van de dag.</p>",
         image: null,
         video: null,
         poster: null,
@@ -300,21 +305,21 @@ export function seedPages(): SeedPage[] {
     slug: "over-ons",
     seo: seo(
       "Over ons",
-      "True Culture Marketing is een face-to-face field marketingbureau in Noord-Nederland. We werven klanten voor verschillende opdrachtgevers, met een team waarin cultuur voorop staat.",
+      "True Culture Marketing is een marketingbureau uit Groningen. Met ons team van promotors gaan we op pad in heel Noord-Nederland. Cultuur staat voorop.",
     ),
     sections: [
       section("over-hero", "pageHero", {
         title: "De naam zegt het al:",
         highlight: "cultuur voorop.",
         intro:
-          "True Culture Marketing is een face-to-face field marketingbureau uit Noord-Nederland. We werven klanten voor verschillende opdrachtgevers, met een team dat elkaar scherp houdt en elkaars successen viert.",
+          "We zijn een marketingbureau uit Groningen. Met ons team van promotors gaan we op pad in het hele noorden, voor verschillende opdrachtgevers. We houden elkaar scherp en vieren elkaars successen.",
         place: "team",
       }),
       section("over-story", "storySplit", {
         title: "Gebouwd op mensen",
         body:
-          "<p>Field marketing draait om gesprekken. Een goed gesprek voer je alleen als je energie hebt, als je weet waar je over praat en als je je gesteund voelt door je team.</p>" +
-          "<p>Daarom investeren we in onze mensen: in training, in coaching en in een sfeer waarin je jezelf kunt zijn. Wie hard werkt, verdient bij ons goed en krijgt de ruimte om door te groeien.</p>",
+          "<p>Ons werk draait om gesprekken: je maakt mensen enthousiast en overtuigt ze. Dat lukt het best als je energie hebt, als je weet waar je over praat en als je je gesteund voelt door je team.</p>" +
+          "<p>Daarom investeren we in onze mensen: in training, in coaching en in een sfeer waarin je jezelf kunt zijn. Ga je voor resultaat en help je graag anderen? Dan kun je bij ons doorgroeien.</p>",
         place: "werk-1",
       }),
       section("over-values", "valuesGrid", {
@@ -322,7 +327,7 @@ export function seedPages(): SeedPage[] {
         items: [
           { title: "Eerlijk", text: "We zijn eerlijk tegen de mensen die we spreken en tegen elkaar. Geen mooie praatjes, wel duidelijke afspraken." },
           { title: "Samen", text: "Je staat er nooit alleen voor. We gaan samen op pad, helpen elkaar en vieren samen de successen." },
-          { title: "Groei", text: "Iedereen begint ergens. Met training en coaching word je elke week beter, en wie wil, kan doorgroeien." },
+          { title: "Groei", text: "Iedereen begint ergens. Daarom krijg je training en coaching. En haal je goede resultaten, dan kun je doorgroeien." },
           { title: "Plezier", text: "Hard werken mag leuk zijn. Een goede sfeer in het team is de basis van alles wat we doen." },
         ],
         place: "werk-2",
@@ -344,26 +349,26 @@ export function seedPages(): SeedPage[] {
     slug: "solliciteren",
     seo: seo(
       "Solliciteer in 2 minuten",
-      "Solliciteer voor een bijbaan of fulltime baan als field marketeer bij True Culture Marketing. Geen cv nodig: vul je gegevens in en we bellen je binnen 24 uur.",
+      "Solliciteer als promotor bij True Culture Marketing, als bijbaan of fulltime. Het duurt 2 minuten en kan zonder cv. Daarna bellen we je binnen 24 uur.",
     ),
     sections: [
       section("solliciteren-hero", "contactHero", {
         title: "Solliciteer in",
         highlight: "2 minuten",
         intro:
-          "Laat je gegevens achter en we bellen je binnen 24 uur. In dat gesprek hoor je alles over het werk en wat je kunt verdienen.",
-        bullets: ["Geen cv of motivatiebrief nodig", "Geen ervaring nodig", "Binnen 24 uur een belletje"],
+          "Vul je gegevens in, dan bellen we je binnen 24 uur. Je hoort hoe het werk eruitziet en wat je uurloon is.",
+        bullets: ["Geen cv of motivatiebrief nodig", "Geen ervaring nodig: je krijgt gratis training", "Als bijbaan of fulltime"],
         whatsappLabel: "Eerst een vraag? App ons",
         formTitle: "Jouw gegevens",
-        formIntro: "Het duurt maar 2 minuten.",
+        formIntro: "Een cv is niet nodig.",
         place: "contact",
       }),
       section("solliciteren-next", "numberedCards", {
         title: "Zo gaat het verder",
         items: [
-          { title: "We bellen je binnen 24 uur", text: "Houd je telefoon bij de hand. We vertellen je alles over het werk en beantwoorden je vragen." },
-          { title: "Kennismaking", text: "We spreken af en kijken samen of het werk bij je past." },
-          { title: "Training en je eerste dag", text: "Je krijgt een training en gaat met je team het veld in." },
+          { title: "Het eerste gesprek", text: "We bellen je binnen 24 uur, ook in het weekend. Houd je telefoon bij de hand en stel al je vragen." },
+          { title: "Kennismaken", text: "We spreken af en kijken samen of het werk en het team bij je passen." },
+          { title: "Je eerste dag", text: "Je begint met een training. Daarna ga je met je team op pad." },
         ],
       }),
       // Without a photo: the same one is next to the form already.
@@ -428,86 +433,120 @@ type Role = Pick<
 >;
 
 const fieldOffer = [
-  "Vast uurloon met daarbovenop provisie",
-  "Veel gratis trainingen, vanaf je eerste dag",
-  "Een gezellig team, met borrels en bedrijfsuitjes",
-  "Bonussen bij behaalde targets en kans om door te groeien",
+  "Een baan in loondienst, als bijbaan of fulltime",
+  "Een vast uurloon, met provisie erbovenop",
+  "Een bonus als je je doel haalt",
+  "Gratis training en coaching van ervaren collega's",
+  "Een gezellig team, met bedrijfsuitjes en borrels",
+  "Doorgroeimogelijkheden",
 ];
+
+// An age limit has to come with its reason.
+const fieldRequirements = [
+  "Je spreekt goed Nederlands",
+  "In principe ben je 16 jaar of ouder: jonger mag je volgens de wet maar beperkt werken",
+  "Geen ervaring of cv nodig",
+];
+
+const firstCall =
+  "In het eerste gesprek vertellen we je op wat voor plekken je nog meer komt en welke projecten er nu lopen.\n\nIedereen is welkom: vrouw, man of x.";
 
 const roles: Role[] = [
   {
     title: "Promotor op locatie",
     anchor: "promotor",
     jobTitle: "Promotor op locatie",
-    short: "Je gaat met je team naar verschillende locaties en vertelt over het aanbod van onze opdrachtgever.",
-    description:
-      "Als promotor op locatie ga je met je team op pad, elke dag op een andere plek in Noord-Nederland. Je spreekt mensen aan, maakt een praatje en vertelt over een product, dienst of organisatie van een van onze opdrachtgevers. Je leert snel contact maken en mensen eerlijk informeren, zodat ze zelf een goede keuze maken.",
-    points: ["Gesprekken voeren op verschillende locaties", "Met je team op pad in Noord-Nederland", "Mensen helpen om klant te worden"],
+    short: "Elke dag een andere plek. Je begint een praatje en maakt mensen enthousiast.",
+    description: [
+      "Als promotor ga je met je team op pad naar verschillende locaties, bijvoorbeeld een winkelcentrum. Je spreekt mensen aan, maakt ze enthousiast voor een product of dienst van een van onze opdrachtgevers en helpt ze om klant te worden.",
+      "Vind je het leuk om mensen te overtuigen en ga je voor resultaat? Dan zit je hier goed. Je krijgt gratis training en coaching, en je werkt nooit alleen.",
+      firstCall,
+    ].join("\n\n"),
+    points: [
+      "Met je team op pad naar verschillende locaties",
+      "Mensen aanspreken en enthousiast maken",
+      "Vertellen over het aanbod van een van onze opdrachtgevers en vragen beantwoorden",
+      "Mensen overtuigen en helpen om klant te worden",
+    ],
     requirements: [
       "Energie, een open houding en zin om te leren",
-      "Je vindt het leuk om met mensen in gesprek te gaan",
-      "Je spreekt goed Nederlands",
-      "Geen ervaring of cv nodig",
+      "Je durft mensen aan te spreken en vindt het leuk om ze te overtuigen",
+      "Je gaat voor resultaat",
+      ...fieldRequirements,
     ],
     offer: fieldOffer,
     payText: "Vast uurloon plus provisie",
     videoCaption: "Een collega over het werk op locatie",
   },
   {
-    title: "Straatwerving",
+    title: "Promotor in de stad",
     anchor: "straatwerving",
-    jobTitle: "Promotor straatwerving",
-    short: "In winkelstraten, winkelcentra en op stations spreek je voorbijgangers aan. Elke dag een andere plek.",
-    description:
-      "Bij straatwerving sta je op drukke plekken: in winkelstraten, in winkelcentra of op stations. Je spreekt voorbijgangers aan, maakt ze nieuwsgierig en vertelt over het aanbod van onze opdrachtgever. Je werkt met een team om je heen en elke dag ziet er weer anders uit.",
-    points: ["Voorbijgangers aanspreken en enthousiast maken", "Steeds wisselende locaties", "Mensen helpen om klant te worden"],
+    jobTitle: "Promotor in de stad",
+    short: "Je spreekt voorbijgangers aan, maakt ze nieuwsgierig en helpt ze om klant te worden.",
+    description: [
+      "Je staat met je team op drukke plekken in de stad, bijvoorbeeld in een winkelcentrum. Je spreekt voorbijgangers aan, maakt ze enthousiast voor een product of dienst van een van onze opdrachtgevers en helpt ze om klant te worden. Elke dag kom je op een andere plek.",
+      "Stap je makkelijk op mensen af en ga je voor resultaat? Dan zit je hier goed. Hoe je ze overtuigt, leer je in onze gratis training. En je werkt nooit alleen.",
+      firstCall,
+    ].join("\n\n"),
+    points: [
+      "Met je team naar drukke plekken in de stad",
+      "Voorbijgangers aanspreken en enthousiast maken",
+      "Vertellen over het aanbod van een van onze opdrachtgevers",
+      "Mensen overtuigen en helpen om klant te worden",
+    ],
     requirements: [
-      "Je durft voorbijgangers aan te spreken",
-      "Je bent gemotiveerd en gaat voor resultaat",
       "Energie, een open houding en zin om te leren",
-      "Geen ervaring of cv nodig",
+      "Je durft voorbijgangers aan te spreken en vindt het leuk om ze te overtuigen",
+      "Je gaat voor resultaat",
+      ...fieldRequirements,
     ],
     offer: fieldOffer,
     payText: "Vast uurloon plus provisie",
-    videoCaption: "Een collega over straatwerving",
+    videoCaption: "Een collega over het werk in de stad",
   },
   {
-    title: "Events",
+    title: "Promotor bij een stand",
     anchor: "events-en-in-store",
-    jobTitle: "Promotor events",
-    short: "Op evenementen, beurzen en in winkels sta je met een stand en vertel je bezoekers over het aanbod.",
-    description:
-      "Op evenementen, beurzen en in winkels sta je met een stand van een van onze opdrachtgevers. Bezoekers komen naar je toe of jij stapt op ze af. Je geeft uitleg, beantwoordt vragen en helpt mensen om klant te worden. Ideaal als je houdt van drukte en afwisseling.",
-    points: ["Bezoekers ontvangen bij een stand", "Werken op evenementen en in winkels", "Mensen helpen om klant te worden"],
+    jobTitle: "Promotor bij een stand",
+    short: "Je ontvangt mensen bij een stand, geeft uitleg en beantwoordt hun vragen.",
+    description: [
+      "Je staat met je team bij een stand, steeds op een andere locatie. Mensen komen naar je toe, of jij stapt op ze af. Je maakt ze enthousiast voor een product of dienst van een van onze opdrachtgevers, beantwoordt hun vragen en helpt ze om klant te worden.",
+      "Hou je van drukte en afwisseling, en vind je het leuk om mensen te overtuigen? Dan zit je hier goed. Je krijgt gratis training en coaching, en je werkt nooit alleen.",
+      firstCall,
+    ].join("\n\n"),
+    points: [
+      "Mensen ontvangen bij een stand",
+      "Uitleg geven over het aanbod van een van onze opdrachtgevers",
+      "Vragen beantwoorden en mensen enthousiast maken",
+      "Mensen overtuigen en helpen om klant te worden",
+    ],
     requirements: [
-      "Je houdt van drukte en afwisseling",
-      "Je geeft graag uitleg en beantwoordt vragen",
       "Energie, een open houding en zin om te leren",
-      "Geen ervaring of cv nodig",
+      "Je houdt van drukte en afwisseling",
+      "Je geeft graag uitleg en vindt het leuk om mensen te overtuigen",
+      ...fieldRequirements,
     ],
     offer: fieldOffer,
     payText: "Vast uurloon plus provisie",
-    videoCaption: "Een collega over events",
+    videoCaption: "Een collega over het werk bij een stand",
   },
   {
     title: "Teamleider",
     anchor: "teamleider",
-    jobTitle: "Teamleider field marketing",
-    short: "Haal je mooie resultaten en help je graag anderen? Dan kun je doorgroeien naar teamleider.",
-    description:
-      "Ben je een tijd bij ons en haal je goede resultaten? Dan kun je doorgroeien naar teamleider. Je coacht je eigen team, helpt nieuwe collega's op weg en zorgt dat iedereen gemotiveerd het veld in gaat. Zo bouw je ervaring op in leidinggeven die je de rest van je carrière meeneemt.",
-    points: ["Je eigen team coachen", "Nieuwe collega's inwerken", "Ervaring opdoen in leidinggeven"],
+    jobTitle: "Teamleider",
+    short: "Haal je goede resultaten en help je graag anderen? Dan kun je doorgroeien naar teamleider.",
+    description: [
+      "Ben je een tijd bij ons en haal je goede resultaten? Dan kun je doorgroeien naar teamleider. Je coacht je eigen team, helpt nieuwe collega's op weg en zorgt dat iedereen met zin op pad gaat.",
+      "Werk je nog niet bij ons? Dan begin je als promotor.",
+    ].join("\n\n"),
+    points: ["Je eigen team coachen", "Nieuwe collega's inwerken", "Zorgen dat iedereen met zin op pad gaat"],
     requirements: [
       "Je werkt al een tijd bij ons en haalt goede resultaten",
       "Je helpt graag anderen om beter te worden",
       "Je bent een voorbeeld voor je team",
     ],
-    offer: [
-      "Je eigen team en meer verantwoordelijkheid",
-      "Ervaring in leidinggeven die je de rest van je carrière meeneemt",
-      "Een gezellig team, met borrels en bedrijfsuitjes",
-    ],
-    payText: "Bespreken we in het eerste gesprek",
+    offer: ["Je eigen team en meer verantwoordelijkheid", "Ervaring in leidinggeven", "Een gezellig team, met bedrijfsuitjes en borrels"],
+    payText: "Loon in overleg",
     videoCaption: "Een teamleider over het werk",
   },
 ];
@@ -535,7 +574,7 @@ export function seedServices(): { id: string; doc: ServiceDoc }[] {
       video: null,
       videoPoster: null,
       cta: applyNow,
-      seo: seo("", ""),
+      seo: seo("", role.anchor === "teamleider" ? "" : `${role.short} Vast uurloon met provisie erbovenop. Geen cv of ervaring nodig.`),
     },
   }));
 }
@@ -554,20 +593,20 @@ export function seedSettings(): Settings {
     siteUrl: "",
     titleSuffix: "| True Culture Marketing",
     defaultDescription:
-      "€300+ per dag als promotor in Noord-Nederland: vast uurloon plus provisie, afhankelijk van je resultaat. Geen cv nodig, binnen 24 uur een belletje.",
+      "€300+ per dag als promotor in Noord-Nederland: een vast uurloon, met provisie erbovenop. Wat je verdient, hangt af van je resultaat. Geen cv nodig.",
     ogImage: null,
     allowIndexing: true,
-    // On while the new design waits for photos and videos: every drawing says what should take its place.
-    // Off before it goes live: applicants should not see what is still missing.
-    showMediaPlaceholders: true,
+    // Off, so applicants do not see what is still missing: a drawing stands there without a note, and rows with nothing
+    // but drawings stay away. A photo in fotos/ shows up by itself.
+    showMediaPlaceholders: false,
     company: { legalName: "", kvk: "", vat: "", address: "" },
     contact: {
       email: "info@trueculture.nl",
       phone: "+31 6 42787443",
       whatsapp: "+31 6 42787443",
-      whatsappMessage: "Hoi! Ik zou graag wat meer willen weten over jullie bedrijf.",
-      whatsappVacancyMessage: "Hoi! Ik zou graag wat meer willen weten over de vacature {vacature}.",
-      whatsappLabel: "Chat direct met ons",
+      whatsappMessage: "Hoi! Ik wil graag meer weten over werken bij True Culture.",
+      whatsappVacancyMessage: "Hoi! Ik wil graag meer weten over de vacature {vacature}.",
+      whatsappLabel: "App ons",
     },
     socials: [],
   };
@@ -590,7 +629,7 @@ export function seedNavigation(): Navigation {
 export function seedFooter(): Footer {
   const link = (label: string, pageId: string) => ({ label, link: pageLink(pageId), visible: true });
   return {
-    text: "Face-to-face field marketing in Groningen, Friesland en Drenthe. We werven klanten voor verschillende opdrachtgevers.",
+    text: "Marketingbureau uit Groningen. Met ons team van promotors gaan we op pad in heel Noord-Nederland.",
     links: [
       link("Home", P.home),
       link("Vacatures", P.vacatures),
@@ -631,7 +670,7 @@ export function seedForms(): FormsConfig {
     availabilityOptions: ["1 à 2 dagen per week", "3 à 4 dagen per week", "Fulltime", "Weet ik nog niet"],
     messages: {
       successTitle: "Gelukt!",
-      success: "Je sollicitatie is binnen. Binnen 24 uur bellen we je op het nummer dat je hebt opgegeven. Houd je telefoon bij de hand!",
+      success: "Je sollicitatie is binnen. We bellen je binnen 24 uur, ook in het weekend. Houd je telefoon bij de hand!",
       invalid: "Controleer de gemarkeerde velden.",
       nameError: "Vul je naam in.",
       phoneError: "Vul een geldig telefoonnummer in, bijv. 06 12345678.",

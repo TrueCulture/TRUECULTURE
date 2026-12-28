@@ -47,8 +47,7 @@ export function Hero({ data, ctx }: BlockProps) {
   const [title, highlight] = [str(data.title), str(data.highlight)];
   const apply = data.primaryCta as CtaValue;
   const promises = list<string>(data.trustPoints).filter(Boolean);
-  // The first sentence is part of the headline and the last one stands below the buttons. What is in between, the
-  // hourly wage and the commission, is what the next section is about.
+  // The first sentence is part of the headline, the rest stands below the buttons.
   const sentences = str(data.intro).split(/(?<=[.!?])\s+/).filter(Boolean);
   return (
     <section className="opening on-accent on-mural flex flex-col text-center" style={{ "--letters": Math.max(title.length, highlight.length, 1) } as CSSProperties}>
@@ -63,7 +62,7 @@ export function Hero({ data, ctx }: BlockProps) {
       <LineUp ctx={ctx} />
       <div className="px-(--edge) pt-3 max-md:on-ink md:pt-8 md:pb-9">
         <Actions ctx={ctx} label={apply?.label} href={ctx.href(apply?.link)} />
-        <div className="mt-6 md:mt-5 md:flex md:justify-center md:gap-2">
+        <div className="mt-6 md:mt-5">
           {promises.length > 0 && (
             <p className="font-semibold max-md:text-lg/7">
               {promises.map((promise) => (
@@ -73,7 +72,7 @@ export function Hero({ data, ctx }: BlockProps) {
               ))}
             </p>
           )}
-          {sentences.length > 1 && <p className="text-(--soft) max-md:mt-2">{sentences.at(-1)}</p>}
+          {sentences.length > 1 && <p className="text-balance text-(--soft) max-md:mt-2">{sentences.slice(1).join(" ")}</p>}
         </div>
       </div>
     </section>
@@ -92,21 +91,22 @@ export function Earnings({ data, ctx }: BlockProps) {
         </div>
         <div className="relative mt-9 lg:mt-14">
           <Photo ctx={ctx} image={data.image} place={str(data.place)} sizes="(min-width: 1312px) 1200px, 100vw" className="aspect-[4/3] rounded-photo max-md:[&>p]:top-2.5 max-md:[&>p]:bottom-auto md:aspect-[2/1]" />
-          {/* The sum on a slip of paper that lies on the photo. On phones it covers the bottom, and the note with it. */}
+          {/* A day's work, noted on a slip of paper that lies on the photo. On phones it covers the bottom, and the note with it. */}
           <div className="relative mx-auto -mt-20 w-[18rem] -rotate-2 bg-paper p-6 pt-5 text-ink md:absolute md:right-[7%] md:-bottom-14 md:mt-0 md:w-88 md:p-8 md:pt-7">
-            <p className="head-3">{str(data.baseLabel)}</p>
-            <div className="mt-1 flex items-end justify-between gap-4 border-b-3 border-ink pb-4">
-              <p className="head-3">+ {str(data.extraLabel)}</p>
+            <div className="flex items-end justify-between gap-4 border-b-3 border-ink pb-4">
+              <p className="text-lg/6 font-bold md:text-xl/7">
+                {customers} nieuwe {customers === 1 ? "klant" : "klanten"} <br />
+                op een dag
+              </p>
               <Tally count={customers} />
             </div>
             <p className="mt-4 text-[4.75rem]/[0.9] font-extrabold tracking-[-0.045em] md:text-8xl/[0.9]">{str(data.total)}</p>
-            <p className="mt-2 font-semibold">
-              op een dag met {customers} {customers === 1 ? "klant" : "klanten"}
-            </p>
+            <p className="mt-2 font-semibold">Een voorbeeld</p>
           </div>
         </div>
-        <div className="mx-auto mt-8 max-w-[34rem] text-center md:mx-0 md:mt-10 md:text-left">
-          <p className="text-(--soft)">{str(data.note)}</p>
+        {/* Next to the slip, which hangs over the edge of the photo. */}
+        <div className="mx-auto mt-8 max-w-[34rem] text-center md:mx-0 md:mt-10 md:max-w-[min(34rem,93%-24rem)] md:text-left">
+          <p className="text-(--soft) max-md:text-balance">{str(data.note)}</p>
           {chat && (
             <SmartLink href={chat} className={`${textLink} mt-3`}>
               <WhatsAppIcon className={textIcon} />
@@ -171,9 +171,10 @@ export function VacancyTile({ service, ctx }: { service: RenderCtx["bundle"]["se
   );
 }
 
-// On phones a row to swipe through, from edge to edge; the next one peeks in at the side.
-export const swipe = "flex snap-x snap-mandatory scroll-px-(--edge) gap-4 overflow-x-auto px-(--edge) py-3 [scrollbar-width:none] md:snap-none md:overflow-visible md:py-0";
-export const swipeItem = "w-[76vw] max-w-80 shrink-0 snap-start md:w-auto md:max-w-none md:shrink";
+// On phones a row to swipe through, from edge to edge; the next one peeks in at the side. One alone stands in the middle.
+export const swipe =
+  "flex snap-x snap-mandatory scroll-px-(--edge) gap-4 overflow-x-auto px-(--edge) py-3 [scrollbar-width:none] max-md:*:only:mx-auto md:snap-none md:overflow-visible md:py-0";
+export const swipeItem = "w-[76vw] shrink-0 snap-start max-md:max-w-80 md:w-auto md:shrink";
 
 const tilts = ["-rotate-2", "rotate-[1.5deg]", "-rotate-1", "rotate-2"];
 
@@ -190,9 +191,9 @@ export function Photos({ data, ctx, joined }: BlockProps) {
         <Heading title={str(data.title)} />
         {str(data.intro) && <p className="lead mx-auto mt-4 max-w-[34rem] text-(--soft) lg:mt-6">{str(data.intro)}</p>}
       </div>
-      <ul className={`${swipe} mt-7 md:mt-14 md:grid md:auto-cols-fr md:grid-flow-col md:gap-5 md:px-3 lg:mt-20`}>
+      <ul className={`${swipe} mt-7 md:mt-14 md:justify-center md:gap-5 md:px-3 lg:mt-20`}>
         {shownPhotos(data, ctx).map((photo, i) => (
-          <li key={i} className={`${swipeItem} ${tilts[i % tilts.length]} ${i % 2 ? "md:mt-10" : ""}`}>
+          <li key={i} className={`${swipeItem} md:max-w-[25vw] md:flex-1 ${tilts[i % tilts.length]} ${i % 2 ? "md:mt-10" : ""}`}>
             <Photo ctx={ctx} image={photo.image} place={str(photo.place)} sizes="(min-width: 768px) 25vw, 76vw" className="aspect-[4/5] rounded-photo" note="short" />
             {str(photo.caption) && <p className="mt-3 text-center font-semibold">{str(photo.caption)}</p>}
           </li>

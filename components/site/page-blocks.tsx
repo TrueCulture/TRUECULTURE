@@ -174,7 +174,7 @@ export function Team({ data, ctx, joined }: BlockProps) {
       <div className={wrap}>
         <Heading title={str(data.title)} className="head-2 text-center" />
         {str(data.intro) && <p className="lead mx-auto mt-4 max-w-[34rem] text-center text-(--soft) lg:mt-6">{str(data.intro)}</p>}
-        <ul className="mt-8 grid grid-cols-2 gap-x-3 gap-y-6 md:grid-cols-4 md:gap-x-6 md:gap-y-10 lg:mt-14">
+        <ul className="mt-8 flex flex-wrap justify-center gap-x-3 gap-y-6 *:w-[calc(50%-0.375rem)] md:gap-x-6 md:gap-y-10 md:*:w-[calc(25%-1.125rem)] lg:mt-14">
           {shownPeople(data, ctx).map((p, i) => (
             <li key={i}>
               <Photo ctx={ctx} image={p.image} place={str(p.place)} sizes="(min-width: 768px) 25vw, 50vw" className={tile} note="icon" decorative={Boolean(p.name)} />
@@ -329,7 +329,7 @@ export function ContactHero({ data, ctx, first }: BlockProps) {
           </div>
         </div>
         {/* The one who calls you back, for people who would rather ask something first. */}
-        <div className="mt-9 flex items-center gap-5 lg:mt-10 lg:gap-7">
+        <div className="mt-9 flex items-center gap-5 lg:mt-12 lg:gap-7 lg:self-start">
           {hasFrame(data) && (
             <Photo ctx={ctx} image={data.image} place={str(data.place)} sizes="176px" className="aspect-[4/5] w-32 shrink-0 -rotate-3 rounded-photo lg:w-44" note="short" />
           )}

@@ -91,7 +91,7 @@ function Handoff({ values, vacancy, source, contact }: { values: NonNullable<Con
     <div className="py-6 text-center">
       <ResultHeading>Nog één tik</ResultHeading>
       <p className="mx-auto mt-3 max-w-sm text-(--soft)">
-        Je gegevens staan klaar, maar zijn nog niet verstuurd. Stuur ze naar ons door en we bellen je binnen 24 uur.
+        Je gegevens staan klaar, maar zijn nog niet verstuurd. Stuur ze naar ons door, dan bellen we je binnen 24 uur.
       </p>
       <div className="mx-auto mt-7 flex max-w-sm flex-col gap-3">
         {whatsapp && (
@@ -206,7 +206,7 @@ export default function ContactForm({ config, whatsapp = null, vacancies = [], c
   }
 
   return (
-    <form ref={formRef} key={JSON.stringify(v ?? {})} action={formAction} onKeyDown={focusNextField} onChange={recheck} noValidate className="relative space-y-5">
+    <form ref={formRef} key={JSON.stringify(v ?? {})} action={formAction} onKeyDown={focusNextField} onChange={recheck} noValidate className="@container relative space-y-5">
       {/* Honeypot: hidden from people, filled in by naive bots. */}
       <div className="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
         <label htmlFor="website">Website</label>
@@ -214,7 +214,7 @@ export default function ContactForm({ config, whatsapp = null, vacancies = [], c
       </div>
       <input ref={sourceRef} type="hidden" name="source" defaultValue="" />
 
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid gap-5 @lg:grid-cols-2">
         <Field id="name" label={labels.name} error={errors.name}>
           <input
             id="name"
@@ -251,7 +251,7 @@ export default function ContactForm({ config, whatsapp = null, vacancies = [], c
         </Field>
       </div>
 
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid gap-5 @lg:grid-cols-2">
         <Field id="email" label={labels.email} error={errors.email}>
           <input
             id="email"
@@ -293,7 +293,7 @@ export default function ContactForm({ config, whatsapp = null, vacancies = [], c
         <fieldset className="min-w-0" data-invalid={errors.availability ? true : undefined} aria-describedby={errors.availability ? "availability-error" : undefined}>
           <legend className="mb-1.5 block font-semibold">{labels.availability}</legend>
           {labels.availabilityPlaceholder && <p className="-mt-1 mb-2.5 text-base/6 text-(--soft)">{labels.availabilityPlaceholder}</p>}
-          <div className="grid gap-2.5 sm:grid-cols-2">
+          <div className="grid gap-2.5 @lg:grid-cols-2">
             {options.map((o) => (
               <label key={o} className={choiceClasses}>
                 <input type="radio" name="availability" value={o} defaultChecked={v?.availability === o} required className="peer sr-only" />

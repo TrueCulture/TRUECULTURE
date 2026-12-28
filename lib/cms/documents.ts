@@ -90,7 +90,7 @@ export const collectionDefs = {
     fields: [
       { key: "title", label: "Functienaam", type: "text", max: 80 },
       { key: "anchor", label: "URL-naam", type: "text", max: 60, help: "De vacature staat op /vacatures/<url-naam>, bijv. /vacatures/promotor. Alleen kleine letters, cijfers en streepjes. Leeg = afgeleid van de functienaam." },
-      { key: "jobTitle", label: "Functietitel voor Google", type: "text", max: 80, help: "Zoals mensen de baan zoeken, bijv. ‘Promotor straatwerving’. Google toont deze titel in de vacatureresultaten. Leeg = de functienaam." },
+      { key: "jobTitle", label: "Functietitel voor Google", type: "text", max: 80, help: "Zoals mensen de baan zoeken, bijv. ‘Promotor op locatie’. Google toont deze titel in de vacatureresultaten. Leeg = de functienaam." },
       { key: "short", label: "Korte omschrijving (tegels, overzicht en Google)", type: "textarea", max: 220, rows: 3 },
       { key: "description", label: "Uitgebreide omschrijving", type: "textarea", max: 1200, rows: 5 },
       { key: "points", label: "Wat je doet", type: "stringList", itemLabel: "Punt", max: 8 },
@@ -148,7 +148,7 @@ export const collectionDefs = {
     titleKey: "name",
     fields: [
       { key: "name", label: "Naam", type: "text", max: 80 },
-      { key: "role", label: "Rol (bijv. Field marketeer)", type: "text", max: 80 },
+      { key: "role", label: "Rol (bijv. Promotor op locatie)", type: "text", max: 80 },
       { key: "company", label: "Extra regel (bijv. ‘Student, Groningen’ of ‘Sinds 2025’)", type: "text", max: 80 },
       { key: "quote", label: "Citaat", type: "textarea", max: 800, rows: 5, help: "Echte woorden van een collega werken het best: wat vond je spannend, wat maakt het leuk?" },
       { key: "photo", label: "Profielfoto (optioneel)", type: "image" },

@@ -2,6 +2,7 @@ import { Fragment, type CSSProperties } from "react";
 import type { CtaValue } from "@/lib/cms/fields";
 import { serviceSlug, type RenderCtx } from "@/lib/cms/render";
 import { sanitizeRichText } from "@/lib/cms/sanitize";
+import type { BundleService } from "@/lib/cms/types";
 import { PlusIcon, WhatsAppIcon } from "@/lib/icons";
 import { vacancyPlaces } from "@/lib/photo-places";
 import { whatsappHref } from "@/lib/whatsapp";
@@ -120,10 +121,6 @@ export function Earnings({ data, ctx }: BlockProps) {
 }
 
 export function Work({ data, ctx, joined }: BlockProps) {
-  const { services } = ctx.bundle;
-  // A vacancy without a place to work is a step up for colleagues, not an opening.
-  const openings = services.filter((s) => s.locations.length > 0);
-  const stepsUp = services.filter((s) => s.locations.length === 0);
   return (
     <section className={room(joined)}>
       <div className={wrap}>
@@ -131,42 +128,40 @@ export function Work({ data, ctx, joined }: BlockProps) {
           <Heading title={str(data.title)} />
           <p className="lead mt-4 text-(--soft) lg:mt-6">{str(data.intro)}</p>
         </div>
-        <div className="mt-10 grid gap-10 md:grid-cols-3 md:gap-6 lg:mt-16">
-          {openings.map((service) => (
-            <VacancyTile key={service.id} service={service} ctx={ctx} />
+        <div className="mt-10 grid gap-10 md:grid-cols-12 md:gap-x-6 md:gap-y-16 lg:mt-16">
+          {ctx.bundle.services.map((service, i) => (
+            <VacancyTile key={service.id} service={service} ctx={ctx} className={i % 2 ? "md:col-span-5" : "md:col-span-7"} />
           ))}
         </div>
-        {stepsUp.map((service) => (
-          <article key={service.id} className="group relative mt-10 md:mt-20 md:grid md:grid-cols-12 md:items-center md:gap-6 lg:gap-14">
-            <Photo ctx={ctx} image={service.image} place={vacancyPlaces(serviceSlug(service)).photo} sizes="(min-width: 768px) 50vw, 100vw" className="aspect-[4/3] rounded-photo md:col-span-7 md:aspect-[16/9]" decorative />
-            <div className="mt-4 md:col-span-5 md:mt-0">
-              <h3 className="head-3">En daarna: {service.title.toLowerCase()}</h3>
-              <p className="mt-1.5 text-(--soft)">{service.short}</p>
-              <SmartLink href={ctx.serviceDetailHref(service)} className={`${textLink} mt-1.5 after:absolute after:inset-0`}>
-                Meer over {service.title.toLowerCase()}
-              </SmartLink>
-            </div>
-          </article>
-        ))}
       </div>
     </section>
   );
 }
 
-/** A vacancy as a photo with its name; the whole tile is the link. */
-export function VacancyTile({ service, ctx }: { service: RenderCtx["bundle"]["services"][number]; ctx: RenderCtx }) {
+/** A vacancy as a photo with its name; the whole tile is the link. In a row the words stand next to the photo on a computer. */
+export function VacancyTile({ service, ctx, row = false, className = "" }: { service: BundleService; ctx: RenderCtx; row?: boolean; className?: string }) {
   return (
-    <article className="group relative">
-      <Photo ctx={ctx} image={service.image} place={vacancyPlaces(serviceSlug(service)).photo} sizes="(min-width: 768px) 60vw, 112vw" className="aspect-[4/3] rounded-photo md:aspect-[4/5]" note="short" decorative />
-      <h3 className="head-3 mt-4 lg:mt-5">
-        <SmartLink href={ctx.serviceDetailHref(service)} className="decoration-accent decoration-4 underline-offset-[6px] group-hover:underline group-active:underline after:absolute after:inset-0">
-          {service.title}
-        </SmartLink>
-      </h3>
-      <p className="mt-1.5 text-(--soft)">{service.short}</p>
-      <p aria-hidden="true" className="mt-3 flex items-center gap-2 font-bold">
-        Bekijk vacature <Arrow />
-      </p>
+    <article className={`group relative ${row ? "md:grid md:grid-cols-12 md:items-center md:gap-6 lg:gap-14" : ""} ${className}`}>
+      <Photo
+        ctx={ctx}
+        image={service.image}
+        place={vacancyPlaces(serviceSlug(service)).photo}
+        sizes="(min-width: 768px) 60vw, 112vw"
+        // Photos next to each other are equally high, so the names stand on one line.
+        className={`aspect-[4/3] rounded-photo ${row ? "md:col-span-7 md:aspect-[16/9]" : "md:aspect-auto md:h-[clamp(20rem,42vw,32rem)]"}`}
+        decorative
+      />
+      <div className={`mt-4 ${row ? "md:col-span-5 md:mt-0" : "max-w-[34rem] lg:mt-5"}`}>
+        <h3 className="head-3">
+          <SmartLink href={ctx.serviceDetailHref(service)} className="decoration-accent decoration-4 underline-offset-[6px] group-hover:underline group-active:underline after:absolute after:inset-0">
+            {service.title}
+          </SmartLink>
+        </h3>
+        <p className="mt-1.5 text-(--soft)">{service.short}</p>
+        <p aria-hidden="true" className="mt-3 flex items-center gap-2 font-bold">
+          Bekijk vacature <Arrow />
+        </p>
+      </div>
     </article>
   );
 }

@@ -31,12 +31,7 @@ export const SEED_IDS = {
   theme: "6a1b7c00-0000-4000-8000-000000000105",
 } as const;
 
-const serviceIds = [
-  "6a1b7c00-0000-4000-8000-000000000201",
-  "6a1b7c00-0000-4000-8000-000000000202",
-  "6a1b7c00-0000-4000-8000-000000000203",
-  "6a1b7c00-0000-4000-8000-000000000204",
-];
+const serviceIds = ["6a1b7c00-0000-4000-8000-000000000201", "6a1b7c00-0000-4000-8000-000000000204"];
 
 const P = SEED_IDS;
 // One primary action everywhere: the short application form.
@@ -184,7 +179,7 @@ export function seedPages(): SeedPage[] {
         intro: "Collega's vertellen in een minuut wat ze doen, wat het oplevert en hoe het team is.",
         items: [
           { video: null, poster: null, place: "video-1", name: "", role: "Promotor op locatie", quote: "", transcript: "" },
-          { video: null, poster: null, place: "video-2", name: "", role: "Promotor in de stad", quote: "", transcript: "" },
+          { video: null, poster: null, place: "video-2", name: "", role: "Promotor op locatie", quote: "", transcript: "" },
           { video: null, poster: null, place: "video-3", name: "", role: "Teamleider", quote: "", transcript: "" },
         ],
         background: "dark",
@@ -207,10 +202,10 @@ export function seedPages(): SeedPage[] {
     ),
     sections: [
       section("vacatures-hero", "pageHero", {
-        title: "Kies wat",
-        highlight: "bij je past",
+        title: "Kom bij",
+        highlight: "ons team",
         intro:
-          "Je gaat altijd met je team op pad, naar verschillende locaties in Groningen, Friesland en Drenthe. Je krijgt gratis training en een vast uurloon, met provisie erbovenop.",
+          "Je gaat altijd samen op pad, naar verschillende locaties in Groningen, Friesland en Drenthe. Je krijgt gratis training en een vast uurloon, met provisie erbovenop.",
       }),
       section("vacatures-list", "servicesDetailed", { pointsTitle: "Wat je doet", detailLabel: "Bekijk vacature" }),
       section("vacatures-usps", "valuesGrid", {
@@ -432,25 +427,6 @@ type Role = Pick<
   "title" | "anchor" | "jobTitle" | "short" | "description" | "points" | "requirements" | "offer" | "payText" | "videoCaption"
 >;
 
-const fieldOffer = [
-  "Een baan in loondienst, als bijbaan of fulltime",
-  "Een vast uurloon, met provisie erbovenop",
-  "Een bonus als je je doel haalt",
-  "Gratis training en coaching van ervaren collega's",
-  "Een gezellig team, met bedrijfsuitjes en borrels",
-  "Doorgroeimogelijkheden",
-];
-
-// An age limit has to come with its reason.
-const fieldRequirements = [
-  "Je spreekt goed Nederlands",
-  "In principe ben je 16 jaar of ouder: jonger mag je volgens de wet maar beperkt werken",
-  "Geen ervaring of cv nodig",
-];
-
-const firstCall =
-  "In het eerste gesprek vertellen we je op wat voor plekken je nog meer komt en welke projecten er nu lopen.\n\nIedereen is welkom: vrouw, man of x.";
-
 const roles: Role[] = [
   {
     title: "Promotor op locatie",
@@ -460,7 +436,8 @@ const roles: Role[] = [
     description: [
       "Als promotor ga je met je team op pad naar verschillende locaties, bijvoorbeeld een winkelcentrum. Je spreekt mensen aan, maakt ze enthousiast voor een product of dienst van een van onze opdrachtgevers en helpt ze om klant te worden.",
       "Vind je het leuk om mensen te overtuigen en ga je voor resultaat? Dan zit je hier goed. Je krijgt gratis training en coaching, en je werkt nooit alleen.",
-      firstCall,
+      "In het eerste gesprek vertellen we je op wat voor plekken je nog meer komt en welke projecten er nu lopen.",
+      "Iedereen is welkom: vrouw, man of x.",
     ].join("\n\n"),
     points: [
       "Met je team op pad naar verschillende locaties",
@@ -472,63 +449,21 @@ const roles: Role[] = [
       "Energie, een open houding en zin om te leren",
       "Je durft mensen aan te spreken en vindt het leuk om ze te overtuigen",
       "Je gaat voor resultaat",
-      ...fieldRequirements,
+      "Je spreekt goed Nederlands",
+      // An age limit has to come with its reason.
+      "In principe ben je 16 jaar of ouder: jonger mag je volgens de wet maar beperkt werken",
+      "Geen ervaring of cv nodig",
     ],
-    offer: fieldOffer,
+    offer: [
+      "Een baan in loondienst, als bijbaan of fulltime",
+      "Een vast uurloon, met provisie erbovenop",
+      "Een bonus als je je doel haalt",
+      "Gratis training en coaching van ervaren collega's",
+      "Een gezellig team, met bedrijfsuitjes en borrels",
+      "Doorgroeimogelijkheden",
+    ],
     payText: "Vast uurloon plus provisie",
     videoCaption: "Een collega over het werk op locatie",
-  },
-  {
-    title: "Promotor in de stad",
-    anchor: "straatwerving",
-    jobTitle: "Promotor in de stad",
-    short: "Je spreekt voorbijgangers aan, maakt ze nieuwsgierig en helpt ze om klant te worden.",
-    description: [
-      "Je staat met je team op drukke plekken in de stad, bijvoorbeeld in een winkelcentrum. Je spreekt voorbijgangers aan, maakt ze enthousiast voor een product of dienst van een van onze opdrachtgevers en helpt ze om klant te worden. Elke dag kom je op een andere plek.",
-      "Stap je makkelijk op mensen af en ga je voor resultaat? Dan zit je hier goed. Hoe je ze overtuigt, leer je in onze gratis training. En je werkt nooit alleen.",
-      firstCall,
-    ].join("\n\n"),
-    points: [
-      "Met je team naar drukke plekken in de stad",
-      "Voorbijgangers aanspreken en enthousiast maken",
-      "Vertellen over het aanbod van een van onze opdrachtgevers",
-      "Mensen overtuigen en helpen om klant te worden",
-    ],
-    requirements: [
-      "Energie, een open houding en zin om te leren",
-      "Je durft voorbijgangers aan te spreken en vindt het leuk om ze te overtuigen",
-      "Je gaat voor resultaat",
-      ...fieldRequirements,
-    ],
-    offer: fieldOffer,
-    payText: "Vast uurloon plus provisie",
-    videoCaption: "Een collega over het werk in de stad",
-  },
-  {
-    title: "Promotor bij een stand",
-    anchor: "events-en-in-store",
-    jobTitle: "Promotor bij een stand",
-    short: "Je ontvangt mensen bij een stand, geeft uitleg en beantwoordt hun vragen.",
-    description: [
-      "Je staat met je team bij een stand, steeds op een andere locatie. Mensen komen naar je toe, of jij stapt op ze af. Je maakt ze enthousiast voor een product of dienst van een van onze opdrachtgevers, beantwoordt hun vragen en helpt ze om klant te worden.",
-      "Hou je van drukte en afwisseling, en vind je het leuk om mensen te overtuigen? Dan zit je hier goed. Je krijgt gratis training en coaching, en je werkt nooit alleen.",
-      firstCall,
-    ].join("\n\n"),
-    points: [
-      "Mensen ontvangen bij een stand",
-      "Uitleg geven over het aanbod van een van onze opdrachtgevers",
-      "Vragen beantwoorden en mensen enthousiast maken",
-      "Mensen overtuigen en helpen om klant te worden",
-    ],
-    requirements: [
-      "Energie, een open houding en zin om te leren",
-      "Je houdt van drukte en afwisseling",
-      "Je geeft graag uitleg en vindt het leuk om mensen te overtuigen",
-      ...fieldRequirements,
-    ],
-    offer: fieldOffer,
-    payText: "Vast uurloon plus provisie",
-    videoCaption: "Een collega over het werk bij een stand",
   },
   {
     title: "Teamleider",

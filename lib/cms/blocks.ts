@@ -85,7 +85,7 @@ export const blockDefs = {
   },
   servicesOverview: {
     label: "Vacatures (overzicht)",
-    description: "Alle gepubliceerde vacatures met hun foto. Een vacature zonder werkplaats staat eronder als volgende stap.",
+    description: "Alle gepubliceerde vacatures met hun foto.",
     category: "Collecties",
     fields: [title, intro],
   },

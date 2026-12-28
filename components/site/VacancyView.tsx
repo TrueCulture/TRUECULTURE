@@ -6,7 +6,7 @@ import { ClockIcon, EuroIcon, MapPinIcon } from "@/lib/icons";
 import { vacancyPlaces } from "@/lib/photo-places";
 import Chrome from "./Chrome";
 import Clip, { hasVideo } from "./Clip";
-import { swipe, swipeItem, VacancyTile } from "./home-blocks";
+import { VacancyTile } from "./home-blocks";
 import JsonLd from "./JsonLd";
 import { Points } from "./page-blocks";
 import Photo from "./Photo";
@@ -122,16 +122,14 @@ export default function VacancyView({ bundle, service }: { bundle: Bundle; servi
       <Sections sections={[...firstOf("steps"), ...firstOf("faq")]} ctx={ctx} />
 
       {others.length > 0 && (
-        <section className={`overflow-x-clip ${room(true)}`}>
+        <section className={room(true)}>
           <div className={wrap}>
             <h2 className="head-2 text-center">Bekijk ook</h2>
-          </div>
-          <div className={`mx-auto mt-6 max-w-[82rem] ${swipe} md:grid md:grid-cols-3 md:gap-6 lg:mt-14 lg:px-14`}>
-            {others.map((s) => (
-              <div key={s.id} className={swipeItem}>
-                <VacancyTile service={s} ctx={ctx} />
-              </div>
-            ))}
+            <div className="mt-7 grid gap-10 md:gap-16 lg:mt-14">
+              {others.map((s) => (
+                <VacancyTile key={s.id} service={s} ctx={ctx} row />
+              ))}
+            </div>
           </div>
         </section>
       )}

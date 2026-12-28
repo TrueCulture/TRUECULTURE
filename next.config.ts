@@ -16,8 +16,8 @@ const nextConfig: NextConfig = {
     return [
       { source: "/admin/diensten", destination: "/admin/vacatures", permanent: false },
       { source: "/admin/diensten/:id", destination: "/admin/vacatures/:id", permanent: false },
-      // The vacancy was renamed; old links and Google results keep working.
-      { source: "/vacatures/deur-aan-deur", destination: "/vacatures/promotor", permanent: true },
+      // These vacancies became one: promotor. Old links and Google results keep working.
+      { source: "/vacatures/:old(deur-aan-deur|straatwerving|events-en-in-store)", destination: "/vacatures/promotor", permanent: true },
       { source: "/admin/aanvragen", destination: "/admin/sollicitaties", permanent: false },
     ];
   },

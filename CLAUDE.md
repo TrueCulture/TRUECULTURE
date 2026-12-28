@@ -20,8 +20,12 @@ Alles moet vooral goed werken op een telefoon. De eigenaar leest Nederlands.
 **Niet stukmaken:** alle bestaande adressen (vooral `/solliciteren` en `/vacatures/promotor`), het
 sollicitatieformulier, de knoppen voor WhatsApp en bellen, en de privacytekst.
 
+**Twee vacatures:** Promotor op locatie (`/vacatures/promotor`) en Teamleider (`/vacatures/teamleider`). Meer soorten
+promotor komen er niet bij, want dat is hetzelfde werk. De adressen van de oude vacatures sturen door naar `promotor`
+(`next.config.ts`). Teamleider is een doorgroeistap: werk je nog niet bij ons, dan begin je als promotor.
+
 **Niet meer terug laten komen:** kaarten om elke tekst, gele labels in hoofdletters, nummers 01 t/m 04, vinkjes,
-de vier functies dubbel, woorden die aan elkaar plakken in koppen, een lopende tekstband, een zwevende menubalk en
+vacatures dubbel op één pagina, woorden die aan elkaar plakken in koppen, een lopende tekstband, een zwevende menubalk en
 een WhatsApp-knop die over tekst valt.
 
 ## Tekst: de schrijfstijl van de nieuwe vacatures
@@ -41,8 +45,6 @@ feitenlijst (`content/feiten.md` in zijn repository) mag je lezen, niet verander
 - Geen "je zit nergens aan vast" of "zonder verplichtingen". Die zinnen zijn er bewust uit.
 - Verzin geen cijfers, reviews of klanten. Alleen feiten die al op de site staan of die de eigenaar geeft. Schrijf dus
   niets over reiskosten, het soort contract, de dag van uitbetaling, de grootte van het team of namen van opdrachtgevers.
-- De functies heten Promotor op locatie, Promotor in de stad, Promotor bij een stand en Teamleider. De adressen zijn
-  gebleven: `promotor`, `straatwerving`, `events-en-in-store` en `teamleider`.
 - De promotor werkt niet bij mensen thuis of aan de deur. Dat geldt ook voor tekeningen en foto's.
 
 | Niet | Liever |
@@ -89,7 +91,7 @@ Het is inspiratie, geen kopie. Hun foto's, teksten en lettertype gebruiken we ni
 
 ## Foto's en video's
 
-- Er zijn 22 plekken voor een foto en 4 voor een video (`lib/photo-places.ts`). Zolang er niets is, staat er een tekening
+- Er zijn 20 plekken voor een foto en 4 voor een video (`lib/photo-places.ts`). Zolang er niets is, staat er een tekening
   uit `fotos/voorbeeld/`. Een foto `fotos/<naam>.jpg` vervangt de tekening met dezelfde naam, overal waar die staat.
 - De lijst voor de eigenaar staat in `fotos/LEESMIJ.md`: welke foto, staand of liggend, en waar hij komt.
 - Stuurt de eigenaar een foto? Maak hem eerst kleiner en haal de locatie eruit, want de repository is openbaar:
@@ -107,19 +109,18 @@ Het is inspiratie, geen kopie. Hun foto's, teksten en lettertype gebruiken we ni
 
 ## Stand van zaken
 
-**Af, nog niet live** (branch `claude/sharp-cori-aijadp`)
-- De hele site in het nieuwe ontwerp, voor telefoon en computer, met tekeningen op de plekken van de foto's. De eigenaar
-  heeft het ontwerp goedgekeurd, ook de grote gorilla in de gele achtergrond.
+**Live sinds 28 december 2026**, met akkoord van de eigenaar
+- De hele site in het nieuwe ontwerp, voor telefoon en computer, met tekeningen op de plekken van de foto's.
 - Alle teksten in de nieuwe schrijfstijl, behalve de privacytekst. Die is woord voor woord gelijk gebleven.
-- Let op: in een andere sessie is ook een ontwerp voor de homepage gemaakt (branch `claude/wonderful-gates-c8kp5t`). De
-  twee gaan niet samen. De eigenaar gaat verder met het ontwerp op deze branch.
+- De site van daarvoor staat in commit `eeacb0c`.
+- In een andere sessie is ook een ontwerp voor de homepage gemaakt (branch `claude/wonderful-gates-c8kp5t`). De twee gaan
+  niet samen: zet die branch niet op `main`.
 
 **Nog te doen**
-1. Akkoord van de eigenaar om live te gaan. Er gaat niets live zonder apart akkoord.
-2. Foto's van de eigenaar, en namen en functies voor het team op Over ons (`people` in `lib/cms/seed.ts`).
-3. Sollicitaties vanzelf per mail ontvangen. Nu verstuurt de sollicitant zijn gegevens in de laatste stap zelf via WhatsApp
+1. Foto's van de eigenaar, en namen en functies voor het team op Over ons (`people` in `lib/cms/seed.ts`).
+2. Sollicitaties vanzelf per mail ontvangen. Nu verstuurt de sollicitant zijn gegevens in de laatste stap zelf via WhatsApp
    of mail ("Nog één tik"). Nodig in het Vercel-project `trueculture`: `RESEND_API_KEY` en `CONTACT_TO_EMAIL`.
-4. Als er video's van collega's zijn: eerst een database koppelen. Geschreven ervaringen kunnen ook zonder, in
+3. Als er video's van collega's zijn: eerst een database koppelen. Geschreven ervaringen kunnen ook zonder, in
    `seedTestimonials` in `lib/cms/seed.ts`.
 
 ## Techniek

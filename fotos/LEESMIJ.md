@@ -14,8 +14,6 @@ Twee blokken zie je nog niet, omdat ze alleen met echte foto's werken: "Zo ziet 
 | `contact.jpg` | De collega die sollicitanten belt | staand | Naast het formulier en bij de vragen |
 | `gesprek.jpg` | Een promotor in gesprek | liggend | Homepage, achter het briefje met €320 |
 | `promotor.jpg` | Een gesprek op locatie, met het team erbij | liggend | De vacature Promotor op locatie |
-| `straatwerving.jpg` | Een gesprek in de stad | liggend | De vacature Promotor in de stad |
-| `events.jpg` | Collega's bij een stand | liggend | De vacature Promotor bij een stand |
 | `teamleider.jpg` | Een teamleider met het team | liggend | De vacature Teamleider |
 | `team.jpg` | Het hele team bij elkaar | liggend | Bovenaan Over ons |
 

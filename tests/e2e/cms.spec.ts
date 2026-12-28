@@ -245,14 +245,14 @@ test("navigation items and vacancies are editable", async () => {
   await expectToast(page, /Gepubliceerd/);
 
   await page.goto("/admin/vacatures");
-  await page.getByRole("link", { name: /Promotor op locatie/ }).click();
-  await page.getByLabel("Functienaam").fill("Promotor op locatie plus");
+  await page.getByRole("link", { name: /Teamleider/ }).click();
+  await page.getByLabel("Functienaam").fill("Teamleider plus");
   await page.getByRole("button", { name: "Publiceren", exact: true }).click();
   await expectToast(page, /Gepubliceerd/);
 
   const pub = await publicPage(page, "/");
   await expect(pub.visitor.getByRole("navigation", { name: "Hoofdmenu" }).getByRole("link", { name: "Onze aanpak" })).toBeVisible();
-  await expect(pub.visitor.getByText("Promotor op locatie plus").first()).toBeVisible();
+  await expect(pub.visitor.getByText("Teamleider plus").first()).toBeVisible();
   await pub.close();
 });
 
@@ -292,20 +292,20 @@ test("the application form validates input and stores applications with their so
 });
 
 test("every vacancy has its own page with Google job data and a share image, and applying from it records the vacancy", async ({ request }) => {
-  const { visitor, response, close } = await publicPage(page, "/vacatures/straatwerving");
+  const { visitor, response, close } = await publicPage(page, "/vacatures/promotor");
   expect(response?.status()).toBe(200);
-  await expect(visitor.locator("h1")).toHaveText("Promotor in de stad");
+  await expect(visitor.locator("h1")).toHaveText("Promotor op locatie");
   await expect(visitor.getByRole("heading", { name: "Wat we vragen" })).toBeVisible();
 
   const data = (await visitor.locator('script[type="application/ld+json"]').allTextContents()).map((t) => JSON.parse(t));
   const job = data.find((d) => d["@type"] === "JobPosting");
-  expect(job).toMatchObject({ title: "Promotor in de stad", directApply: true, employmentType: ["PART_TIME", "FULL_TIME"] });
+  expect(job).toMatchObject({ title: "Promotor op locatie", directApply: true, employmentType: ["PART_TIME", "FULL_TIME"] });
   expect(job.hiringOrganization.name).toBe("True Culture Marketing");
   expect(job.jobLocation.map((l: { address: { addressRegion: string } }) => l.address.addressRegion)).toEqual(["Groningen", "Friesland", "Drenthe"]);
   expect(job.datePosted).toMatch(/^\d{4}-\d{2}-\d{2}$/);
   // No amount has been filled in, so Google gets no (estimated) salary.
   expect(job.baseSalary).toBeUndefined();
-  expect(job.description).toContain("<li>Je durft voorbijgangers aan te spreken en vindt het leuk om ze te overtuigen</li>");
+  expect(job.description).toContain("<li>Je durft mensen aan te spreken en vindt het leuk om ze te overtuigen</li>");
   expect(data.some((d) => d["@type"] === "BreadcrumbList")).toBe(true);
 
   const shareImage = new URL((await visitor.locator('meta[property="og:image"]').getAttribute("content"))!);
@@ -316,8 +316,8 @@ test("every vacancy has its own page with Google job data and a share image, and
 
   // The apply button takes the vacancy along to the form, which records it with the application.
   await visitor.getByRole("main").getByRole("link", { name: "Solliciteer direct" }).first().click();
-  await expect(visitor).toHaveURL(/\/solliciteren\?vacature=straatwerving$/);
-  await expect(visitor.getByLabel("Welke vacature spreekt je het meest aan?")).toHaveValue("straatwerving");
+  await expect(visitor).toHaveURL(/\/solliciteren\?vacature=promotor$/);
+  await expect(visitor.getByLabel("Welke vacature spreekt je het meest aan?")).toHaveValue("promotor");
   await visitor.getByLabel("Naam", { exact: true }).fill("Sam Straat");
   await visitor.getByLabel("Telefoonnummer").fill("0687654321");
   await visitor.getByLabel("E-mailadres").fill("sam@example.nl");
@@ -329,30 +329,28 @@ test("every vacancy has its own page with Google job data and a share image, and
 
   await page.goto("/admin/sollicitaties");
   const application = page.getByRole("button", { name: /Sam Straat · Assen/ });
-  await expect(application).toContainText("Promotor in de stad");
+  await expect(application).toContainText("Promotor op locatie");
   await application.click();
-  await expect(page.locator("dt", { hasText: "Vacature" }).locator("xpath=following-sibling::dd")).toHaveText("Promotor in de stad");
+  await expect(page.locator("dt", { hasText: "Vacature" }).locator("xpath=following-sibling::dd")).toHaveText("Promotor op locatie");
 });
 
 test("a vacancy's address can change, the old address forwards, and two vacancies cannot share one", async ({ request }) => {
   await page.goto("/admin/vacatures");
-  await page.getByRole("link", { name: /Promotor bij een stand/ }).click();
-  await page.getByLabel("URL-naam").fill("events");
-  await page.getByRole("button", { name: "Publiceren", exact: true }).click();
-  await expectToast(page, /Gepubliceerd/);
-  const old = await request.get("/vacatures/events-en-in-store", { maxRedirects: 0 });
-  expect(old.status()).toBe(308);
-  expect(old.headers().location).toMatch(/\/vacatures\/events$/);
-  expect((await request.get("/vacatures/events")).status()).toBe(200);
-
-  await page.goto("/admin/vacatures");
   await page.getByRole("link", { name: /Teamleider/ }).click();
-  await page.getByLabel("URL-naam").fill("events");
+  await page.getByLabel("URL-naam").fill("promotor");
   await page.getByRole("button", { name: "Publiceren", exact: true }).click();
   await expectToast(page, /al in gebruik/);
-  await page.getByLabel("URL-naam").fill("teamleider");
+  await page.getByLabel("URL-naam").fill("teamleider-worden");
   await page.getByRole("button", { name: "Publiceren", exact: true }).click();
   await expectToast(page, /Gepubliceerd/);
+  expect((await request.get("/vacatures/teamleider-worden")).status()).toBe(200);
+
+  const forwards = { teamleider: "teamleider-worden", "deur-aan-deur": "promotor", straatwerving: "promotor", "events-en-in-store": "promotor" };
+  for (const [old, now] of Object.entries(forwards)) {
+    const response = await request.get(`/vacatures/${old}`, { maxRedirects: 0 });
+    expect(response.status(), old).toBe(308);
+    expect(response.headers().location, old).toMatch(new RegExp(`/vacatures/${now}$`));
+  }
 });
 
 test("places without a photo or video only say so when that is switched on, and videos can be uploaded and played", async () => {
@@ -384,7 +382,7 @@ test("places without a photo or video only say so when that is switched on, and 
 
   await page.goto(`/admin/paginas/${HOME_ID}`);
   await page.getByRole("button", { name: /Video's van collega's/ }).click();
-  await page.getByRole("button", { name: "Promotor op locatie", exact: true }).click();
+  await page.getByRole("button", { name: "Promotor op locatie", exact: true }).first().click();
   await page.getByLabel("Naam", { exact: true }).fill("Sanne");
   await page.getByRole("button", { name: "Video: video kiezen" }).click();
   // The picker only offers videos for a video field.
@@ -457,8 +455,8 @@ test("visitors can start a WhatsApp chat with a ready-made message from every pa
   expect(organization).toMatchObject({ email: "info@trueculture.nl", telephone: "+31642787443" });
 
   // On a vacancy page every message names the vacancy.
-  const aboutVacancy = "Hoi! Ik wil graag meer weten over de vacature Promotor in de stad.";
-  await desktop.visitor.goto("/vacatures/straatwerving");
+  const aboutVacancy = "Hoi! Ik wil graag meer weten over de vacature Promotor op locatie.";
+  await desktop.visitor.goto("/vacatures/promotor");
   for (const link of await desktop.visitor.getByRole("link", { name: "App ons", exact: true }).all()) {
     expect(await messageOf(link)).toBe(aboutVacancy);
   }
@@ -472,7 +470,7 @@ test("visitors can start a WhatsApp chat with a ready-made message from every pa
   // Phones have the same button in the menu and in the bar at the bottom.
   const phone = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   const visitor = await phone.newPage();
-  await visitor.goto("/vacatures/straatwerving");
+  await visitor.goto("/vacatures/promotor");
   await visitor.getByRole("button", { name: "Menu openen" }).tap();
   expect(await messageOf(visitor.locator("#mobiel-menu").getByRole("link", { name: "App ons" }))).toBe(aboutVacancy);
   await visitor.keyboard.press("Escape");
@@ -511,7 +509,7 @@ test("public pages have no broken images, broken links, console errors or horizo
     const errors: string[] = [];
     visitor.on("pageerror", (e) => errors.push(e.message));
     visitor.on("console", (m) => m.type() === "error" && errors.push(m.text()));
-    for (const url of ["/", "/vacatures", "/vacatures/straatwerving", "/zo-werkt-het", "/over-ons", "/solliciteren", "/privacy", "/testpagina-nieuw"]) {
+    for (const url of ["/", "/vacatures", "/vacatures/promotor", "/zo-werkt-het", "/over-ons", "/solliciteren", "/privacy", "/testpagina-nieuw"]) {
       await visitor.goto(url, { waitUntil: "networkidle" });
       await visitor.evaluate(async () => {
         for (let y = 0; y < document.body.scrollHeight; y += 600) {
@@ -565,7 +563,7 @@ test("phones have a bar with an apply button on every page, except where it woul
   const phone = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   const visitor = await phone.newPage();
   const bar = visitor.getByRole("complementary", { name: "Snel contact" });
-  for (const url of ["/vacatures", "/vacatures/straatwerving", "/zo-werkt-het", "/over-ons", "/privacy", "/bestaat-niet"]) {
+  for (const url of ["/vacatures", "/vacatures/promotor", "/zo-werkt-het", "/over-ons", "/privacy", "/bestaat-niet"]) {
     await visitor.goto(url);
     await visitor.evaluate(() => window.scrollTo(0, 1200));
     await expect(bar.getByRole("link", { name: "Solliciteer nu" }), url).toBeInViewport({ ratio: 1 });

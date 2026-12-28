@@ -14,8 +14,6 @@ export const photoPlaces = {
   team: "Het hele team bij elkaar",
   gesprek: "Een promotor in gesprek",
   promotor: "Een gesprek op locatie",
-  straatwerving: "Een gesprek in de stad",
-  events: "Collega's bij een stand",
   teamleider: "Een teamleider met het team",
   "werk-1": "Het team gaat samen op pad",
   "werk-2": "In gesprek op locatie",
@@ -39,8 +37,5 @@ export type PhotoPlace = keyof typeof photoPlaces;
 
 /** What the drawings of a vacancy show, by the name in its address. */
 export function vacancyPlaces(slug: string): { photo: PhotoPlace; video: keyof typeof videoPlaces } {
-  if (slug.startsWith("event")) return { photo: "events", video: "video-1" };
-  if (slug.startsWith("straat")) return { photo: "straatwerving", video: "video-2" };
-  if (slug.startsWith("teamleider")) return { photo: "teamleider", video: "video-3" };
-  return { photo: "promotor", video: "video-1" };
+  return slug.startsWith("teamleider") ? { photo: "teamleider", video: "video-3" } : { photo: "promotor", video: "video-1" };
 }

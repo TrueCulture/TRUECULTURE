@@ -132,5 +132,8 @@ Het is inspiratie, geen kopie. Hun foto's, teksten en lettertype gebruiken we ni
   daarin winnen van de klassen van Tailwind, behalve wat met `@utility` is gemaakt.
 - Controleren: `npx tsc --noEmit`, `npx eslint .`, `npx next build` en daarna `npx playwright test`. De tests hebben een
   lege Postgres-database nodig met "test" in de naam (`E2E_DATABASE_URL`). Die wordt bij elke start leeggemaakt.
+- Live zetten: na een push naar `main` bouwt Vercel binnen een minuut een versie met het doel `production`. Controleer dat.
+  Op 28 december 2026 bleef die uit toen op `main` precies de commit kwam die al als testversie van de branch was gebouwd.
+  Zet dan een commit op `main` die nog niet op een andere branch stond.
 - Zie je op je eigen computer nog oude teksten na een wijziging in `seed.ts`? Verwijder `.next/cache/fetch-cache` en
   bouw opnieuw. Live speelt dit niet: daar begint elke versie met een lege opslag.

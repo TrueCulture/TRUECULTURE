@@ -311,7 +311,7 @@ test("every vacancy has its own page with Google job data and a share image, and
   const shareImage = new URL((await visitor.locator('meta[property="og:image"]').getAttribute("content"))!);
   const image = await request.get(shareImage.pathname + shareImage.search);
   expect(image.status()).toBe(200);
-  expect(image.headers()["content-type"]).toBe("image/png");
+  expect(image.headers()["content-type"]).toBe("image/jpeg");
   expect((await image.body()).length).toBeGreaterThan(10_000);
 
   // The apply button takes the vacancy along to the form, which records it with the application.

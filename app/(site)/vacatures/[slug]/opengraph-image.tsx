@@ -10,7 +10,7 @@ export async function generateStaticParams() {
 
 export const alt = "Vacature bij True Culture Marketing";
 export const size = shareImageSize;
-export const contentType = "image/png";
+export const contentType = "image/jpeg";
 
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;

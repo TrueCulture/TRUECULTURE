@@ -11,10 +11,11 @@ import { vacancyPlaces } from "@/lib/photo-places";
 
 export const shareImageSize = { width: 1200, height: 630 };
 
-const PHOTO = { width: 416, height: 520 };
-// As on the site: the logo on a black bar, the rest in yellow.
-const BAR = 104;
-const EDGE = 60;
+// As on the site: the logo on a black bar, below it the yellow opening or the photo.
+const BAR = 92;
+const PHOTO = { width: shareImageSize.width, height: shareImageSize.height - BAR };
+// WhatsApp sometimes cuts the image to a square, so all words stay within the middle 630 pixels.
+const COLUMN = 590;
 
 const dataUri = (type: string, data: Buffer) => `data:${type};base64,${data.toString("base64")}`;
 
@@ -81,65 +82,61 @@ async function photoOf(bundle: Bundle, service: BundleService) {
   }
 }
 
-/** Share image for a vacancy, like the opening of the homepage: its title and key facts on yellow, with its photo when there is one. */
+/** Share image for a vacancy: its title on its photo or, without one, its title and key facts like the opening of the homepage. */
 export async function vacancyShareImage(bundle: Bundle, service: BundleService) {
   const [{ semibold, extrabold, narrow, wordmark, gorilla }, photo] = await Promise.all([loadAssets(), photoOf(bundle, service)]);
   const { accent, onAccent, ink } = bundle.theme.colors;
 
-  const column = 640;
   const words = service.title.split(/\s+/);
   // The longest word must fit on one line and the whole title on two.
   const longest = Math.max(...words.map((w) => w.length), 1);
-  const titleSize = Math.round(Math.max(52, Math.min(124, column / (0.54 * longest), (column * 2) / (0.6 * service.title.length))));
+  const titleSize = Math.round(Math.max(52, Math.min(124, COLUMN / (0.54 * longest), (COLUMN * 2) / (0.6 * service.title.length))));
   const regions = regionsText(service);
   // Without a place to work it is not an opening but a step up, and a sentence about it says more than hours and pay.
   const facts = (regions ? [service.payText, employmentLabel(service.employmentType)] : [service.short]).filter(Boolean);
 
-  return new ImageResponse(
+  const marker = (text: string, fontSize: number, color: string, backgroundColor: string) => (
+    <div style={{ padding: "0.08em 0.35em 0.17em", backgroundColor, color, fontFamily: "Archivo Narrow", fontSize, fontStyle: "italic", fontWeight: 700, lineHeight: 1.15, whiteSpace: "nowrap", transform: "rotate(-1.5deg)" }}>
+      {text}
+    </div>
+  );
+
+  const image = new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", position: "relative", backgroundColor: accent, color: onAccent, fontFamily: "Archivo", fontWeight: 600 }}>
-        {/* eslint-disable-next-line @next/next/no-img-element -- drawn by the image generator, not shown in a page */}
-        <img src={gorilla} width={1130} height={865} alt="" style={{ position: "absolute", top: 40, right: -90, opacity: 0.2 }} />
-        {photo && (
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", alignItems: "center", backgroundColor: accent, color: onAccent, fontFamily: "Archivo", fontWeight: 600 }}>
+        {photo ? (
           // eslint-disable-next-line @next/next/no-img-element -- drawn by the image generator, not shown in a page
-          <img src={photo} {...PHOTO} alt="" style={{ position: "absolute", top: BAR + 34, right: EDGE, borderRadius: 24, transform: "rotate(2deg)" }} />
+          <img src={photo} {...PHOTO} alt="" style={{ position: "absolute", top: BAR, left: 0 }} />
+        ) : (
+          // eslint-disable-next-line @next/next/no-img-element -- drawn by the image generator, not shown in a page
+          <img src={gorilla} width={1130} height={865} alt="" style={{ position: "absolute", top: 40, right: -90, opacity: 0.2 }} />
         )}
-        <div style={{ position: "absolute", top: 0, left: 0, width: "100%", height: BAR, display: "flex", alignItems: "center", padding: `0 ${EDGE}px`, backgroundColor: ink }}>
+        <div style={{ width: "100%", height: BAR, display: "flex", alignItems: "center", justifyContent: "center", backgroundColor: ink }}>
           {/* eslint-disable-next-line @next/next/no-img-element -- drawn by the image generator, not shown in a page */}
           <img src={wordmark} width={155} height={60} alt="" />
         </div>
-        <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "flex-start", width: column + EDGE, padding: `${BAR}px 0 0 ${EDGE}px` }}>
-          {/* Words never break inside; lines only wrap between words. */}
-          <div style={{ display: "flex", flexWrap: "wrap", columnGap: titleSize * 0.2, fontSize: titleSize, fontWeight: 800, lineHeight: 0.98, letterSpacing: titleSize * -0.04 }}>
-            {words.map((word, i) => (
-              <span key={i} style={{ whiteSpace: "nowrap" }}>
-                {word}
-              </span>
-            ))}
+        {photo ? (
+          <div style={{ flexGrow: 1, display: "flex", alignItems: "flex-end", paddingBottom: 36 }}>
+            {marker(service.title, Math.min(88, COLUMN / (0.46 * service.title.length)), onAccent, accent)}
           </div>
-          {regions && (
-            <div
-              style={{
-                marginTop: 26,
-                padding: "3px 14px 7px",
-                backgroundColor: ink,
-                color: accent,
-                fontFamily: "Archivo Narrow",
-                fontSize: 40,
-                fontStyle: "italic",
-                fontWeight: 700,
-                transform: "rotate(-1.5deg)",
-              }}
-            >
-              {regions}
+        ) : (
+          <div style={{ flexGrow: 1, width: COLUMN, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 26 }}>
+            {/* Words never break inside; lines only wrap between words. */}
+            <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", columnGap: titleSize * 0.2, fontSize: titleSize, fontWeight: 800, lineHeight: 0.98, letterSpacing: titleSize * -0.04 }}>
+              {words.map((word, i) => (
+                <span key={i} style={{ whiteSpace: "nowrap" }}>
+                  {word}
+                </span>
+              ))}
             </div>
-          )}
-          <div style={{ display: "flex", flexDirection: "column", marginTop: 26, fontSize: 32, lineHeight: 1.35 }}>
-            {facts.map((fact) => (
-              <span key={fact}>{fact}</span>
-            ))}
+            {regions && marker(regions, 40, accent, ink)}
+            <div style={{ display: "flex", flexDirection: "column", alignItems: "center", fontSize: 32, lineHeight: 1.35, textAlign: "center", textWrap: "balance" }}>
+              {facts.map((fact) => (
+                <span key={fact}>{fact}</span>
+              ))}
+            </div>
           </div>
-        </div>
+        )}
       </div>
     ),
     {
@@ -151,4 +148,7 @@ export async function vacancyShareImage(bundle: Bundle, service: BundleService) 
       ],
     },
   );
+  // WhatsApp leaves out images over 600 kB. A photo stays far below that as a JPEG, but not as the PNG that is drawn here.
+  const jpeg = await sharp(await image.arrayBuffer()).jpeg({ quality: 86, chromaSubsampling: "4:4:4" }).toBuffer();
+  return new Response(new Uint8Array(jpeg), { headers: { ...Object.fromEntries(image.headers), "content-type": "image/jpeg" } });
 }

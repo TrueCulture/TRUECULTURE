@@ -100,9 +100,10 @@ Het is inspiratie, geen kopie. Hun foto's, teksten en lettertype gebruiken we ni
   tekeningen bestaan, zijn verborgen: de werkfoto's en de video's op de homepage, het team op Over ons en de video op Zo
   werkt het. Ze verschijnen vanzelf bij de eerste echte foto of video.
 - Een video toevoegen kan alleen in het beheer, en dat heeft een database nodig.
-- Bij het delen in WhatsApp krijgt elke vacature een eigen plaatje (`lib/og/vacancy-image.tsx`), met de foto uit `fotos/`
-  of uit het beheer als die er is. De andere pagina's delen `public/brand/og-default.jpg`. Dat is een vast plaatje met de
-  kop van de homepage: verandert die kop, maak het dan opnieuw. Houd alles in het midden, want WhatsApp maakt het vierkant.
+- Bij het delen in WhatsApp krijgt elke vacature een eigen plaatje (`lib/og/vacancy-image.tsx`): zonder foto de titel in
+  het geel, met een foto uit `fotos/` of uit het beheer de titel op een gele streep over die foto. De andere pagina's delen
+  `public/brand/og-default.jpg`. Dat is een vast plaatje met de kop van de homepage: verandert die kop, maak het dan
+  opnieuw. Houd alle tekst in het midden, want WhatsApp maakt het soms vierkant, en het bestand onder de 600 kB.
 
 ## Stand van zaken
 

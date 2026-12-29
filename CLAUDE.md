@@ -112,22 +112,15 @@ Het is inspiratie, geen kopie. Hun foto's, teksten en lettertype gebruiken we ni
 **Live sinds 28 december 2026**, met akkoord van de eigenaar
 - De hele site in het nieuwe ontwerp, voor telefoon en computer, met tekeningen op de plekken van de foto's.
 - Alle teksten in de nieuwe schrijfstijl, behalve de privacytekst. Die is woord voor woord gelijk gebleven.
+- Sollicitaties gaan per mail naar het adres in `CONTACT_TO_EMAIL`, via de maildienst Resend. De eigenaar zette de sleutel
+  (`RESEND_API_KEY`) op 29 december 2026 in het Vercel-project `trueculture`.
 - De site van daarvoor staat in commit `eeacb0c`.
 - In een andere sessie is ook een ontwerp voor de homepage gemaakt (branch `claude/wonderful-gates-c8kp5t`). De twee gaan
   niet samen: zet die branch niet op `main`.
 
 **Nog te doen**
 1. Foto's van de eigenaar, en namen en functies voor het team op Over ons (`people` in `lib/cms/seed.ts`).
-2. Sollicitaties vanzelf per mail ontvangen. De eigenaar gaf daar op 28 december 2026 akkoord voor. De code en
-   `CONTACT_TO_EMAIL` staan klaar, alleen `RESEND_API_KEY` ontbreekt nog in het Vercel-project `trueculture`. Die sleutel
-   maakt de eigenaar zelf. Tot dan verstuurt de sollicitant zijn gegevens in de laatste stap zelf ("Nog één tik"). Staat de
-   sleutel erin:
-   - Zet een nieuwe commit op `main`, want de sleutel werkt pas in een nieuwe versie.
-   - Verstuur op de live site een sollicitatie met een naam die met "Proef" begint en kijk of de mail binnenkomt. De
-     recruitment agent telt zo'n proef niet mee.
-   - Geen mail? Zonder eigen domein mailt Resend alleen naar het adres van het Resend-account zelf. Dat moet dus hetzelfde
-     adres zijn als `CONTACT_TO_EMAIL`.
-3. Als er video's van collega's zijn: eerst een database koppelen. Geschreven ervaringen kunnen ook zonder, in
+2. Als er video's van collega's zijn: eerst een database koppelen. Geschreven ervaringen kunnen ook zonder, in
    `seedTestimonials` in `lib/cms/seed.ts`.
 
 ## Techniek
@@ -135,6 +128,11 @@ Het is inspiratie, geen kopie. Hun foto's, teksten en lettertype gebruiken we ni
 - De teksten staan in `lib/cms/seed.ts`. Er is geen database gekoppeld, dus het beheer (`/admin`) werkt nu niet.
 - De recruitment agent telt sollicitaties in het postvak. Laat in `app/actions/contact.ts` daarom het onderwerp "Nieuwe
   sollicitatie: …" en de regel "Herkomst: …" zoals ze zijn.
+- De sollicitatiemail controleren: verstuur op de live site een sollicitatie met een naam die met "Proef" begint en kijk of
+  de mail binnenkomt. De recruitment agent telt zo'n proef niet mee. Weigert Resend de mail of komt er na 8 seconden geen
+  antwoord, dan ziet de sollicitant "Nog één tik" en kan alles zelf versturen via WhatsApp of mail.
+- Zonder eigen domein mailt Resend alleen naar het adres van het Resend-account zelf. Dat moet dus hetzelfde adres zijn als
+  `CONTACT_TO_EMAIL`. Een nieuwe sleutel werkt pas na een nieuwe commit op `main`.
 - Een pagina is een lijst blokken: velden in `lib/cms/blocks.ts`, weergave via `components/site/Sections.tsx`. De blokken
   staan in `home-blocks.tsx` en `page-blocks.tsx`, een vacature heeft een eigen opbouw in `VacancyView.tsx`.
 - De pagina's staan in `app/(site)`. Kleuren, koppen en de marker staan in `components/site/site.css`. Gewone regels
